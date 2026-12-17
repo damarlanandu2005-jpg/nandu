@@ -91,13 +91,22 @@ After the last change, look at every camera angle again, not only the ones you e
 | `engine/stick.js` | stickman: faces, limbs, costumes, `drawStick` |
 | `engine/actor.js` | puts a drawn stickman on a card in the 3D world, with shadows |
 | `engine/common.js` | world helpers: materials, shapes, canvas textures, sky, sprites |
-| `engine/main.js` | demo scene: copy it to start a film |
+| `engine/grass.js` | wind grass, seed heads and flowers |
+| `engine/camera.js` | smooth camera path through key positions |
+| `engine/vehicle.js` | hull outline, detailed wheel, braking and suspension |
+| `engine/fx.js` | dust, smoke and steam puffs |
+| `engine/main.js` | demo scene using all of the above: copy it to start a film |
 | `engine/render.mjs` | renders any frame or a part of the film |
 | `engine/sheet.mjs` | character check sheet (round 1: alone) |
 | `engine/survey.py` | contact sheets with Shorts safe-area boxes |
 
 **Building up a library:** when a character part, prop or effect is good and likely to be useful again, give it its
 own file in `engine/` and add it to a preview sheet. Pieces that did not pass the checks stay out.
+
+## Before any full render
+1. The main things (character, vehicle, grass or other subject) have each been looked at alone.
+2. Frames are compared side by side with a good earlier film: size on a phone, brightness, detail.
+3. Faults you can see are fixed first, not listed and sent.
 
 ## Settings that worked
 - Frame 1080x1920, 24 fps. three.js, headless Chrome through Playwright, esbuild.
@@ -125,7 +134,7 @@ own file in `engine/` and add it to a preview sheet. Pieces that did not pass th
 ## Render and deliver
 - Quick stills: `cd engine && npm install`, then `node render.mjs frames 1.5,3 0.35` (output in `test/`). Set `CHROME`
   to the browser path if it is not `/usr/bin/google-chrome`.
-- Full render: `templates/render.yml` renders in 20 parts and joins them into `silent.mp4`.
+- Full render: `templates/render.yml` renders in 20 parts and keeps the video as a download on the Actions run (never committed).
 - Sound goes on afterwards, on the same times as the picture.
 
 ## Lessons and open weak points

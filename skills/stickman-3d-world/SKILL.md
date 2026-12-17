@@ -13,4 +13,6 @@ Read `docs/BLUEPRINT.md` (look, checks, settings) and `docs/STICKMAN.md` (charac
 4. World: copy `engine/main.js`; build near, middle and far layers, with one clear light idea per place.
 5. Check in three rounds: alone, in the world, then moving.
 6. Stills with `node render.mjs frames <times> 0.35`, safe areas with `python3 survey.py name t0 t1 step`.
-7. Full render with `templates/render.yml` (ask the owner before pushing). Add sound after.
+7. Before the full render: main things checked alone, frames compared side by side with a good earlier film,
+   visible faults fixed.
+8. Full render with `templates/render.yml` (ask the owner before pushing). Add sound after.
