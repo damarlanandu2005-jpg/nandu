@@ -1,0 +1,144 @@
+# 3D story videos: how we work and why
+
+For a new chat: this explains the thinking behind the videos. **It is a guide, not a rulebook.**
+Understand what each choice is for, then use judgment. If a new story needs something different, do it and say why.
+Numbers here are values that worked once. Change them freely. The earlier rule-heavy pipelines and gates did not
+give the look the owner wanted, so do not rebuild them.
+
+## The owner's firm wishes (these are not suggestions)
+- Original stories, characters and art. Reference videos show a *look* only; never copy them. Never commit third-party files.
+- No paid services or sign-ups without asking. Do not use Gemini (no credits).
+- Do not use the owner's computer. Work in the cloud session.
+- The owner records the voice. Sound effects are made by code. No voice recordings in git (the repo is public).
+- No whoosh sounds on cuts. Mouths move only when a character is being quoted. Title and thumbnail never show the twist.
+- Talk in plain, simple words with concrete examples. When asked to only discuss, build nothing.
+- Say honestly what was checked, what was not, and what is still weak.
+- Do not touch already-uploaded videos.
+
+## How to pick (read the story first)
+Pick what serves the story, say why in one line, keep it short. The tea stall, grass and flood videos are
+examples, not templates. If unsure about a big choice (new look, new service), ask the owner one short question.
+
+**Fixed (this is our style):** 2D hand-drawn stickmen inside a code-built 3D world. Round hand-drawn head, dot hands,
+thin limbs, painted costume, no nose or ears. Everything below is a choice.
+
+**Place detail**
+- Plain: mood or action matters most.
+- Lived-in: add what a real one would have even if the script does not name it (tea stall: biscuit jars, mithai boxes,
+  radio, groceries).
+- Packed: the place itself is the story.
+
+**Camera:** calm, travelling, or fast and close.
+
+**Light and colour:** pick from time of day and mood (warm lamp against cool rain; bright sun with deep shade; dim fire
+and long shadows). Sunny-day numbers below do not fit a rainy night.
+
+**Checking depth**
+- Main character, or the thing the story is about: all three rounds, always.
+- Minor props: one check in the scene.
+- Important videos: also check expressions, actions and physics, and watch the moving frames.
+
+**Render**
+- Cloud session: stills and short tests.
+- GitHub: full videos (the repo is public, so it is free). Ask the owner before pushing.
+
+## The look we are after
+**2D hand-drawn stickmen living inside a code-built 3D toon world**, 9:16, bright and rich.
+- Character: big round hand-sketched head (a little wider than tall, slight wobble, thick line), dot hands, thin black
+  limbs, small legs, bean body curved at the hip, painted costume with light and shade, big clear expressions,
+  no nose or ears. Ink colour `#17101a`. No fixed hero; cast and costumes follow the story.
+- World: near, middle and far layers, so there is real depth. Small characters inside rich places.
+- Light: one clear light idea per place (sun, tube light, fire, candle). It lights the objects; characters keep their
+  own brightness plus a little tint of the place. Soft shadow under feet. Shine on metal, glass, paint.
+- Colour: warm light against cooler shade; each place or time of day gets its own mood. Watch for a scene turning
+  into one colour (the brewery went all brown-orange).
+- Camera: always gently moving; travels fast to the next place instead of a hard cut. Soft white fade only for time jumps.
+- Story: strong hook in the first line, length decided by the script.
+
+## One way that has worked (an example, not a recipe)
+1. **Script first**, short plain lines, one idea per line. For true stories, check facts on the web.
+   Give English and Telugu line for line (line N matches line N) so one picture can carry both.
+2. **Voice**: owner sends an mp3; find the time of every word and time the film to it (the aligner is not part of
+   this repo). If there is no voice yet, build with guessed timings and retime later.
+3. **Picture plan**: a new meaningful picture every 2-3 s, tied to the words (keep the times in one script file).
+4. **Build in code** with three.js. Everything is a pure function of time, so any frame can be rendered alone.
+5. **Check** (next section), then render, add sound, send the mp4.
+
+## Three rounds of checking (every important character, object and world)
+1. **Alone**, on its own sheet, from several angles. Does it read as what it is?
+2. **In the world**, beside a stickman, near and far. Size, light, shadow, depth, anything blocking or cut off.
+3. **Moving**, consecutive frames. Jumps, clipping, things moving the wrong way.
+
+Look at the pictures yourself and be suspicious: "does a stranger know what this is?" Real catches: seed heads like
+bananas, an open door that was a black hole, door leaves folding inward, a wheel under the door, a flood wave that
+looked like a curtain and then like milk. Checking only inside finished scenes misses these.
+For very important work a fresh pair of eyes helps (ask the owner before starting extra agents).
+
+Even for a stills-only test, do round 1 and round 2 (movement can wait). Say which rounds were done before being asked.
+When looking at a character, also check: do props or clothes cover the face or chin; is it clear which hand holds
+what; does anything cross the body in a confusing way?
+
+**Viewing one thing alone:** there is no ready-made tool for any object yet. `engine/sheet.mjs` shows characters. For an object, set
+`window.VIEW` (camera) or `window.ONLY` (show one thing) in the scene and render that frame.
+
+**Held things and moving cameras:** anything drawn on the character's flat card (glass, kettle) is not really in the
+world. If it should rest on a counter or table, make it a 3D object there, or it floats when seen from the side.
+After the last change, look at every camera angle again, not only the ones you edited.
+
+## Code map
+| File | What it does |
+|---|---|
+| `engine/stick.js` | stickman: faces, limbs, costumes, `drawStick` |
+| `engine/actor.js` | puts a drawn stickman on a card in the 3D world, with shadows |
+| `engine/common.js` | world helpers: materials, shapes, canvas textures, sky, sprites |
+| `engine/main.js` | demo scene: copy it to start a film |
+| `engine/render.mjs` | renders any frame or a part of the film |
+| `engine/sheet.mjs` | character check sheet (round 1: alone) |
+| `engine/survey.py` | contact sheets with Shorts safe-area boxes |
+
+**Building up a library:** when a character part, prop or effect is good and likely to be useful again, give it its
+own file in `engine/` and add it to a preview sheet. Pieces that did not pass the checks stay out.
+
+## Settings that worked
+- Frame 1080x1920, 24 fps. three.js, headless Chrome through Playwright, esbuild.
+- Renderer: antialias, NeutralToneMapping, exposure 1.08-1.12. MeshStandardMaterial for objects, rounded boxes.
+- Light: HemisphereLight about 1.25 (sky colour / ground bounce) + one warm DirectionalLight about 3, shadow map 2048,
+  bias -0.0004, normalBias 0.025-0.03. Light fog for depth. Sky painted on a canvas with clouds, also used as reflection.
+- Stickmen: drawn each frame on a canvas onto a flat card 2.4x2.4 units (feet 0.12 above the bottom edge), unlit
+  material so they stay bright, tinted per place, turned towards the camera, blob shadow plus a cut-out cast shadow.
+- Sunny day example: sky from `#d6ecfa` at the horizon to `#205cbe` above; sun `#ffe8bc`; fog `#c4ddf2` 0.006.
+- Grass: instanced blades in clumps (about 26,000 near per side, simpler blades farther away), root `#1c3f0e`,
+  middle `#6fae2c`, tip `#d6ee6a`. Wind in the vertex shader: big gust waves + smaller waves + flutter, blade bends
+  as an arc so it keeps its length, light sheen when bent, extra push from the passing bus.
+- Bus: teal `#1f8f96`, cream `#f6ead0`, red `#c8372c`, shiny chrome. Detail sells it: wheel arches, hub nuts, rivets,
+  wipers, grille, luggage, passengers, driver; it rocks when it brakes, wheels turn with the distance, dust and smoke.
+
+## Rain, night, signs and the Shorts screen (starting points)
+- Rain: thinner and fainter near the face. Ripples and splashes soft and varied; bright identical rings look like stickers.
+- Night or evening: the character keeps its brightness but takes some of the place's tint, so it does not look pasted
+  on. A firm shadow under the feet helps.
+- Telugu signs need a Telugu font in the render (the second tea stall test used Baloo Tammudu 2). The GitHub render
+  machine must get the same font; check a rendered sign letter by letter.
+- The Shorts app covers parts of the screen: roughly the bottom fifth, a strip on the right and a little at the top.
+  Keep faces and important words clear of them (rough figures; check on a phone).
+
+## Render and deliver
+- Quick stills: `cd engine && npm install`, then `node render.mjs frames 1.5,3 0.35` (output in `test/`). Set `CHROME`
+  to the browser path if it is not `/usr/bin/google-chrome`.
+- Full render: `templates/render.yml` renders in 20 parts and joins them into `silent.mp4`.
+- Sound goes on afterwards, on the same times as the picture.
+
+## Lessons and open weak points
+- Reflections, rain and glow support the scene. If they pull the eye away from the character, turn them down.
+- Soft things (steam, smoke, liquid) need volume and movement; thin flat lines read as squiggles.
+- A place should continue into its surroundings. A raised slab with nothing joining it looks like a toy model.
+- Build the thing the story is about first and spend the most care there.
+- Check that new geometry really appears (an instance limit once silently hid the wave's foam).
+- Simple parts stand out next to detailed ones: trees, hills, flames and thin liquid spurts still need work.
+- People often stand too still. Give everyone something small to do.
+- Stills cannot judge motion feel or sound. Ask the owner to watch and name the seconds that look wrong.
+- Shorts right strip: a lens shift per frame can slide the picture so talking characters sit at about 43% of the width. Check a 1-per-second survey sheet (`engine/survey.py`) before rendering; it catches characters cut off at the edge.
+- A plane faces +z: a sign seen from the other side is invisible (the EXIT sign was missing). Check long Telugu text fits its texture (the name board lost its first and last letters).
+
+## When this file is out of date
+After a film, add what was learned in a line or two. Keep it short; remove advice that stopped being true.
