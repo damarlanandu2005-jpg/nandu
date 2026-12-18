@@ -11,3 +11,7 @@ sheet.html
 *.mp4
 *.mp3
 *.wav
+!references/*.jpg
+_*
+asheet.png
+node_modules

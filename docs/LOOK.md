@@ -33,3 +33,19 @@ from behind is invisible. Shorts screen: bottom fifth, right strip and top are c
 - Soft things (steam, smoke, liquid) need volume and movement. Thin flat lines look like squiggles.
 - A place should continue into its surroundings. Check that new geometry really appears (an instance limit once hid foam).
 - Stills cannot judge motion or sound. Ask the owner to watch and name the seconds that look wrong.
+
+## Colour approach (every film, every asset)
+
+Never use one plain colour for a surface. Colour is built in four layers, all in `engine/look.js` and `engine/grade.js`.
+
+1. **Palette, not hex codes.** Each material has a name, one base colour and 5-7 close tints (a little lighter, darker, warmer, cooler). Assets never set a colour by hand. They tag the material: `mat.userData.pal = 'stone'`, then `paintAll(root)` paints it. A new material goes into `PALETTE` first.
+2. **Painted texture, three scales.** Big soft colour patches, medium strokes, small dabs. Pick the paint mode that fits the material: `dabs` (earth, road, leaves), `strokes` (wood, bark, grass), `blocks` (stone, tiles; every block gets its own tint and a dark gap), `wash` (painted walls and car paint; soft blobs, vertical streaks, darker dirt near the ground). Repeat the texture so the dabs stay small on screen.
+3. **Light colours the shadows.** Shadow colour is never set. It comes from a warm ground-bounce hemisphere light, so shadows turn brown-violet. A mood (`MOODS`: morning, noon, dusk, lamp) sets sun, sky, bounce, fog, exposure and character tint together. Characters take the mood tint but are never lit separately. Add a new mood as data, not code.
+4. **Final grade on every frame.** Saturation, contrast, soft glow, warm corner light, vignette, faint paper grain. No outlines on the world. Outline stays on characters only.
+
+**Rules**
+- Check the asset sheet with the palette on, not in grey.
+- Wall bases get a darker band, tops get a lighter edge.
+- If a surface still looks flat, add tints and contrast to its palette entry. Do not add a new effect pass.
+- Status: the system is a working base. Walls and car paint are still faint, and most assets are not tagged yet. Tag assets as they finish their rounds.
+- Gloss is set per palette entry (`gloss: true` gives painted metal a clear coat). Black and red paint must stay deep, never milky or foggy. If a colour looks washed out, check the painter fade first.

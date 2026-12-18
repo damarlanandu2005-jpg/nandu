@@ -29,6 +29,9 @@ For each asset in the list (vehicles too):
 3. **Round 3:** fix what is left, look again. **Stop.** If it is still weak, simplify it, or note the weakness and move on.
    Never loop further; this protects usage.
 
+**Check list, every round (look at each line):** paint (every material has a palette name, no plain colours); dark colours stay deep, no milky haze; shine (painted metal glossy, cloth and stone matte); glass (see-through, the inside exists, mirrors reflect the sky); light and shadow (casts and receives, no dark patches); fit (stands on the ground, nothing floats or pokes out, size next to the stickman); moving parts work (doors, wheels, hands, smoke).
+Sheet: `node assetsheet.mjs bike@3q,bike@side,bike@front,bike@back,bike@top` (one plain light, stickman beside it; `name:state@view`, for example `steamLoco:r1.1@side` checks the rods). Big assets (car, engine) may be split into parts, each with its own rounds. Colour method: see "Colour approach" in `LOOK.md`.
+
 Save time and usage: put several assets on one sheet, use small pictures (scale 0.3), look once per round.
 Every asset is a function with options (colour, size, flip), so it can be reused:
 `teaStall({colour, size, flip})`. Save it in `engine/assets/` and add one line to `engine/assets/INDEX.md`.

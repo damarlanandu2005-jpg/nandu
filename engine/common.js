@@ -36,3 +36,6 @@ export const sprite = (map, color, p, o = {}) => { const s = new THREE.Sprite(ne
 const grain = (base, dark, light, n, repeat, w = 256, h = 256, horiz = true) => canvasTex(w, h, (c) => { c.fillStyle = base; c.fillRect(0, 0, w, h); for (let i = 0; i < n; i++) { c.strokeStyle = i % 2 ? dark : light; c.lineWidth = 0.5 + rnd() * 2.2; const y = rnd() * h, x = rnd() * w; c.beginPath(); if (horiz) { c.moveTo(x, y); c.lineTo(x + 30 + rnd() * 120, y + (rnd() - 0.5) * 3); } else { c.moveTo(x, y); c.lineTo(x + (rnd() - 0.5) * 4, y + 30 + rnd() * 100); } c.stroke(); } }, repeat);
 export const cyl = (r1, r2, h, m, x, y, z, p, seg = 12) => add(new THREE.CylinderGeometry(r1, r2, h, seg), m, x, y, z, p);
 export {RoundedBoxGeometry};
+
+// reflections from the painted sky, so glossy and metal things shine instead of going dark
+export function lightEnv(renderer, scene, sky, strength = 0.7) { const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromEquirectangular(sky).texture; scene.environmentIntensity = strength; pm.dispose(); }
