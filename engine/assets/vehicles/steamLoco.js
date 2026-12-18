@@ -1,7 +1,7 @@
 // Indian steam locomotive, engine only (no tender, no carriages). Nose toward +x, wheels touch y=0, length about 8, height 3.7.
 // steamLoco({size}). userData: setRoll(dist) absolute distance driven (wheels, coupling rod, main rods, pistons move),
 // update(t) chimney smoke (pure function of t), chimney (Vector3 top), cab (Vector3 floor centre).
-import {THREE, mat, add, group, bx, rbx, puffT, rr} from '../common.js';
+import {THREE, mat, add, group, bx, rbx, puffT, rr} from '../../common.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0);
 function tube(a, b, r, m, p, seg = 8) { const d = b.clone().sub(a), len = d.length(), o = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, seg), m); o.position.copy(a).addScaledVector(d, 0.5); o.quaternion.setFromUnitVectors(UP, d.normalize()); o.castShadow = o.receiveShadow = true; p.add(o); return o; }
 function xcyl(r1, r2, len, m, x, y, z, p, seg = 24) { const o = add(new THREE.CylinderGeometry(r1, r2, len, seg), m, x, y, z, p); o.rotation.z = -Math.PI / 2; return o; }

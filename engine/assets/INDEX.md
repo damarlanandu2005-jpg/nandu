@@ -1,8 +1,11 @@
 # Asset index
 
-One line per finished asset: `file` - `function(options)` - what it is. Check here before building anything.
-Only assets that finished their rounds are listed.
+One line per asset family (not per variant). Check here before building anything. Presets are looks that passed their rounds.
+Only assets that finished their rounds are listed. Sheet: `node assetsheet.mjs name(option=value+option=value)@view`.
 
+## vehicles
+- vehicles/bike.js - bike({paint, size}) - Indian commuter motorcycle, nose +x. setRoll(dist), state('stand'|'ride'), seat, grips. Passed: red, size 1.
+- vehicles/steamLoco.js - steamLoco({size}) - Indian steam engine only, nose +x, length ~8. setRoll(dist) moves wheels, rods, pistons; update(t) chimney smoke. Passed: default. No valve gear, no rails.
 
-- bike.js: Indian commuter motorcycle, nose +x. bike({paint, size}). setRoll(dist), state("stand"|"ride"), seat, grips. Painted from round 1 (redpaint/leather palette). 3 rounds on sheet. Not yet tested in a world, moving, or with a rider.
-- steamLoco.js: Indian steam engine only (no tender, no carriages), nose +x, length ~8, height 3.7. steamLoco({size}). setRoll(dist) moves wheels, rods and pistons; update(t) chimney smoke (pure function of t); state("r<dist>") for sheet checks. Painted from round 1 (blackpaint, brass, coal, redpaint, leather). 3 rounds on sheet. Not yet tested in a world, on rails, or with smoke tinted by the mood light.
+## nature
+- nature/tree.js - tree({kind:'neem'|'banyan', height, seed, lean}) - kind neem: round canopy. kind banyan: wide canopy with aerial roots (weak: roots look like straight poles). Passed: neem height=3 (small), neem height=7 (big), banyan height=9 (2 rounds).

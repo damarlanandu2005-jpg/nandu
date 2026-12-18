@@ -21,6 +21,7 @@ export const PALETTE = {
   coal:     {mode: 'dabs',    base: '#1d1d22', tints: ['#2a2a30', '#141418', '#26262c', '#34343a', '#101014', '#3a3a42']},
   bark:     {mode: 'strokes', base: '#7a5a40', tints: ['#6a4c36', '#8a6a4c', '#5c4030', '#9a7a58', '#704f3a']},
   wood:     {mode: 'strokes', base: '#9a6a3c', tints: ['#8a5c34', '#aa7844', '#7e5230', '#b48650', '#94643a']},
+  leavesdark: {mode: 'dabs',  base: '#2e6418', tints: ['#3c741e', '#245414', '#34681c', '#1e4a14', '#447a24', '#2a5c22']},
   leaves:   {mode: 'dabs',    base: '#4e8a24', tints: ['#6aa62c', '#3c741e', '#82b834', '#5a9628', '#4a8a3a', '#97c04a']},
   grass:    {mode: 'strokes', base: '#8aa83c', tints: ['#6aa832', '#a3bb48', '#7a9a30', '#c9a84e', '#8ac23c', '#5a8a2c']},
 };

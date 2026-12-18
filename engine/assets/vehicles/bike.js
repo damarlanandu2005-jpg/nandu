@@ -1,7 +1,7 @@
 // Indian commuter motorcycle (Bullet style). Nose toward +x, wheels touch y=0, length about 1.9.
 // bike({paint:'redpaint'|'teal'|'ochre', size}). size scales the whole bike (stickman legs are short, try 0.9 for a rider). userData: setRoll(dist) absolute wheel roll, state('stand'|'ride') kickstand,
 // seat (Vector3 where a rider sits), grips [left, right] (Vector3 where hands go).
-import {THREE, mat, add, group, rbx, canvasTex} from '../common.js';
+import {THREE, mat, add, group, rbx, canvasTex} from '../../common.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0);
 function tube(a, b, r, m, p, seg = 8) { const d = b.clone().sub(a), len = d.length(), o = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, seg), m); o.position.copy(a).addScaledVector(d, 0.5); o.quaternion.setFromUnitVectors(UP, d.normalize()); o.castShadow = o.receiveShadow = true; p.add(o); return o; }
 function arc(R, w, a0, len, m, p, x, y) { const geo = new THREE.CylinderGeometry(R, R, w, 24, 1, true, a0, len); geo.rotateX(Math.PI / 2); const o = new THREE.Mesh(geo, m); o.position.set(x, y, 0); o.castShadow = o.receiveShadow = true; p.add(o); return o; }

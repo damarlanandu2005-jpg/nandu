@@ -34,8 +34,17 @@ Sheet: `node assetsheet.mjs bike@3q,bike@side,bike@front,bike@back,bike@top` (on
 
 Save time and usage: put several assets on one sheet, use small pictures (scale 0.3), look once per round.
 Every asset is a function with options (colour, size, flip), so it can be reused:
-`teaStall({colour, size, flip})`. Save it in `engine/assets/` and add one line to `engine/assets/INDEX.md`.
+`teaStall({colour, size, flip})`. Save it in `engine/assets/<category>/` and add one line to `engine/assets/INDEX.md`.
 Only assets that finished their rounds go in. Check the index before building anything: reuse beats rebuilding.
+
+### Library and reuse (every scene)
+Folders by category: `engine/assets/vehicles/`, `nature/`, `buildings/`, `props/` (add one when needed). One file per family. Variants are options or presets of the same file: a small and a big tree are `tree({height:3})` and `tree({height:7})`, not two files. A new file only for a truly different shape. Things used by one story only stay in that story's folder.
+For each scene, list the assets it needs and check `INDEX.md`:
+1. **Exact match:** use it. Look once on the sheet in the scene's light. No round used.
+2. **Same family, new options** (a bigger tree): look once. If good, add it as a preset in the index.
+3. **The family lacks something** (a new tree type): add an option inside the same function, defaults unchanged, then 3 rounds for the new part.
+4. **Nothing close:** new family, 3 rounds.
+**Guard:** before changing a shared function, keep its sheet (`cp asheet.png old.png`). After the change run `node assetsheet.mjs <same items> old.png`. Every old look must print 0 changed pixels. If not, undo the change or give the new look its own option. The index stays one line per family.
 
 ## 4. Build the world, step by step
 Before placing, check light, shine, shadow and how things interact, scene by scene (same 3 rounds, max).

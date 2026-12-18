@@ -1,27 +1,31 @@
-// asset check sheet (round 1/2/3): node assetsheet.mjs car,car:open,gopuram  ->  asheet.png
+// asset check sheet (round 1/2/3): node assetsheet.mjs bike@side,tree(kind=banyan+height=9)@3q,steamLoco:r1.1@side  ->  asheet.png
+// item = name[(option=value+option=value)][:state][@view]; view = 3q, side, front, back, top. Finds the asset by name in any assets/ folder.
 // Every asset stands beside a stickman (height and placement). "name:state" calls asset.userData.state(state) if present.
 import {chromium} from 'playwright';
 import {execSync} from 'node:child_process';
-import {writeFileSync} from 'node:fs';
+import {writeFileSync, readFileSync, readdirSync, statSync} from 'node:fs';
+import {join} from 'node:path';
+const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
+const files = walk('assets'), where = (n) => { const f = files.find((x) => x.endsWith('/' + n + '.js')); if (!f) throw new Error('no asset named ' + n); return './' + f; };
 const items = (process.argv[2] || '').split(',').filter(Boolean), cols = Math.min(3, items.length), rows = Math.ceil(items.length / cols), TW = 640, TH = 720;
-const names = [...new Set(items.map((s) => s.split('@')[0].split(':')[0]))];
+const names = [...new Set(items.map((s) => s.split('@')[0].split(':')[0].replace(/\(.*\)/, '')))];
 writeFileSync('_as_in.js', `
 import {THREE, makeSky, lightEnv} from './common.js';
 import {CAST, FACE, drawStick, rest} from './stick.js';
 import {actor} from './actor.js';
 import {paintAll} from './look.js';
-${names.map((n) => `import ${n} from './assets/${n}.js';`).join('\n')}
+${names.map((n) => `import ${n} from '${where(n)}';`).join('\n')}
 const lib = {${names.join(',')}};
 const items = ${JSON.stringify(items)}, cols = ${cols}, rows = ${rows}, TW = ${TW}, TH = ${TH};
 const out = document.createElement('canvas'); out.width = cols * TW; out.height = rows * TH; document.body.append(out); const oc = out.getContext('2d');
 const r = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); r.setSize(TW, TH); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.08;
 const sky = makeSky();
 items.forEach((it, i) => {
-  const [ns, view = '3q'] = it.split('@'); const [n, st] = ns.split(':'); const scene = new THREE.Scene(); scene.background = sky; lightEnv(r, scene, sky);
+  const [ns, view = '3q'] = it.split('@'); const [nm, st] = ns.split(':'); const mm = nm.match(/^(\\w+)(?:\\((.*)\\))?$/); const n = mm[1], op = {}; (mm[2] || '').split('+').filter(Boolean).forEach((kv) => { const [k, v] = kv.split('='); op[k] = isNaN(v) ? v : Number(v); }); const scene = new THREE.Scene(); scene.background = sky; lightEnv(r, scene, sky);
   scene.add(new THREE.HemisphereLight('#cfe6ff', '#6a8a3a', 1.1));
   const sun = new THREE.DirectionalLight('#ffe8bc', 3); sun.position.set(7, 12, 6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, {left: -14, right: 14, top: 14, bottom: -14, far: 60}); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; scene.add(sun);
   const gr = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({color: '#b9a98a', roughness: 1})); gr.rotation.x = -Math.PI / 2; gr.receiveShadow = true; scene.add(gr);
-  const a = lib[n]({state: st}); scene.add(a); paintAll(a); a.userData.state?.(st); a.userData.update?.(3);
+  const a = lib[n]({state: st, ...op}); scene.add(a); paintAll(a); a.userData.state?.(st); a.userData.update?.(3);
   const b = new THREE.Box3().setFromObject(a); const man = actor(scene); man.draw((c) => drawStick(c, CAST.man, rest({face: FACE.calm})));
   const fb = view === 'front' || view === 'back'; const mx = fb ? (b.max.x + b.min.x) / 2 : b.max.x + 0.8, mz = fb ? b.max.z + 0.55 : Math.min(b.max.z + 0.3, 1.5); man.root.position.set(mx, 0, mz);
   const bb = new THREE.Box3().setFromObject(a).union(new THREE.Box3(new THREE.Vector3(mx - 0.4, 0, mz), new THREE.Vector3(mx + 0.4, 1.45, mz)));
@@ -40,4 +44,10 @@ const b = await chromium.launch({executablePath: process.env.CHROME, args: ['--u
 const p = await b.newPage({viewport: {width: cols * TW, height: rows * TH}});
 p.on('pageerror', (e) => { console.log('ERR', e.message); }); p.on('console', (m) => m.type() === 'error' && console.log(m.text()));
 await p.goto(`file://${process.cwd()}/_as.html`); await p.waitForFunction('window.done', null, {timeout: 120000});
-await p.screenshot({path: 'asheet.png'}); await b.close();
+await p.screenshot({path: 'asheet.png'});
+// optional guard: node assetsheet.mjs <items> <old-sheet.png> prints how many pixels changed in each tile (0 = unchanged)
+if (process.argv[3]) { const b64 = readFileSync(process.argv[3]).toString('base64');
+  const res = await p.evaluate(async ([b64, cols, TW, TH, n]) => { const img = new Image(); img.src = 'data:image/png;base64,' + b64; await img.decode(); const c1 = document.querySelector('canvas'), c2 = document.createElement('canvas'); c2.width = img.width; c2.height = img.height; c2.getContext('2d').drawImage(img, 0, 0); const o = [];
+    for (let i = 0; i < n; i++) { const x = (i % cols) * TW, y = Math.floor(i / cols) * TH; if (x + TW > img.width || y + TH > img.height) { o.push('no old tile'); continue; } const A = c1.getContext('2d').getImageData(x, y, TW, TH).data, B = c2.getContext('2d').getImageData(x, y, TW, TH).data; let k = 0; for (let j = 0; j < A.length; j += 4) if (Math.abs(A[j] - B[j]) + Math.abs(A[j + 1] - B[j + 1]) + Math.abs(A[j + 2] - B[j + 2]) > 18) k++; o.push(k); } return o; }, [b64, cols, TW, TH, items.length]);
+  console.log('changed pixels per tile vs old sheet:', res.join(', ')); }
+await b.close();
