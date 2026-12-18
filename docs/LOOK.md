@@ -56,3 +56,8 @@ One rig sets all outdoor light (see PIPELINE step 4). Hours map to moods: night,
 grey the light and colour, thicken fog and make wet surfaces darker and shinier. Night has its own sky with stars.
 Weak for now: rain is plain white streaks (no splashes on assets), lamps have no shadows, wind moves only trees, palms and smoke,
 night is bluish and dim (tune per story), the sun disc is hidden when it rains, no clouds moving.
+
+## Lessons from the sand dam short (sanddam)
+- A ripple height that goes below the big ground plane lets the plane show through as dark patches: keep a bed above y 0 by more than the ripple.
+- A cut-away of the ground is best as a slice floating in the sky (own backdrop card, own camera), not a hole in the ground plane.
+- placecheck reports bank-top things as floating (it assumes ground y 0) and low bushes under trees as overlaps; judge them by looking at frames.

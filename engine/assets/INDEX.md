@@ -29,3 +29,10 @@ Only assets that finished their rounds are listed. Sheet: `node assetsheet.mjs n
 - buildings/mandapam.js - mandapam({cols, rows, w, d, h}) - open pillared hall with steps, brackets, striped cornice, merlons, 3 small gold kalasams, lit inside. Passed 2 rounds. Weak: pillars repeat, roof is flat.
 - props/flagstaff.js - flagstaff({height}) - gold flagstaff on stone steps with rings and finial. Passed 1 round. Weak: no flag or bells.
 
+
+## sand river story (stories/sanddam)
+- nature/sandRiver.js - sandRiver({length, width, bank, seed}) - dry sand river bed along x with soft ripples (bed about y 0.1), sloping earth banks and flat tops (userData.bankTop). Passed: length 220 width 14 (1 round, looked at in the scene). Weak: straight like a road, no cracks, no water.
+- nature/dryScrub.js - dryScrub({kind:'thorn'|'dead'|'tuft', size, seed}) - dry country plants: thorn bush of thin sticks with sparse dry leaves, bare forked tree, straw tuft. Passed: all three (2 rounds). Weak: no real thorns, no sway.
+- buildings/hut.js - hut({w, d, h, seed}) - village mud hut with a thatched hip roof, dark door and window, faint smoke (update). Front +z. Passed 1 round. Weak: roof is a plain pyramid.
+- props/vessels.js - vessels({kind:'pot'|'basket'|'bucket', size, fill}) - clay pot, cane basket (fill heaps sand), steel bucket. Passed 1 round. Weak: pot has no pattern.
+- buildings/sandDam.js - sandDam({mode:'hole'|'dam', w, d, lift}) - cut-away slice of a dry river bed (crust, sand, bedrock) seen from +z. hole: set({dig, marks, water, seep}, t) with a ruler. dam: set({wall, fill, rain, water, sun, filter}, t) stone wall, sand, rain drops, stored water, sun rays. States for the sheet: dug, half, built, wall, rain. Sheet view: @side (front is the +x side). Passed 3 rounds. Weak: rays are plain strips, sand has no visible grains, wall rows slide in.

@@ -25,6 +25,12 @@ export const PALETTE = {
   wood:     {mode: 'strokes', base: '#9a6a3c', tints: ['#8a5c34', '#aa7844', '#7e5230', '#b48650', '#94643a']},
   leavesdark: {mode: 'dabs',  base: '#2e6418', tints: ['#3c741e', '#245414', '#34681c', '#1e4a14', '#447a24', '#2a5c22']},
   leaves:   {mode: 'dabs',    base: '#4e8a24', tints: ['#6aa62c', '#3c741e', '#82b834', '#5a9628', '#4a8a3a', '#97c04a']},
+  sand:     {mode: 'dabs',    base: '#e2d0a2', tints: ['#ecdcb2', '#d6c291', '#e6d4a6', '#cdb785', '#f0e2bc', '#dcc89a', '#d2bd92']},
+  wetsand:  {mode: 'dabs',    base: '#a58b60', tints: ['#b39a6e', '#977f56', '#ad9468', '#8a7350', '#bba478', '#9c8460']},
+  thatch:   {mode: 'strokes', base: '#b99a4c', tints: ['#c9aa5c', '#a98a40', '#bfa050', '#977a38', '#d2b466', '#a08440']},
+  mudwall:  {mode: 'wash',    base: '#b88a5c', tints: ['#c69a6a', '#a87c50', '#bf9264', '#9c7248', '#cfa474', '#b08058']},
+  dryleaf:  {mode: 'dabs',    base: '#8e9446', tints: ['#a0a455', '#7c8238', '#98984a', '#b2a85c', '#6f7a34', '#a89c50']},
+  straw:    {mode: 'strokes', base: '#c8b05a', tints: ['#d6c068', '#b89c48', '#cfb85e', '#a88c3e', '#dccb78', '#bca552']},
   grass:    {mode: 'strokes', base: '#8aa83c', tints: ['#6aa832', '#a3bb48', '#7a9a30', '#c9a84e', '#8ac23c', '#5a8a2c']},
 };
 const pick = (p, i, s) => p.tints[Math.floor(rr(i, s) * p.tints.length)];
