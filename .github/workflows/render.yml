@@ -5,9 +5,9 @@ name: render
 on:
   workflow_dispatch:
     inputs:
-      story: {description: "story entry", default: "stories/kalasam/main.js"}
+      story: {description: "story entry", default: "stories/sanddam/main.js"}
   push:
-    branches: ["render", "render-kalasam"]
+    branches: ["render", "render-sanddam"]
     paths: ["engine/**", ".github/workflows/render.yml"]
 permissions:
   contents: read
@@ -33,7 +33,7 @@ jobs:
           echo "CHROME=$(find "$HOME/cft" -type f -name chrome | head -1)" >> "$GITHUB_ENV"
       - name: Render this part
         env:
-          ENTRY: ../${{ inputs.story || 'stories/kalasam/main.js' }}
+          ENTRY: ../${{ inputs.story || 'stories/sanddam/main.js' }}
         run: node render.mjs ${{ matrix.part }} 20
       - uses: actions/upload-artifact@v4
         with:
