@@ -5,7 +5,7 @@ description: Build a 9:16 animated film with 2D hand-drawn stickmen inside a cod
 
 # Stickman in a 3D world
 
-Read `docs/BLUEPRINT.md` (look, checks, settings) and `docs/STICKMAN.md` (characters). They are guides, not rules.
+Follow `docs/PIPELINE.md` step by step. Read `docs/BLUEPRINT.md` (look, checks, settings) and `docs/STICKMAN.md` (characters). They are guides, not rules.
 
 1. Script first: short plain lines, one idea per line.
 2. Picture plan: a new meaningful picture every 2-3 s, tied to the words.
