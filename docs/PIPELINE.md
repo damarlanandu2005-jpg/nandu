@@ -64,8 +64,9 @@ first, with the most care. Everything is a function of time: `frame(t)` draws ti
 People are never still.
 **Camera: `engine/camera.js`.** Shots are data: `{t, pos, look, fov, to, join}`; `t` = when the line starts in the voice.
 Wide shots show the place and where the people are; close shots show what the line talks about. Default join = the camera
-flies to the next shot (0.6 s, ends exactly at `t`), no hard cut. `join: 'cut'` only where a cut is truly needed;
+flies to the next shot (0.45 s, ends exactly at `t`), no hard cut. `join: 'cut'` only where a cut is truly needed;
 `join: 'fade'` for time jumps (soft white, `cam.fade(t)` goes to `grade.render`). Cutting is a guide, not a rule: fewer cuts feel more alive.
+Keep it lively, not slow: every shot over 1.5 s has a clear move (`to`: push in, pull back or slide, done in 2.2 s); `cam.check()` warns about shots with almost no move.
 Make the rough plan from the script, then set `t` from the voice. Check: `placecheck.mjs` (story sets `window.camReport = () => cam.check()`)
 flags moves above 40 units/s or turns above 150 deg/s (give that join a longer `fly`), and runs the placement check on every shot and every 0.5 s of the path.
 
@@ -78,8 +79,12 @@ Stills: `cd engine && npm install && node render.mjs frames 1.5,3 0.35` (output 
 Phone safe areas: `python3 survey.py name t0 t1 step`.
 
 ## 6. Audio (after the picture is done)
-Read the voice and time the film to its words. The owner will share links to meme sounds and a free sound
-library; use them for sound effects. Where a sound is missing, add a quiet effect made by code.
+Read the voice and time the film to its words. Funny background music and sound effects come from the owner's three sites:
+1. **Pixabay** (pixabay.com, sound effects and music): free for commercial use, no credit needed. Safest. Some music can still get a YouTube claim; keep the licence page.
+2. **Telugumemesounds** (owner's link; not checked, ask the owner for the exact address).
+3. **Myinstants** (myinstants.com): meme buttons. Many come from films or shows, so a mute or claim is possible. Use short clips, few, and tell the owner which ones.
+The workspace cannot download from these sites, so the owner downloads the chosen sounds and attaches them (or names them in `cues.json`);
+they go in a folder outside git (`_private/sounds/`). Write down for each used sound: site, name. Where a sound is missing, add a quiet effect made by code.
 Tools in `engine/audio/` (need numpy, scipy, ffmpeg):
 - `python3 voicetimes.py voice.mp3` lists the spoken lines with start and end times (from silence gaps). Set shot `t` from these.
 - `python3 mix.py --voice voice.mp3 --out mix.m4a --cues cues.json --weather weather.json [--sfxdir DIR]` mixes voice, sound cues
@@ -92,7 +97,9 @@ or voice recordings to git (the repo is public). If a site cannot be reached fro
 ## 7. Logo and watermark
 The owner shares the logo (a PNG with a clear background). It is added at the very end by `engine/finish.py`, never drawn
 inside the 3D scene: small (13% of the width), faint (55%), top-left, clear of the Shorts buttons (nothing in the top 8%, bottom 20%, right 15%).
-Never commit the logo if the owner says it is private.
+Two parts, like the owner's friend's channel: a small clear logo in the top-left corner (11% of the width, 90% strength) and one very
+faint big copy across the lower middle (70% of the width, 7% strength). Keep the logo file in `_private/` (not committed). Make it a round
+PNG with a clear background first (the owner's file has black corners).
 
 ## 8. Render and deliver
 Ask before pushing. Push the story branch and start `templates/render.yml` (copy to `.github/workflows/`; run from the Actions
