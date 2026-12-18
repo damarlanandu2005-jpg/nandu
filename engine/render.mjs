@@ -1,13 +1,14 @@
 // node render.mjs <part> <parts> | node render.mjs frames 0,24 [scale]      every frame depends only on its number
 import {chromium} from 'playwright';
 import {execSync} from 'node:child_process';
-import {writeFileSync, mkdirSync} from 'node:fs';
+import {writeFileSync, mkdirSync, existsSync} from 'node:fs';
 import os from 'node:os';
 const start = Date.now(), test = process.argv[2] === 'frames', scale = test ? Number(process.argv[4] ?? 0.5) : 1;
-execSync(`npx esbuild main.js --bundle --format=iife --loader:.woff2=dataurl --define:SCALE=${scale} --outfile=bundle.js --log-level=warning`);
+execSync(`npx esbuild ${process.env.ENTRY ?? 'main.js'} --bundle --format=iife --loader:.woff2=dataurl --define:SCALE=${scale} --outfile=bundle.js --log-level=warning`);
 writeFileSync('page.html', '<!doctype html><meta charset="utf-8"><body style="margin:0"><script src="bundle.js"></script></body>');
 const browser = await chromium.launch({executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--allow-file-access-from-files']});
 const page = await browser.newPage({viewport: {width: Math.round(1080 * scale), height: Math.round(1920 * scale)}});
+page.on('console', (m) => ['error', 'warning'].includes(m.type()) && console.log(m.type(), m.text().slice(0, 600)));
 page.on('pageerror', (e) => { console.log('ERROR', e.message); process.exit(1); });
 await page.goto(`file://${process.cwd()}/page.html`, {timeout: 240000});
 await page.waitForFunction('window.done', null, {timeout: 240000});
@@ -15,7 +16,7 @@ if (process.env.VIEW) await page.evaluate((v) => { window.VIEW = JSON.parse(v); 
 const {TOTAL, FPS} = await page.evaluate(() => ({TOTAL: window.TOTAL, FPS: window.FPS}));
 const part = Number(process.argv[2] ?? 0), parts = Number(process.argv[3] ?? 1);
 // parts take every N-th frame, so slow and fast scenes are shared evenly
-const list = test ? process.argv[3].split(',').map((s) => Math.round(Number(s) * FPS)) : [...Array(TOTAL).keys()].filter((n) => n % parts === part);
+const list = test ? process.argv[3].split(',').map((s) => Math.round(Number(s) * FPS)) : [...Array(TOTAL).keys()].filter((n) => n % parts === part && !(process.env.RESUME && existsSync(`out/wf/${String(n).padStart(4, '0')}.jpg`)));
 const loaded = Date.now(), dir = test ? 'test' : 'out/wf';
 mkdirSync(dir, {recursive: true});
 const times = [];

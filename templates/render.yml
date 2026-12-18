@@ -5,9 +5,9 @@ name: render
 on:
   workflow_dispatch:
     inputs:
-      story: {description: "story entry", default: "stories/temple/main.js"}
+      story: {description: "story entry", default: "stories/kalasam/main.js"}
   push:
-    branches: ["render"]
+    branches: ["render", "render-kalasam"]
     paths: ["engine/**", ".github/workflows/render.yml"]
 permissions:
   contents: read
@@ -32,6 +32,8 @@ jobs:
           npx -y @puppeteer/browsers install chrome@158.0.8127.88 --path "$HOME/cft"
           echo "CHROME=$(find "$HOME/cft" -type f -name chrome | head -1)" >> "$GITHUB_ENV"
       - name: Render this part
+        env:
+          ENTRY: ../${{ inputs.story || 'stories/kalasam/main.js' }}
         run: node render.mjs ${{ matrix.part }} 20
       - uses: actions/upload-artifact@v4
         with:
