@@ -1,7 +1,7 @@
 // Indian steam locomotive, engine only (no tender, no carriages). Nose toward +x, wheels touch y=0, length about 8, height 3.7.
 // steamLoco({size}). userData: setRoll(dist) absolute distance driven (wheels, coupling rod, main rods, pistons move),
 // update(t) chimney smoke (pure function of t), chimney (Vector3 top), cab (Vector3 floor centre).
-import {THREE, mat, add, group, bx, rbx, puffT, rr} from '../../common.js';
+import {THREE, mat, add, group, bx, rbx, puffT, rr, localWind} from '../../common.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0);
 function tube(a, b, r, m, p, seg = 8) { const d = b.clone().sub(a), len = d.length(), o = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, seg), m); o.position.copy(a).addScaledVector(d, 0.5); o.quaternion.setFromUnitVectors(UP, d.normalize()); o.castShadow = o.receiveShadow = true; p.add(o); return o; }
 function xcyl(r1, r2, len, m, x, y, z, p, seg = 24) { const o = add(new THREE.CylinderGeometry(r1, r2, len, seg), m, x, y, z, p); o.rotation.z = -Math.PI / 2; return o; }
@@ -63,9 +63,9 @@ export default function steamLoco({size = 1} = {}) {
   // chimney smoke: sprites, each a pure function of time
   const N = 16, LIFE = 3.2, puffs = [], sm = group(0, 0, 0, g);
   for (let i = 0; i < N; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({map: puffT, transparent: true, depthWrite: false})); sm.add(s); puffs.push(s); }
-  function update(t) { puffs.forEach((s, i) => { const q = t - i * LIFE / N, age = ((q % LIFE) + LIFE) % LIFE, u = age / LIFE, rn = rr(i + Math.floor(q / LIFE) * 16, 5);
-    s.position.set(4.3 - 0.5 * age - 0.06 * age * age + (rn - 0.5) * 0.2 * u, 3.7 + 1.25 * age - 0.1 * age * age, (rn - 0.5) * 0.5 * u); s.scale.setScalar(0.5 + 2.4 * u * (0.8 + 0.4 * rn));
-    s.material.opacity = Math.pow(1 - u, 1.3) * 0.9 * Math.min(1, age * 5); const c = 0.16 + 0.7 * Math.pow(u, 0.8); s.material.color.setRGB(c, c, c + 0.02); }); }
+  function update(t, world) { const wl = world ? localWind(g, world) : null, lc = world ? world.light : null; puffs.forEach((s, i) => { const q = t - i * LIFE / N, age = ((q % LIFE) + LIFE) % LIFE, u = age / LIFE, rn = rr(i + Math.floor(q / LIFE) * 16, 5);
+    s.position.set(4.3 - 0.5 * age - 0.06 * age * age + (rn - 0.5) * 0.2 * u, 3.7 + 1.25 * age - 0.1 * age * age, (rn - 0.5) * 0.5 * u); if (wl) s.position.addScaledVector(wl, (0.25 + 0.9 * world.wind.strength) * age * age * 0.5 / size); s.scale.setScalar(0.5 + 2.4 * u * (0.8 + 0.4 * rn));
+    s.material.opacity = Math.pow(1 - u, 1.3) * 0.9 * Math.min(1, age * 5); const c = 0.16 + 0.7 * Math.pow(u, 0.8); s.material.color.setRGB(c, c, c + 0.02); if (lc) s.material.color.multiply(lc.color).multiplyScalar(lc.level); }); }
   update(0);
   g.userData = {setRoll, update, state(s) { if (s && s[0] === 'r') setRoll(parseFloat(s.slice(1))); }, chimney: V(4.3, 3.7, 0).multiplyScalar(size), cab: V(-2.0, 1.5, 0).multiplyScalar(size)};
   return g;

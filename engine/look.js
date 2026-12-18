@@ -63,6 +63,8 @@ export const MOODS = {
     grade: {sat: 1.08, con: 1.04, glow: 0.12, corner: '#fff0c0', cornerA: 0.15, vig: '#b8aab8', vigA: 0.12, grain: 0.14}},
   dusk:    {sky: 'gold', sun: '#ff9c48', sunI: 3.6, hemiSky: '#b49cdc', hemiGround: '#a8542c', hemiI: 1.0, fog: '#f0945c', fogD: 0.01, env: 0.4, exposure: 1.1, char: '#ffd6ae', lamp: 0.3,
     grade: {sat: 1.14, con: 1.05, glow: 0.2, corner: '#ff9440', cornerA: 0.45, vig: '#a88ab4', vigA: 0.2, grain: 0.14}},
+  night:   {sky: 'night', sun: '#9ab4ff', sunI: 1.5, hemiSky: '#3a4c88', hemiGround: '#3a2a40', hemiI: 1.0, fog: '#141c38', fogD: 0.012, env: 0.25, exposure: 1.2, char: '#b8c6f0', lamp: 1,
+    grade: {sat: 1.05, con: 1.06, glow: 0.18, corner: '#8aa0ff', cornerA: 0.18, vig: '#0a1030', vigA: 0.3, grain: 0.14}},
   lamp:    {sky: 'day',  sun: '#ffd8a0', sunI: 0.35, hemiSky: '#e8c890', hemiGround: '#7a4a28', hemiI: 0.85, fog: '#c89860', fogD: 0.012, env: 0.2, exposure: 1.3, char: '#ffe2b8', lamp: 1,
     grade: {sat: 1.12, con: 1.06, glow: 0.22, corner: '#ff9440', cornerA: 0.4, vig: '#7a5060', vigA: 0.28, grain: 0.14}},
 };
@@ -71,7 +73,11 @@ export function mixMood(a, b = a, u = 0) { const A = MOODS[a], B = MOODS[b], m =
   for (const k of ['sun', 'hemiSky', 'hemiGround', 'fog', 'char']) m[k] = cl(A[k], B[k], u); for (const k of ['sunI', 'hemiI', 'fogD', 'env', 'exposure', 'lamp']) m[k] = L(A[k], B[k], u);
   for (const k of ['corner', 'vig']) m.grade[k] = cl(A.grade[k], B.grade[k], u); for (const k of ['sat', 'con', 'glow', 'cornerA', 'vigA', 'grain']) m.grade[k] = L(A.grade[k], B.grade[k], u); return m; }
 // rig: {renderer, scene, sun, hemi, skies}. Call every frame; returns the mood so the caller can tint people and set lamps.
-export function makeSkies(renderer) { const pm = new THREE.PMREMGenerator(renderer), out = {}; for (const [k, g] of [['day', false], ['gold', true]]) { const t = makeSky(g); out[k] = {bg: t, env: pm.fromEquirectangular(t).texture}; } pm.dispose(); return out; }
+function nightSky() { const cv = document.createElement('canvas'); cv.width = 2048; cv.height = 1024; const c = cv.getContext('2d'), g = c.createLinearGradient(0, 0, 0, 1024);
+  g.addColorStop(0, '#050818'); g.addColorStop(0.45, '#0f1838'); g.addColorStop(0.5, '#233258'); g.addColorStop(0.52, '#101830'); g.addColorStop(1, '#080c1c'); c.fillStyle = g; c.fillRect(0, 0, 2048, 1024);
+  for (let i = 0; i < 1500; i++) { const x = rr(i, 41) * 2048, y = Math.pow(rr(i, 42), 1.4) * 500, s = 0.6 + rr(i, 43) * rr(i, 44) * 2.2; c.globalAlpha = 0.25 + rr(i, 45) * 0.75; c.fillStyle = rr(i, 46) > 0.8 ? '#ffe6c0' : '#dfe8ff'; c.beginPath(); c.arc(x, y, s, 0, 7); c.fill(); } c.globalAlpha = 1;
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.mapping = THREE.EquirectangularReflectionMapping; return t; }
+export function makeSkies(renderer) { const pm = new THREE.PMREMGenerator(renderer), out = {}; for (const [k, g] of [['day', false], ['gold', true]]) { const t = makeSky(g); out[k] = {bg: t, env: pm.fromEquirectangular(t).texture}; } const nt = nightSky(); out.night = {bg: nt, env: pm.fromEquirectangular(nt).texture}; pm.dispose(); return out; }
 export function applyMood(rig, a, b, u) { const m = mixMood(a, b, u), {scene, sun, hemi, renderer, skies} = rig;
   sun.color.copy(m.sun); sun.intensity = m.sunI; hemi.color.copy(m.hemiSky); hemi.groundColor.copy(m.hemiGround); hemi.intensity = m.hemiI;
   scene.fog.color.copy(m.fog); scene.fog.density = m.fogD; scene.environmentIntensity = m.env; scene.background = skies[m.sky].bg; scene.environment = skies[m.sky].env; renderer.toneMappingExposure = m.exposure; return m; }

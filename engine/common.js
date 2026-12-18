@@ -39,3 +39,12 @@ export {RoundedBoxGeometry};
 
 // reflections from the painted sky, so glossy and metal things shine instead of going dark
 export function lightEnv(renderer, scene, sky, strength = 0.7) { const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromEquirectangular(sky).texture; scene.environmentIntensity = strength; pm.dispose(); }
+
+// Rotate an object about a pivot point (given in its parent's space). Used for sway: trunk fixed, crown bends.
+export function rotAbout(o, pivot, euler) { o.quaternion.setFromEuler(euler); o.position.copy(pivot).sub(pivot.clone().applyQuaternion(o.quaternion)); }
+// A tapered cylinder between two points.
+export function tube(a, b, r0, r1, m, p, seg = 8) { const d = b.clone().sub(a), len = d.length(), o = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, len, seg), m); o.position.copy(a).addScaledVector(d, 0.5); o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); o.castShadow = o.receiveShadow = true; p?.add(o); return o; }
+// Bend a crown (or any part) about a pivot toward the wind. host = the asset root (to find where it stands and which way it faces).
+const _q = new THREE.Quaternion(), _p = new THREE.Vector3();
+export function localWind(host, world) { return world.windVec.clone().applyQuaternion(host.getWorldQuaternion(_q).invert()); }
+export function swayPart(part, pivot, host, t, world, amp = 0.05, phase = 0, flutter = 1) { if (!world) return; host.getWorldPosition(_p); const a = world.sway(_p.x, _p.z, t + phase) * amp * flutter, w = localWind(host, world); rotAbout(part, pivot, new THREE.Euler(a * w.z, 0, -a * w.x)); }

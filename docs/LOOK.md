@@ -50,3 +50,9 @@ Never use one plain colour for a surface. Colour is built in four layers, all in
 - Status: the system is a working base. Walls and car paint are still faint, and most assets are not tagged yet. Tag assets as they finish their rounds.
 - Gloss is set per palette entry (`gloss: true` gives painted metal a clear coat). Black and red paint must stay deep, never milky or foggy. If a colour looks washed out, check the painter fade first.
 - Known faults (not fixed yet): the painter tiles do not wrap seamlessly, so wide ground shows tile seams; unlit smoke sprites do not take the mood tint.
+
+## World rig (sun, moon, weather, wind)
+One rig sets all outdoor light (see PIPELINE step 4). Hours map to moods: night, morning, noon, dusk, night. Rain and cloud
+grey the light and colour, thicken fog and make wet surfaces darker and shinier. Night has its own sky with stars.
+Weak for now: rain is plain white streaks (no splashes on assets), lamps have no shadows, wind moves only trees, palms and smoke,
+night is bluish and dim (tune per story), the sun disc is hidden when it rains, no clouds moving.

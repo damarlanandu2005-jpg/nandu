@@ -47,7 +47,13 @@ For each scene, list the assets it needs and check `INDEX.md`:
 **Guard:** before changing a shared function, keep its sheet (`cp asheet.png old.png`). After the change run `node assetsheet.mjs <same items> old.png`. Every old look must print 0 changed pixels. If not, undo the change or give the new look its own option. The index stays one line per family.
 
 ## 4. Build the world, step by step
-Before placing, check light, shine, shadow and how things interact, scene by scene (same 3 rounds, max).
+Make the world rig first: `makeWorld({renderer, scene, camera, timeline})` from `engine/world.js`. The timeline is keys
+`{t, hour, rain, cloud, wind, dir}`. The rig moves sun and moon by hour, sets sky, fog, shadow and colour, makes rain with
+ripples and a wet look, gives wind, and switches lamps on at dusk with flicker. **Never set light by hand on an asset.**
+Per frame: place camera, `world.update(t)` (returns the mood for `grade.render`). After placing and `paintAll(scene)`,
+call `world.register(scene)`. Assets only say how they react: `userData.update(t, world)` (sway with `swayPart`, smoke drift,
+`world.light` tint) and `userData.lamp`. No world given = the asset must look exactly as before (old-picture guard).
+Example scene: `stories/worldtest/main.js`. Check light, shine, shadow and how things interact, scene by scene (same 3 rounds, max).
 Place assets one by one. Reuse the same asset in other places with small changes. Build the thing the story is about
 first, with the most care. Everything is a function of time: `frame(t)` draws time `t`, so any frame renders alone.
 Camera always gently moving. Time jumps use a soft white fade. People are never still.
