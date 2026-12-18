@@ -107,7 +107,7 @@ inside the 3D scene: small, top-left.
 | Caption (one word at a time) | centred, middle of the word at 85% of the height | big bold Telugu, font 118 px, 22 px dark outline | white fill, dark outline, pops in over 0.1 s |
 | Title board on top | **none** (the owner removed it) | | |
 `engine/finish.py` does the logo and the watermark (defaults are the numbers above); the caption is drawn in the story (`caption()` in `stories/kalasam/main.js`, `H * 0.85`).
-Keep the logo file in `_private/` (not committed; the repo is public). A new chat must ask the owner to attach the logo again; make it a round PNG with a clear background first (the owner's file has black corners).
+The round logo is saved in the repo at `brand/logo_round.png` (the owner chose to store it, knowing the repo is public). Use it with `finish.py --logo brand/logo_round.png`.
 
 ## 8. Render and deliver
 Render on GitHub Actions in parts (the owner wants this, not a long local render). Ask before pushing a story branch, then copy `templates/render.yml`

@@ -7,7 +7,7 @@ It holds the workflow, the skill and the engine. No videos, sounds or assets.
 `references/` shows how characters and light should look. The engine is in `engine/`.
 
 ## Owner's wishes
-- Original stories, characters and art. Never commit third-party files or voice recordings (the repo is public).
+- Original stories, characters and art. Never commit third-party files or voice recordings (the repo is public). The owner's own round logo is the one exception: `brand/logo_round.png`, saved at the owner's request.
 - No paid services or sign-ups without asking. Do not use Gemini.
 - Do not use the owner's computer. Work in the cloud session.
 - No whoosh sounds on cuts. Mouths move only when a character is quoted. Title and thumbnail never show the twist.
