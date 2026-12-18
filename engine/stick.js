@@ -199,3 +199,5 @@ export const CAST = {
   man: {hair: '#1c1418', top: 'shirt', c1: '#2f8fc4', c2: '#ffffff'},
   woman: {hat: 'bun', hair: '#2a1c18', top: 'saree', c1: '#c8362c', c2: '#ffcb30', blouse: '#2f7a4a', bindi: true},
 };
+// palms together in front of the chest (namaste); pose hands should be near each other
+export function namaste(c, h) { const x = (h.A[0] + h.B[0]) / 2, y = (h.A[1] + h.B[1]) / 2; shape(c, '#fdfaf6', () => { c.moveTo(x, y - 0.06); c.quadraticCurveTo(x + 0.055, y + 0.0, x, y + 0.13); c.quadraticCurveTo(x - 0.055, y + 0.0, x, y - 0.06); }, 0.022); }
