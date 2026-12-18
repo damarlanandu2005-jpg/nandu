@@ -1,6 +1,11 @@
-# Template: copy to .github/workflows/render.yml to use. Renders in 20 parts on a push to branch "render".
+# Template: copy to .github/workflows/render.yml on the story branch. Renders in 20 parts, joins them into a SILENT film.mp4
+# and a contact sheet (1 frame per second). Start it from the Actions tab (pick the story) or by pushing to branch "render".
+# The voice, sounds and logo are never in git: sound and logo are added afterwards in the workspace with engine/finish.py.
 name: render
 on:
+  workflow_dispatch:
+    inputs:
+      story: {description: "story entry", default: "stories/temple/main.js"}
   push:
     branches: ["render"]
     paths: ["engine/**", ".github/workflows/render.yml"]
@@ -48,3 +53,9 @@ jobs:
           ffmpeg -v error -framerate 24 -i out/wf/%04d.jpg -c:v libx264 -crf 19 -pix_fmt yuv420p -movflags +faststart film.mp4
       - uses: actions/upload-artifact@v4
         with: {name: video, path: film.mp4, retention-days: 14}
+      - name: Contact sheet, 1 frame per second
+        run: |
+          secs=$(ffprobe -v error -show_entries format=duration -of csv=p=0 film.mp4 | cut -d. -f1)
+          ffmpeg -v error -i film.mp4 -vf "fps=1,scale=216:-1,tile=10x$(( (secs + 9) / 10 ))" -frames:v 1 contact.jpg
+      - uses: actions/upload-artifact@v4
+        with: {name: contact, path: contact.jpg, retention-days: 14}

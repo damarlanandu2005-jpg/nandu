@@ -90,11 +90,16 @@ Example: `stories/worldtest/` (`weather.json`, `cues.json`). Checked by numbers 
 or voice recordings to git (the repo is public). If a site cannot be reached from the workspace, ask the owner to attach the file.
 
 ## 7. Logo and watermark
-The owner will share the channel logo and watermark. Add them at the end.
+The owner shares the logo (a PNG with a clear background). It is added at the very end by `engine/finish.py`, never drawn
+inside the 3D scene: small (13% of the width), faint (55%), top-left, clear of the Shorts buttons (nothing in the top 8%, bottom 20%, right 15%).
+Never commit the logo if the owner says it is private.
 
 ## 8. Render and deliver
-Ask before pushing. Push the story branch; `templates/render.yml` renders in 20 parts and joins them. The video is a
-download on the Actions run (never committed). Check real frames of the finished file (1080x1920, 24 fps).
+Ask before pushing. Push the story branch and start `templates/render.yml` (copy to `.github/workflows/`; run from the Actions
+tab and pick the story). It renders in 20 parts and joins them into a **silent** `film.mp4` plus `contact.jpg` (1 frame per second).
+Download both (never commit them). Look at the contact sheet first: wrong frames are cheaper to find there than in the video.
+Then, in the workspace: `python3 engine/finish.py --video film.mp4 --audio mix.m4a --logo logo.png --out final.mp4`
+(it warns if sound and picture differ by more than 0.3 s). Check real frames of `final.mp4` (1080x1920, 24 fps).
 Send the mp4 with one line, and say what was checked, what was not, and what is still weak.
 
 ## Keeping the repo findable
