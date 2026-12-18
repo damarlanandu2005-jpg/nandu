@@ -83,6 +83,8 @@ function hats(c, sp, yaw) {
     for (const [x, y, r] of [[-0.15, 0.4, 0.12], [0.15, 0.4, 0.12], [-0.07, 0.5, 0.13], [0.07, 0.5, 0.13], [0, 0.36, 0.13]]) oval(c, x, y, r, r * 0.92, '#fffdf8', 0, 0.024);
     shape(c, '#fffdf8', () => c.roundRect(-0.215, 0.16, 0.43, 0.17, 0.035), 0.026);
     line(c, 'rgba(120,120,150,.4)', 0.012, () => { c.moveTo(-0.07, 0.34); c.lineTo(-0.075, 0.5); c.moveTo(0.07, 0.34); c.lineTo(0.075, 0.5); });
+  } else if (sp.hat === 'tuft') {      // shaved head with a small tuft (kudumi) at the back
+    oval(c, 0.1, 0.215, 0.06, 0.055, sp.tuft, 0, 0.026);
   } else if (sp.hat === 'bun') {
     oval(c, 0, 0.34, 0.11, 0.095, sp.hair, 0, 0.026);
     if (sp.jasmine) for (let i = 0; i < 7; i++) { const a = i / 7 * TAU; oval(c, Math.cos(a) * 0.12, 0.34 + Math.sin(a) * 0.1, 0.03, 0.028, '#fffbe8', 0, 0.01); }
@@ -146,6 +148,13 @@ function body(c, sp) {
     shape(c, sp.c1, () => { c.moveTo(-0.24, 0.5); c.lineTo(-0.05, 0.5); c.lineTo(0.27, -0.12); c.lineTo(0.06, -0.12); c.closePath(); }, 0.016);
     line(c, sp.c2, 0.026, () => { c.moveTo(-0.05, 0.47); c.lineTo(0.255, -0.1); }); for (let i = 0; i < 4; i++) line(c, 'rgba(255,255,255,.3)', 0.008, () => { c.moveTo(-0.15 + i * 0.05, 0.2 - i * 0.07); c.lineTo(-0.1 + i * 0.05, -0.1); });
     line(c, sp.c2, 0.03, () => { c.moveTo(-0.3, -0.04); c.lineTo(0.3, -0.04); });
+  } else if (k === 'pujari') {        // bare chest, white dhoti at the hip, ash stripes, sacred thread, shoulder cloth
+    c.fillStyle = sp.c1; c.fillRect(-0.3, -0.2, 0.6, 0.75);
+    shape(c, sp.c2, () => { c.moveTo(-0.3, -0.2); c.lineTo(-0.3, 0.08); c.quadraticCurveTo(0, 0.0, 0.3, 0.08); c.lineTo(0.3, -0.2); }, 0.016);
+    for (let i = 0; i < 3; i++) line(c, '#f4efe6', 0.016, () => { c.moveTo(-0.07, 0.26 - i * 0.045); c.quadraticCurveTo(0, 0.275 - i * 0.045, 0.07, 0.26 - i * 0.045); });
+    line(c, '#f4efe6', 0.011, () => { c.moveTo(-0.15, 0.5); c.lineTo(0.17, 0.03); });
+    shape(c, sp.shawl ?? '#e8892a', () => { c.moveTo(-0.26, 0.5); c.lineTo(-0.1, 0.5); c.lineTo(0.26, -0.02); c.lineTo(0.3, 0.2); c.lineTo(0.0, 0.52); c.closePath(); }, 0.014);
+    line(c, '#ffd24a', 0.012, () => { c.moveTo(-0.09, 0.49); c.lineTo(0.26, -0.01); });
   } else if (k === 'dress') {
     c.fillStyle = sp.c2; c.fillRect(-0.3, 0.1, 0.6, 0.05); for (let i = 0; i < 14; i++) dot(c, ((i * 0.37) % 0.4) - 0.2, ((i * 0.23) % 0.45) - 0.03, 0.017, '#fff4d8');
   }
@@ -177,6 +186,7 @@ export function drawStick(c, sp, p) {
   const fx = p.yaw * 0.11;
   c.save(); c.translate(0, -0.012); drawFace(c, p.face, fx); c.restore();
   if (sp.bindi) dot(c, fx, 0.128, 0.022, '#c8201c');
+  if (sp.vibhuti) { for (let i = 0; i < 3; i++) line(c, '#9a92aa', 0.017, () => { c.moveTo(fx - 0.08, 0.16 + i * 0.036); c.lineTo(fx + 0.08, 0.16 + i * 0.036); }); dot(c, fx, 0.125, 0.018, '#d8332f'); }
   if (sp.tilak) { line(c, '#d8332f', 0.022, () => { c.moveTo(fx, 0.12); c.lineTo(fx, 0.2); }); line(c, '#ffd24a', 0.012, () => { c.moveTo(fx - 0.035, 0.145); c.lineTo(fx - 0.035, 0.19); c.moveTo(fx + 0.035, 0.145); c.lineTo(fx + 0.035, 0.19); }); }
   if (sp.glass) { line(c, '#e5b13a', 0.017, () => c.arc(fx + 0.088, 0.0, 0.07, 0, TAU)); line(c, '#e5b13a', 0.008, () => { c.moveTo(fx + 0.15, -0.035); c.quadraticCurveTo(fx + 0.22, -0.2, fx + 0.12, -0.27); }); }
   if (sp.specs) { for (const sd of [-1, 1]) line(c, '#5a3a1a', 0.015, () => c.arc(fx + sd * 0.09, 0.0, 0.068, 0, TAU)); line(c, '#5a3a1a', 0.012, () => { c.moveTo(fx - 0.022, 0.012); c.quadraticCurveTo(fx, 0.035, fx + 0.022, 0.012); }); }
@@ -196,6 +206,14 @@ export function drawStick(c, sp, p) {
 
 /* ---------- cast: a costume is just a small object. Make your own for each story. ---------- */
 export const CAST = {
+  pujari: {hat: 'tuft', tuft: '#1c1418', top: 'pujari', c1: '#d9a273', c2: '#fffaf0', shawl: '#e8892a', vibhuti: true},
   man: {hair: '#1c1418', top: 'shirt', c1: '#2f8fc4', c2: '#ffffff'},
   woman: {hat: 'bun', hair: '#2a1c18', top: 'saree', c1: '#c8362c', c2: '#ffcb30', blouse: '#2f7a4a', bindi: true},
 };
+
+/* ---------- small props held by hands (use in pose.over) ---------- */
+// palms together in front of the chest (namaste); pose hands should be near each other
+export function namaste(c, h) { const x = (h.A[0] + h.B[0]) / 2, y = (h.A[1] + h.B[1]) / 2; shape(c, '#fdfaf6', () => { c.moveTo(x, y - 0.06); c.quadraticCurveTo(x + 0.055, y + 0.0, x, y + 0.13); c.quadraticCurveTo(x - 0.055, y + 0.0, x, y - 0.06); }, 0.022); }
+// brass aarti plate with a flame; t drives the flicker
+export function aartiPlate(c, h, t = 0) { const [x, y] = h; shape(c, '#e3b23c', () => c.ellipse(x, y - 0.02, 0.15, 0.04, 0, 0, TAU), 0.018); shape(c, '#c98f1f', () => c.ellipse(x, y - 0.005, 0.07, 0.022, 0, 0, TAU), 0.012);
+  const f = 1 + Math.sin(t * 17) * 0.12; shape(c, '#ffb830', () => { c.moveTo(x, y + 0.0); c.quadraticCurveTo(x + 0.05, y + 0.07, x, y + 0.17 * f); c.quadraticCurveTo(x - 0.05, y + 0.07, x, y + 0.0); }, 0.012); shape(c, '#fff3b0', () => { c.moveTo(x, y + 0.01); c.quadraticCurveTo(x + 0.022, y + 0.06, x, y + 0.1 * f); c.quadraticCurveTo(x - 0.022, y + 0.06, x, y + 0.01); }, 0); }

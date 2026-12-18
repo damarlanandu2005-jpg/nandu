@@ -4,7 +4,7 @@ import {execSync} from 'node:child_process';
 import {writeFileSync, mkdirSync} from 'node:fs';
 import os from 'node:os';
 const start = Date.now(), test = process.argv[2] === 'frames', scale = test ? Number(process.argv[4] ?? 0.5) : 1;
-execSync(`npx esbuild main.js --bundle --format=iife --loader:.woff2=dataurl --define:SCALE=${scale} --outfile=bundle.js --log-level=warning`);
+execSync(`npx esbuild ${process.env.ENTRY ?? 'main.js'} --bundle --format=iife --loader:.woff2=dataurl --define:SCALE=${scale} --outfile=bundle.js --log-level=warning`);
 writeFileSync('page.html', '<!doctype html><meta charset="utf-8"><body style="margin:0"><script src="bundle.js"></script></body>');
 const browser = await chromium.launch({executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--allow-file-access-from-files']});
 const page = await browser.newPage({viewport: {width: Math.round(1080 * scale), height: Math.round(1920 * scale)}});
