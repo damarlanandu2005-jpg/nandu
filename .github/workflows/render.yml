@@ -1,0 +1,51 @@
+# Template: copy to .github/workflows/render.yml to use. Renders in 20 parts on a push to branch "render".
+name: render
+on:
+  push:
+    branches: ["temple-test"]
+    paths: ["engine/**", "stories/**", ".github/workflows/render.yml"]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    defaults:
+      run:
+        working-directory: engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Libraries and a pinned browser
+        run: |
+          npm install --no-audit --no-fund
+          npx -y @puppeteer/browsers install chrome@158.0.8127.88 --path "$HOME/cft"
+          echo "CHROME=$(find "$HOME/cft" -type f -name chrome | head -1)" >> "$GITHUB_ENV"
+      - name: Render this part
+        env: {ENTRY: "../stories/temple/main.js"}
+        run: node render.mjs ${{ matrix.part }} 20
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.part }}
+          path: engine/out
+          retention-days: 3
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: part-*, path: out, merge-multiple: true}
+      - name: Join the parts
+        run: |
+          total=$(grep -ho '"total":[0-9]*' out/part*.json | head -1 | cut -d: -f2)
+          test "$(ls out/wf | wc -l)" -eq "$total"
+          which ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          ffmpeg -v error -framerate 24 -i out/wf/%04d.jpg -c:v libx264 -crf 19 -pix_fmt yuv420p -movflags +faststart film.mp4
+      - uses: actions/upload-artifact@v4
+        with: {name: video, path: film.mp4, retention-days: 14}
