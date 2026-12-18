@@ -25,3 +25,7 @@ Only assets that finished their rounds are listed. Sheet: `node assetsheet.mjs n
 ## buildings
 - buildings/gopuram.js - gopuram({tiers, width, depth, baseH, seed}) - South Indian gateway tower, front +z, open gate passage (1.9 high), painted niche tiers, barrel roof, 5 kalasams. userData.kalasams (the 5 groups, to lift or swap), top, height. Passed: tiers 4/6/8 (3 rounds). Weak: tiers are repeated pictures, no big statues.
 - buildings/shop.js - shop({kind:'flower'|'puja', width, depth, height, seed}) - open street shop, front +z. flower: striped awning, hanging garlands, flower baskets, rose buckets. puja: tile roof, shelves of coconuts/kumkum/incense/lamps, banana bunches. userData.counterZ (seller stands there), lamp (bulb at dusk). Passed: both kinds (2 rounds). Weak: sign has a picture only, no writing; items are simple shapes.
+- buildings/vimana.js - vimana({tiers, size, baseH, seed}) - temple sanctum tower: striped base with door, stepped niche storeys with corner shrines, eight-sided neck, red dome with gold rings, gold kalasam. userData.top/height/kalasam. Passed 1 round (tiers 4 and 3). Weak: dome is plain, no figures on the walls.
+- buildings/mandapam.js - mandapam({cols, rows, w, d, h}) - open pillared hall with steps, brackets, striped cornice, merlons, 3 small gold kalasams, lit inside. Passed 2 rounds. Weak: pillars repeat, roof is flat.
+- props/flagstaff.js - flagstaff({height}) - gold flagstaff on stone steps with rings and finial. Passed 1 round. Weak: no flag or bells.
+
