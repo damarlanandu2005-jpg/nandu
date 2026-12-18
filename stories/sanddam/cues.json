@@ -1,0 +1,8 @@
+[
+ {"t": 7.0, "sound": "telugu/nijamga-chepthunna-andi.mp3", "dur": 1.8, "gain": -6},
+ {"t": 17.9, "sound": "code:ding", "gain": -8},
+ {"t": 19.6, "sound": "telugu/oh-my-god-flash-man.mp3", "dur": 1.6, "gain": -6},
+ {"t": 26.3, "sound": "code:thud", "gain": -8},
+ {"t": 60.9, "sound": "code:bell", "gain": -8},
+ {"t": 70.2, "sound": "telugu/aatagade.mp3", "gain": -5}
+]

@@ -11,6 +11,7 @@ export const PALETTE = {
   stone:    {mode: 'blocks',  base: '#b3a48c', tints: ['#c4b69c', '#a2937c', '#bfae92', '#968872', '#cdbf9f', '#a89a8a']},
   granite:  {mode: 'blocks',  base: '#a39a90', tints: ['#b4aba0', '#8f867d', '#a99f96', '#7f7770', '#bbb0a4', '#948a93']},
   plaster:  {mode: 'wash',    base: '#ecdcb8', tints: ['#f4e8c8', '#e2cfa4', '#efe0bf', '#d8c49a', '#f7edd2', '#e6d0b0']},
+  steelpaint: {gloss: true, mode: 'wash',  base: '#6f7885', tints: ['#7d8794', '#616a77', '#76808d', '#58616e', '#8a93a0', '#666f7c']},
   redpaint: {gloss: true, mode: 'wash',    base: '#c4452f', tints: ['#d2573a', '#b13a2b', '#cc4c34', '#a93a30', '#d9644a', '#9e3a3a']},
   ochre:    {gloss: true, mode: 'wash',    base: '#d99a38', tints: ['#e6ac4a', '#c98a2e', '#dfa040', '#bd7f2e', '#efbd5a', '#c8873a']},
   teal:     {gloss: true, mode: 'wash',    base: '#2f8480', tints: ['#3d958f', '#27736f', '#36898a', '#246a70', '#4aa39a', '#2a7a80']},
