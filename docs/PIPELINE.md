@@ -61,7 +61,13 @@ inside a thing, and a 4x6 map of what fills the view. Fix and recheck: at most 2
 library has nothing for it, send it to the asset generator. It cannot see one asset hiding another or the hero: look at a frame.
 Place assets one by one. Reuse the same asset in other places with small changes. Build the thing the story is about
 first, with the most care. Everything is a function of time: `frame(t)` draws time `t`, so any frame renders alone.
-Camera always gently moving. Time jumps use a soft white fade. People are never still.
+People are never still.
+**Camera: `engine/camera.js`.** Shots are data: `{t, pos, look, fov, to, join}`; `t` = when the line starts in the voice.
+Wide shots show the place and where the people are; close shots show what the line talks about. Default join = the camera
+flies to the next shot (0.6 s, ends exactly at `t`), no hard cut. `join: 'cut'` only where a cut is truly needed;
+`join: 'fade'` for time jumps (soft white, `cam.fade(t)` goes to `grade.render`). Cutting is a guide, not a rule: fewer cuts feel more alive.
+Make the rough plan from the script, then set `t` from the voice. Check: `placecheck.mjs` (story sets `window.camReport = () => cam.check()`)
+flags moves above 40 units/s or turns above 150 deg/s (give that join a longer `fly`), and runs the placement check on every shot and every 0.5 s of the path.
 
 ## 5. Check the scenes
 - Alone (done in step 3), in the world beside a stickman (size, light, shadow, depth, anything cut off),

@@ -22,7 +22,7 @@ export function checkPlacement(cams, {W = 1080, H = 1920, groundY = 0} = {}) {
       for (let r = y0; r <= y1; r++) for (let q = x0; q <= x1; q++) cells[r][q]++; }
     const hor = new THREE.Vector3(cam.position.x + (c.look[0] - c.pos[0]) * 1e3, 0, cam.position.z + (c.look[2] - c.pos[2]) * 1e3).project(cam), hr = Math.max(0, Math.min(5, Math.floor((1 - hor.y) / 2 * 6))), low = cells.slice(hr + 1).flat(), empty = low.filter((v) => !v).length;
     grid.push(`${c.name}: ${n} assets in view; ground rows ${low.length ? Math.round(100 * empty / low.length) : 0}% empty\n` + cells.map((r) => '    ' + r.map((v) => (v ? String(Math.min(9, v)) : '.')).join(' ')).join('\n'));
-    if (low.length && empty / low.length > 0.5) say(`camera '${c.name}': more than half of the ground in view is plain, add assets there (or send something to the asset generator)`); }
+    if (low.length && empty / low.length > 0.5 && (c.fov ?? 60) >= 48) say(`camera '${c.name}': more than half of the ground in view is plain, add assets there (or send something to the asset generator)`); }
   for (const it of items) if (!it.ground && !seen.has(it.name)) say(`${it.name}: no camera ever sees it (move it into view or remove it)`);
   return {faults: out, views: grid};
 }

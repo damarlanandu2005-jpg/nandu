@@ -7,4 +7,4 @@ writeFileSync('_pc.html', '<!doctype html><body style="margin:0"><script src="_p
 const b = await chromium.launch({executablePath: process.env.CHROME, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']}), p = await b.newPage();
 p.on('pageerror', (e) => { console.log('ERR', e.message); process.exit(1); });
 await p.goto(`file://${process.cwd()}/_pc.html`); await p.waitForFunction('window.done', null, {timeout: 120000});
-const r = await p.evaluate(() => window.placeReport()); console.log(r.faults.length ? 'FAULTS (' + r.faults.length + '):\n- ' + r.faults.join('\n- ') : 'no faults'); console.log('\nviews:\n' + r.views.join('\n')); await b.close();
+const r = await p.evaluate(() => window.placeReport()); if (await p.evaluate(() => !!window.camReport)) console.log('camera:', JSON.stringify(await p.evaluate(() => window.camReport()))); console.log(r.faults.length ? 'FAULTS (' + r.faults.length + '):\n- ' + r.faults.join('\n- ') : 'no faults'); console.log('\nviews:\n' + r.views.join('\n')); await b.close();

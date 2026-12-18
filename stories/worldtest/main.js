@@ -5,6 +5,7 @@ import {actor} from '../../engine/actor.js';
 import {paintTex, paintAll} from '../../engine/look.js';
 import {makeGrade} from '../../engine/grade.js';
 import {makeWorld} from '../../engine/world.js';
+import {makeCamera} from '../../engine/camera.js';
 import {place, checkPlacement} from '../../engine/place.js';
 import bike from '../../engine/assets/vehicles/bike.js';
 import steamLoco from '../../engine/assets/vehicles/steamLoco.js';
@@ -31,8 +32,13 @@ place(scene, streetLamp(), {x: 1.6, z: 1.2, name: 'lampA'});
 place(scene, streetLamp({phase: 2}), {x: -5.5, z: -6, face: Math.PI, name: 'lampB'});
 paintAll(scene); world.register(scene);
 const man = actor(scene); man.root.position.set(-0.4, 0, 3.2);
-window.frame = (t) => { camera.position.set(0, 2.4, 17); camera.lookAt(0, 2.2, -3); const m = world.update(t);
+const cam = makeCamera(camera, [
+  {t: 0, pos: [0, 2.4, 17], look: [0, 2.2, -3], fov: 60},                                                          // wide
+  {t: 3, pos: [-0.5, 1.5, 7.5], look: [-0.4, 1.3, 3.2], fov: 42, to: {pos: [-0.4, 1.4, 6.2]}},                    // close on the man, slow push-in
+  {t: 6, fly: 0.95, pos: [-9, 2.6, 3], look: [-1.3, 2, -3], fov: 55, to: {pos: [-6, 2.6, 4]}},                                // side look at the engine
+  {t: 9, pos: [0, 2.4, 17], look: [0, 2.2, -3], fov: 60, join: 'fade'}], {total: 12});                             // back to wide after a soft fade
+window.frame = (t) => { cam.set(t); const m = world.update(t);
   man.root.rotation.y = Math.atan2(camera.position.x + 0.4, camera.position.z - 3.2); man.card?.material.color.copy(m.char); man.draw((c) => drawStick(c, CAST.man, rest({face: FACE.calm})));
-  grade.render(scene, camera, m.grade); return renderer.domElement.toDataURL('image/jpeg', 0.93); };
-window.placeReport = () => checkPlacement([{name: 'wide', pos: [0, 2.4, 17], look: [0, 2.2, -3], fov: 60}]);
+  grade.render(scene, camera, m.grade, cam.fade(t)); return renderer.domElement.toDataURL('image/jpeg', 0.93); };
+window.placeReport = () => checkPlacement(cam.keys({every: 0.5})); window.camReport = () => cam.check();
 window.TOTAL = 288; window.FPS = 24; window.done = true;
