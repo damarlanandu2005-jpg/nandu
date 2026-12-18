@@ -1,116 +1,69 @@
-# How we build a video, step by step
+# How we build a video
 
-**Every new chat reads this first.** It says what to do, in order, and what "done" means for each step.
-Why we make these choices is in `BLUEPRINT.md`. How to draw a character is in `STICKMAN.md`.
-Anything marked **(owner to confirm)** is a guess. The owner will correct it, then remove the mark.
+A guide, not a rulebook. Understand what each step is for, use judgment, and say so when you do something different.
+Read `CLAUDE.md` first, then this file. Read `LOOK.md` when you build characters, light or the world.
+Look at `references/` for how our characters and light should look. Do not read other files unless you need them.
 
-## 0. Before you start
-1. Read `CLAUDE.md` (the owner's wishes), this file, then `BLUEPRINT.md`.
-2. Work in the cloud session. Do not use the owner's computer.
-3. Say in one sentence what you are about to do. Then do it. Ask only if a wrong guess would be costly to redo.
-4. Keep a task list. The last task is always "check the work".
-5. Never commit videos, sounds, voice recordings or third-party files. The repo is public.
+**Start:** the owner gives a script and a voice recording. Do not write or choose scripts.
 
-## 1. The story and the script
-**Input:** an idea from the owner, or a request to offer ideas.
-**Do:**
-1. If asked for ideas, offer about 10 short ones with the hook line for each. The owner picks.
-2. Write the script in short plain lines, one idea per line, numbered. Line N is one picture.
-3. The first line is the hook. It must make a stranger stay for the next line.
-4. True stories: check each fact on the web first and note the source.
-5. The title and thumbnail text never reveal the twist.
-6. Telugu and English are written line for line, so line N means the same in both.
-7. Mark which lines are spoken by a character (quoted). Only those lines get moving mouths.
+## 1. Read the script and plan
+Write a short plan before any code:
+- **Shot list:** one row per picture: time, line, what we see, camera, light, who does what.
+  New picture at least every 2-3 s, tied to the words. Mouths move only when a character is quoted.
+- **Characters:** who is needed, their costume, and the actions and expressions they need.
+- **Asset list:** every thing the shots need (house, sofa, lamp, tv, wall, fan, vehicle, tree), with duplicates
+  removed. Note for each how many times it appears and where, so it is built once and reused.
+- **Richness:** for each shot, what small things make the place feel alive.
+Keep faces and key words clear of the phone's bottom, right and top strips.
 
-**Done when:** the owner has read the script and said yes. Do not build before that.
+## 2. Characters
+Build each costume in `engine/stick.js` (`CAST`), following `references/character-look.jpg`.
+Characters are lit differently from the world: they stay brighter and only take a little of the place's tint
+(see `references/light-example.jpg` and `LOOK.md`). Check on a sheet (`node sheet.mjs`).
 
-## 2. The voice and the timing
-**Input:** the owner's mp3 (the owner records the voice).
-**Do:**
-1. Find the start and end time of every word, and put all times in one script file.
-2. Every picture change is placed on the word it belongs to.
-3. If there is no voice yet, build with guessed times and re-time when it arrives.
-4. Never put the recording in git.
+## 3. Assets, one at a time, at most 3 rounds each
+For each asset in the list (vehicles too):
+1. **Round 1:** build it fully: shape, colour, shine, light. Put it on a sheet next to a stickman, so height and
+   placement can be judged. Look at the sheet and list the errors.
+2. **Round 2:** fix those errors, look again.
+3. **Round 3:** fix what is left, look again. **Stop.** If it is still weak, simplify it, or note the weakness and move on.
+   Never loop further; this protects usage.
 
-**Done when:** every line has a start and end time. **(owner to confirm: how the aligner is run; it is not in this repo yet.)**
+Save time and usage: put several assets on one sheet, use small pictures (scale 0.3), look once per round.
+Every asset is a function with options (colour, size, flip), so it can be reused:
+`teaStall({colour, size, flip})`. Save it in `engine/assets/` and add one line to `engine/assets/INDEX.md`.
+Only assets that finished their rounds go in. Check the index before building anything: reuse beats rebuilding.
 
-## 3. The picture plan
-**Do:** write a table before any code. One row per picture:
+## 4. Build the world, step by step
+Before placing, check light, shine, shadow and how things interact, scene by scene (same 3 rounds, max).
+Place assets one by one. Reuse the same asset in other places with small changes. Build the thing the story is about
+first, with the most care. Everything is a function of time: `frame(t)` draws time `t`, so any frame renders alone.
+Camera always gently moving. Time jumps use a soft white fade. People are never still.
 
-| Time | Line | What we see | Place | Camera | Light | Who does what |
-|---|---|---|---|---|---|---|
+## 5. Check the scenes
+- Alone (done in step 3), in the world beside a stickman (size, light, shadow, depth, anything cut off),
+  and moving (consecutive frames: jumps, clipping, wrong direction).
+- Compare side by side with a good earlier film at the same moments. If the new one looks worse, fix it first.
+- Fix visible faults before sending. Do not list them and send anyway.
+Stills: `cd engine && npm install && node render.mjs frames 1.5,3 0.35` (output in `test/`).
+Phone safe areas: `python3 survey.py name t0 t1 step`.
 
-Rules:
-- A new meaningful picture at least every 2-3 seconds, tied to the words.
-- Pick place detail (plain, lived-in, packed), camera (calm, travelling, fast) and light (sun, lamp, fire, rain, night)
-  from the story, and say why in one line.
-- Characters and costumes come from the story. There is no fixed hero.
-- Plan where faces and key words sit, so the phone screen's bottom, right and top strips never cover them.
+## 6. Audio (after the picture is done)
+Read the voice and time the film to its words. The owner will share links to meme sounds and a free sound
+library; use them for sound effects. Where a sound is missing, add a quiet effect made by code.
+**The voice is louder than everything else.** No whoosh on cuts. Check each sound's licence. Never commit sounds
+or voice recordings to git (the repo is public). If a site cannot be reached from the workspace, ask the owner to attach the file.
 
-**Done when:** the owner has seen the plan, or the plan is short and clearly follows the script.
+## 7. Logo and watermark
+The owner will share the channel logo and watermark. Add them at the end.
 
-## 4. Build the parts, each one alone first
-Build in this order, and look at each result before going on. Build what the story is about first, with the most care.
+## 8. Render and deliver
+Ask before pushing. Push the story branch; `templates/render.yml` renders in 20 parts and joins them. The video is a
+download on the Actions run (never committed). Check real frames of the finished file (1080x1920, 24 fps).
+Send the mp4 with one line, and say what was checked, what was not, and what is still weak.
 
-1. **Characters.** Add a costume to `CAST` in `engine/stick.js`. Run `node sheet.mjs` and look at `sheet.png`.
-   Ask: does a stranger know who this is? Does anything cover the face? Which hand holds what?
-2. **Important objects and vehicles.** Show each one alone from several angles
-   (`window.ONLY` and `window.VIEW`). Does it read as what it is? Do doors, wheels and lids work?
-3. **The world.** Near, middle and far layers, so there is real depth. One clear light idea per place.
-   The place must continue into its surroundings, not sit like a model on a table.
-4. **Effects.** Rain, smoke, dust, water. Check they do not pull the eye away from the character.
-
-**Done when:** every main thing has passed the "alone" check, and you have looked at the pictures yourself.
-
-## 5. Assemble the film
-1. Copy `engine/main.js` to start. Everything is a pure function of time: `frame(t)` draws the picture for time `t`.
-   No state carried between frames, so any frame can be rendered alone.
-2. Place the pictures from the plan on the voice times.
-3. Camera always gently moving. Between places, travel fast instead of a hard cut. A soft white fade only for time jumps.
-4. People are never still. Give everyone something small to do.
-5. Mouths move only when a character is being quoted.
-
-## 6. Check, in three rounds
-1. **Alone** (step 4).
-2. **In the world**, beside a stickman, near and far. Size, light, shadow, depth, anything blocking or cut off.
-3. **Moving**, consecutive frames. Jumps, clipping, things going the wrong way.
-
-Then:
-- Render stills: `cd engine && npm install && node render.mjs frames 1.5,3,5 0.35` (pictures appear in `test/`).
-- Make a 1-per-second contact sheet and check the phone safe areas: `python3 survey.py name t0 t1 step`.
-- **Compare side by side with a good earlier film** at the same moments: size on a phone, brightness, detail,
-  empty screen. If the new one looks worse, fix it before going on.
-- Fix every fault you can see. Do not list faults and send anyway.
-- For very important films, get a fresh pair of eyes (ask the owner before starting extra agents).
-
-**Done when:** you can say exactly which rounds were done, and what is still weak.
-
-## 7. Render the full video
-1. Ask the owner before pushing.
-2. Push the story branch to GitHub. `templates/render.yml` renders in 20 parts and joins them.
-3. The video is a download on the Actions run. It is never committed.
-4. Download it and check real frames from the finished file, not only your test stills: length, size 1080x1920, 24 fps.
-
-## 8. Sound
-Done after the picture, on the same times. Sound effects are made by code. No whoosh on cuts.
-The owner's voice is mixed in locally and never stored in git. **(owner to confirm: music, loudness, who mixes.)**
-
-## 9. Deliver
-1. Send the mp4 to the owner with one line of context.
-2. Say plainly: what was checked, what was not checked, what is still weak.
-3. Do not touch videos already uploaded.
-4. **(owner to confirm: title, description, thumbnail and upload steps.)**
-
-## 10. After the film
-Add what was learned to `BLUEPRINT.md` in a line or two. Remove advice that stopped being true.
-When a character part, prop or effect is good and likely to be used again, give it its own file in `engine/`,
-but only after it has passed the checks and beaten the older version. **Do not copy old files in as a shortcut.**
-
-## Stop and ask when
-- A big new choice: a new look, a new paid service, a sign-up.
-- A decision that cannot be undone.
-- Two parts of the request disagree.
-
-## Honest reporting
-Plain, simple words, with concrete examples. Say what you did, what you checked, what you did not check, and what is
-still weak. Never say something looks good if you did not look at it.
+## Keeping the repo findable
+- `main` holds the guide, the engine and the finished assets. Start every film branch from the latest `main`.
+- A film's script and scene code live in `stories/<name>/` (no media). When the film is done, merge it back to `main`.
+- After each film, add what was learned to `LOOK.md` in a line or two, and remove advice that stopped being true.
+- Keep the repo small: nothing that does not help build a video.
