@@ -17,6 +17,8 @@ export const PALETTE = {
   carpaint: {gloss: true, mode: 'wash',    base: '#f1ece0', tints: ['#fbf6ea', '#e4ddd0', '#f4efe4', '#d9d2c6', '#fffaf0', '#e8e0d8']},
   leather:  {mode: 'wash',    base: '#3b2c24', tints: ['#4a382e', '#2f221c', '#44342a', '#281c18', '#52403a', '#362a30']},
   blackpaint: {gloss: true, mode: 'wash',  base: '#25252c', tints: ['#2e2e36', '#1c1c22', '#2a2a34', '#33303a', '#201e26', '#3a3640']},
+  mud:      {mode: 'dabs',   base: '#4a3424', tints: ['#5a4030', '#3c2a1c', '#52382a', '#31241a', '#664a38', '#463020']},
+  gold:     {gloss: true, mode: 'wash', base: '#e2a92c', tints: ['#f2c553', '#d4981f', '#ecb83e', '#c28a1c', '#f7d76f', '#d9a02a']},
   brass:    {mode: 'wash',    base: '#c8962e', tints: ['#dba944', '#b0802a', '#d4a038', '#9c7226', '#e6bb55', '#c28a30']},
   coal:     {mode: 'dabs',    base: '#1d1d22', tints: ['#2a2a30', '#141418', '#26262c', '#34343a', '#101014', '#3a3a42']},
   bark:     {mode: 'strokes', base: '#7a5a40', tints: ['#6a4c36', '#8a6a4c', '#5c4030', '#9a7a58', '#704f3a']},

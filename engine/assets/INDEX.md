@@ -9,8 +9,15 @@ Only assets that finished their rounds are listed. Sheet: `node assetsheet.mjs n
 
 ## nature
 - nature/tree.js - tree({kind:'neem'|'banyan', height, seed, lean}) - kind neem: round canopy. kind banyan: wide canopy with aerial roots (weak: roots look like straight poles). Sways with wind (update(t, world)). Passed: neem height=2 (sapling), 3 (small), 7 (big); banyan height=9 (2 rounds).
+- nature/paddy.js - paddy({w, d, grow, ripe, density}) - rice field on dark mud. userData.setGrow(0..1) seedling to full; sways with wind. ripe 1 = golden. Passed: grow 0.15/0.3/1, ripe 1 (3 rounds). Weak: looks like grass, no grain heads, no water.
 - nature/palm.js - palm({height, lean, seed}) - coconut palm: curved trunk, fronds with leaflets, coconuts. Fronds sway with wind. Passed: height 4, 6, 9 (3 rounds). Weak: crown is spiky and a bit sparse.
 
 ## props
 - props/rails.js - rails({length, gauge}) - railway track along x with ballast and sleepers. Put a vehicle on it at y = userData.top. Passed: length 8 and 40 (2 rounds). Weak: no points, no curve.
 - props/streetLamp.js - streetLamp({height, arm, base, flicker, phase}) - iron lamp, arm to +x, see-through glass with bulb inside. userData.lamp: the world switches it on at dusk, with flicker. Passed: default (2 rounds). Weak: no shadow from its light.
+- props/kalasam.js - kalasam({size, cut, seeds}) - gold kalasam (pot and spike). cut:1 opens a wedge on the +x side showing a mound of seeds inside. Passed: closed, cut=1 (3 rounds). Weak: neck rings cross the opening.
+- props/templeWall.js - templeWall({length, height, thick}) - red-white striped compound wall with cap and merlons, runs along x, front +z. Passed: default (1 round). Weak: plain, no gate or statues.
+
+## buildings
+- buildings/gopuram.js - gopuram({tiers, width, depth, baseH, seed}) - South Indian gateway tower, front +z, open gate passage (1.9 high), painted niche tiers, barrel roof, 5 kalasams. userData.kalasams (the 5 groups, to lift or swap), top, height. Passed: tiers 4/6/8 (3 rounds). Weak: tiers are repeated pictures, no big statues.
+

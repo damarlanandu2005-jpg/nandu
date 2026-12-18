@@ -2,5 +2,10 @@
   "name": "stickman-3d-world",
   "private": true,
   "type": "module",
-  "dependencies": {"esbuild": "^0.28.2", "playwright": "^1.65.2", "three": "^0.187.0"}
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "playwright": "^1.65.2",
+    "three": "^0.187.0",
+    "@fontsource/noto-sans-telugu": "^5.3.1"
+  }
 }
