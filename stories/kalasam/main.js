@@ -103,12 +103,14 @@ const cam = makeCamera(camera, [
   {t: 30.5,  fly: 1.0, pos: [-13, 6.5, 19], look: [0, 6.5, -24], fov: 64, to: {pos: [-5, 9.5, 23], look: [0, 6.0, -26]}, move: 3},                                    // 12 subscribe (pull back to the temple)
 ], {total: TOTAL_S});
 /* ---------- captions and graphics (drawn on top of the 3D picture) ---------- */
-const CAPS = [[0, 5.0, 'ప్రతి పాత గుడిలోనూ మనకు తెలియని కొన్ని కోట్ల విలువైన నిధులు ఉంటాయి…'], [5.18, 7.3, 'కానీ మనం వాటిని పట్టించుకోం.'], [7.61, 11.2, 'అసలు విషయం ఏంటంటే, మనం వాటికి మొక్కి మరీ వెళ్తాం!'], [11.36, 14.3, 'అదే—గుడి గోపురం పైన ఉండే కలశం!'], [14.39, 18.3, 'అందులో మన భవిష్యత్ తరాల కోసం విత్తనాలు భద్రపరుస్తారు.'], [18.47, 23.6, 'అందుకే ప్రతి 10 లేదా 12 ఏళ్లకు ఒకసారి ఆ కలశాలను మారుస్తారు.'], [23.85, 27.3, 'అలా తీసిన విత్తనాలతో మళ్లీ పంటలు కూడా పండించవచ్చు!'], [27.51, 29.1, 'మీకు ఈ విషయం ముందే తెలుసా?'], [29.25, 30.4, 'కామెంట్‌లో చెప్పండి!'], [30.5, 33.6, 'ఇలాంటి వీడియోల కోసం సబ్‌స్క్రైబ్ చేయండి!']];
+// captions come ONE WORD at a time. Each entry is a stretch of the owner's voice [start, end, text]; the words share that time by their length.
+const CAPS = [[0, 4.69, 'ప్రతి పాత గుడిలోనూ మనకు తెలియని కొన్ని కోట్ల విలువైన నిధులు ఉంటాయి…'], [5.18, 7.08, 'కానీ మనం వాటిని పట్టించుకోం.'], [7.61, 10.84, 'అసలు విషయం ఏంటంటే, మనం వాటికి మొక్కి మరీ వెళ్తాం!'], [11.36, 11.65, 'అదే—'], [12.08, 13.88, 'గుడి గోపురం పైన ఉండే కలశం!'], [14.39, 18.01, 'అందులో మన భవిష్యత్ తరాల కోసం విత్తనాలు భద్రపరుస్తారు.'], [18.47, 18.91, 'అందుకే'], [19.27, 23.42, 'ప్రతి 10 లేదా 12 ఏళ్లకు ఒకసారి ఆ కలశాలను మారుస్తారు.'], [23.85, 27.02, 'అలా తీసిన విత్తనాలతో మళ్లీ పంటలు కూడా పండించవచ్చు!'], [27.51, 28.81, 'మీకు ఈ విషయం ముందే తెలుసా?'], [29.25, 30.0, 'కామెంట్‌లో చెప్పండి!'], [30.5, 32.84, 'ఇలాంటి వీడియోల కోసం సబ్‌స్క్రైబ్ చేయండి!']];
+const WORDS = []; CAPS.forEach(([t0, t1, text]) => { const w = text.split(' '), wt = w.map((x) => x.length + 2), tot = wt.reduce((p, q) => p + q, 0); let a = t0; w.forEach((x, i) => { const b = a + (t1 - t0) * wt[i] / tot; WORDS.push([a, i === w.length - 1 ? b + 0.12 : b, x]); a = b; }); });
 const out = document.createElement('canvas'); out.width = W * SCALE; out.height = H * SCALE; const cx = out.getContext('2d'); let fontOK = false;
 const rrect = (x, y, w, h, r) => { cx.beginPath(); cx.moveTo(x + r, y); cx.arcTo(x + w, y, x + w, y + h, r); cx.arcTo(x + w, y + h, x, y + h, r); cx.arcTo(x, y + h, x, y, r); cx.arcTo(x, y, x + w, y, r); cx.closePath(); };
 function wrap(text, maxW) { const words = text.split(' '), lines = []; let cur = ''; for (const w of words) { const t = cur ? cur + ' ' + w : w; if (cx.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; } lines.push(cur); return lines; }
-function caption(t) { const c = CAPS.find((q) => t >= q[0] && t < q[1]); if (!c) return; const u = ease((t - c[0]) / 0.18), size = 64; cx.save(); cx.translate(W / 2, 1360); cx.scale(0.88 + 0.12 * u, 0.88 + 0.12 * u); cx.globalAlpha = u; cx.font = `800 ${size}px NT`; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.lineJoin = 'round';
-  const L = wrap(c[2], 900); L.forEach((l, i) => { const y = (i - (L.length - 1) / 2) * size * 1.5; cx.lineWidth = 14; cx.strokeStyle = '#120a06'; cx.strokeText(l, 0, y); cx.fillStyle = '#fffdf4'; cx.fillText(l, 0, y); }); cx.restore(); }
+function caption(t) { const c = WORDS.find((q) => t >= q[0] && t < q[1]); if (!c) return; const u = ease((t - c[0]) / 0.1), size = 118; cx.save(); cx.translate(W / 2, 1300); cx.scale(0.8 + 0.2 * u, 0.8 + 0.2 * u); cx.globalAlpha = Math.min(1, u * 1.5); cx.font = `800 ${size}px NT`; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.lineJoin = 'round';
+  cx.lineWidth = 22; cx.strokeStyle = '#120a06'; cx.strokeText(c[2], 0, 0); cx.fillStyle = '#fffdf4'; cx.fillText(c[2], 0, 0); cx.restore(); }
 function banner() { cx.save(); cx.font = '800 50px NT'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; const s = 'గుడిలో దాగిన కోట్ల నిధి!', w = cx.measureText(s).width + 90; rrect(W / 2 - w / 2, 250, w, 120, 26); cx.fillStyle = 'rgba(255,255,255,.96)'; cx.fill(); cx.fillStyle = '#2a1608'; cx.fillText(s, W / 2, 312); cx.restore(); }
 function pop(t, a, b, fn) { if (t < a || t > b) return; const u = ease((t - a) / 0.25), d = ease((b - t) / 0.2); cx.save(); cx.globalAlpha = Math.min(u, d); fn(0.8 + 0.2 * u + Math.sin((t - a) * 9) * 0.02 * (1 - u)); cx.restore(); }
 function gfx(t) {
@@ -162,7 +164,7 @@ window.frame = (t) => {
   const m = world.update(t); ALL.forEach((a) => a.card.material.color.copy(m.char));
   grade.render(scene, camera, m.grade, cam.fade(t));
   cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, out.width, out.height); cx.drawImage(renderer.domElement, 0, 0); cx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
-  if (fontOK) { banner(); gfx(t); caption(t); }
+  if (fontOK) { gfx(t); caption(t); }
   return out.toDataURL('image/jpeg', 0.93);
 };
 window.placeReport = () => checkPlacement(cam.keys({every: 0.5})); window.camReport = () => cam.check();

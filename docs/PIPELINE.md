@@ -75,6 +75,7 @@ flags moves above 40 units/s or turns above 150 deg/s (give that join a longer `
   and moving (consecutive frames: jumps, clipping, wrong direction).
 - Compare side by side with a good earlier film at the same moments. If the new one looks worse, fix it first.
 - Fix visible faults before sending. Do not list them and send anyway.
+- Render real frames of the story (10+ moments, every shot start and end, the first frame) and look at them before the full render. The placement checker cannot see hiding or the narrow 9:16 view.
 Stills: `cd engine && npm install && node render.mjs frames 1.5,3 0.35` (output in `test/`).
 Phone safe areas: `python3 survey.py name t0 t1 step`.
 
@@ -97,15 +98,15 @@ or voice recordings to git (the repo is public). If a site cannot be reached fro
 
 ## 7. Logo and watermark
 The owner shares the logo (a PNG with a clear background). It is added at the very end by `engine/finish.py`, never drawn
-inside the 3D scene: small (13% of the width), faint (55%), top-left, clear of the Shorts buttons (nothing in the top 8%, bottom 20%, right 15%).
-Two parts, like the owner's friend's channel: a small clear logo in the top-left corner (11% of the width, 90% strength) and one very
-faint big copy across the lower middle (70% of the width, 7% strength). Keep the logo file in `_private/` (not committed). Make it a round
-PNG with a clear background first (the owner's file has black corners).
+inside the 3D scene: small, top-left.
+Final rule (owner's sample, Mani Untold): the round logo small and clear in the **top-left** corner (11.5% of the width, close to the corner) and the
+channel name as **very small white text in the bottom-right** (16% of the width, 45% strength). **Nothing in the centre, no big watermark.**
+Keep the logo file in `_private/` (not committed). Make it a round PNG with a clear background first (the owner's file has black corners).
 
 ## 8. Render and deliver
-Ask before pushing. Push the story branch and start `templates/render.yml` (copy to `.github/workflows/`; run from the Actions
-tab and pick the story). It renders in 20 parts and joins them into a **silent** `film.mp4` plus `contact.jpg` (1 frame per second).
-Download both (never commit them). Look at the contact sheet first: wrong frames are cheaper to find there than in the video.
+Render on GitHub Actions in parts (the owner wants this, not a long local render). Ask before pushing a story branch, then copy `templates/render.yml`
+to `.github/workflows/` on a branch named `render-<story>` and push it: it starts by itself (or run it from the Actions tab and pick the story). It renders in 20 parts and joins them into a **silent** `film.mp4` plus `contact.jpg` (1 frame per second).
+Poll `https://api.github.com/repos/<owner>/<repo>/actions/runs/<id>` (the `gh` token may be invalid; plain `curl` works) and download the artifact with `curl -L https://api.github.com/repos/<owner>/<repo>/actions/artifacts/<id>/zip -o v.zip`. Never commit the files. Look at the contact sheet first: wrong frames are cheaper to find there than in the video.
 Then, in the workspace: `python3 engine/finish.py --video film.mp4 --audio mix.m4a --logo logo.png --out final.mp4`
 (it warns if sound and picture differ by more than 0.3 s). Check real frames of `final.mp4` (1080x1920, 24 fps).
 Send the mp4 with one line, and say what was checked, what was not, and what is still weak.
@@ -115,3 +116,21 @@ Send the mp4 with one line, and say what was checked, what was not, and what is 
 - A film's script and scene code live in `stories/<name>/` (no media). When the film is done, merge it back to `main`.
 - After each film, add what was learned to `LOOK.md` in a line or two, and remove advice that stopped being true.
 - Keep the repo small: nothing that does not help build a video.
+
+## 9. Hard-won rules (from the first full short, `stories/kalasam/`; read before building)
+These are things the owner rejected or that went wrong. Do not repeat them.
+- **Scene richness is not optional.** The first cut had a gopuram, a wall and trees on empty ground and the owner said "empty". Every wide shot needs life:
+  a road with moving and parked vehicles, shops with sellers **and buyers**, lamps, trees, and people doing visible things (buying, praying, **walking in through the gate**).
+  Build the **whole** place, not only its front: behind a gateway there must be the inner buildings (sanctum tower, hall, flagstaff, shrines, walls).
+  Put far things far (a farm field is 40 m away; the camera flies there fast). The shot list must name, per shot, what fills the ground and the background.
+- **9:16 is narrow.** At 18 m from the camera and fov 62 only about 6 m either side of the middle is in the picture. Things at the sides (shops, roads) must be
+  near the middle axis (x within about 8) or the shot needs fov 70+. The placement map does not show this: **always look at real frames** (10+ moments, every shot start) before the full render.
+- **The placement checker cannot see hiding.** A lamp post or tree between the camera and the hero passed the checker and ruined a close-up. Keep the line camera to hero clear.
+- **Camera:** `fly` starts `fly` seconds before the shot's `t`, so the camera leaves the old shot early and can miss its action. A 40+ unit flight needs 2 s or `join:'fade'`. Move the sun/shadow focus with the action when the action is far away
+  (`FOCUS` vector passed to `makeWorld`, plus `world.sun.target.position.copy(FOCUS)` each frame).
+- **Cutout people have no back view.** Show people entering with a side walk on a diagonal path to the door, then hide them at the door. Buyers stand at the counter facing the camera, goods passing hands.
+- **Captions come one word at a time**, big, in the middle-lower area, timed over each voice stretch by word length (`WORDS` in `stories/kalasam/main.js`). **No title board or banner** on top.
+- **Sound effects are ducked under the voice.** A meme sound placed while the voice speaks is buried. Put memes in the **gaps** between voice stretches (`voicetimes.py`), gain about -3 to -8, and still say you could not listen.
+- **Logo:** see step 7. No centre watermark.
+- **Long jobs die when the session ends.** Local renders can be stopped mid-way: render in parts (`node render.mjs <part> <of>`) and resume with `RESUME=1` (skips finished frames). Prefer GitHub Actions for the final render.
+- **Report honestly:** what was checked (names the stills and numbers), what was not (sound not heard, script mapping assumed, claims not verified) and what is weak.

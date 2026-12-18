@@ -13,3 +13,6 @@ It holds the workflow, the skill and the engine. No videos, sounds or assets.
 - No whoosh sounds on cuts. Mouths move only when a character is quoted. Title and thumbnail never show the twist.
 - Assets go into `engine/assets/` only after they finish their rounds (at most 3). Never copy old files in unchecked.
 - Talk in plain, simple words. Say honestly what was checked, what was not, and what is still weak.
+- Captions come one word at a time; no title banner. Logo small top-left; the channel name as very small white text bottom-right; nothing in the centre.
+- Scenes must be rich and complete (road, vehicles, shops with buyers, people entering, the whole temple behind its gate). Read `docs/PIPELINE.md` section 9 before building.
+- Render on GitHub Actions in parts.
