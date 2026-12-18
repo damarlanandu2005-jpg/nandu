@@ -4,7 +4,7 @@
 # The logo and the voice are never in git. Prints what it checked. If the sound is longer or shorter than the picture by more than 0.3 s it says so.
 import argparse, json, subprocess
 ap = argparse.ArgumentParser(); [ap.add_argument('--' + k) for k in ('video', 'audio', 'logo', 'out', 'opacity', 'width', 'corner', 'mark')]; a = ap.parse_args()
-dur = lambda f, s: float(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', s, '-show_entries', 'stream=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout.split()[0])
+dur = lambda f, s: float(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', s, '-show_entries', 'stream=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout.replace(',', ' ').split()[0])
 vd, ad = dur(a.video, 'v:0'), dur(a.audio, 'a:0'); op = float(a.opacity or 0.9); wd = float(a.width or 0.11); mk = float(a.mark if a.mark is not None else 0); c = a.corner or 'brl'
 x = {'tl': 'W*0.03', 'bl': 'W*0.03', 'tr': 'W*0.85-w', 'br': 'W*0.85-w', 'brl': 'W*0.97-w'}[c]; y = {'tl': 'H*0.06', 'tr': 'H*0.06', 'bl': 'H*0.80-h', 'br': 'H*0.80-h', 'brl': 'H*0.915-h'}[c]   # tr/br stay left of the right 15%; bl/br above the bottom 20%
 cmd = ['ffmpeg', '-y', '-v', 'error', '-i', a.video] + (['-i', a.logo] if a.logo else []) + ['-i', a.audio]
