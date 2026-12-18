@@ -1,0 +1,1 @@
+[{"t": 0, "hour": 7, "rain": 0, "wind": 0.25, "dir": 15}, {"t": 3, "hour": 12, "wind": 0.3, "dir": 15}, {"t": 6, "hour": 18, "wind": 0.5, "dir": 20}, {"t": 8, "hour": 20.5, "rain": 0.2, "wind": 0.6, "dir": 20}, {"t": 11, "hour": 22, "rain": 1, "wind": 0.85, "dir": 25}, {"t": 12, "hour": 22.2, "rain": 1, "wind": 0.9, "dir": 25}]

@@ -13,11 +13,12 @@ import tree from '../../engine/assets/nature/tree.js';
 import palm from '../../engine/assets/nature/palm.js';
 import rails from '../../engine/assets/props/rails.js';
 import streetLamp from '../../engine/assets/props/streetLamp.js';
+import timeline from './weather.json';
 const W = 1080, H = 1920;
 const renderer = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); renderer.setSize(W * SCALE, H * SCALE); document.body.append(renderer.domElement);
 renderer.shadowMap.enabled = true; renderer.toneMapping = THREE.NeutralToneMapping;
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(60, W / H, 0.05, 500); camera.layers.enableAll();
-const timeline = [{t: 0, hour: 7, rain: 0, wind: 0.25, dir: 15}, {t: 3, hour: 12, wind: 0.3, dir: 15}, {t: 6, hour: 18, wind: 0.5, dir: 20}, {t: 8, hour: 20.5, rain: 0.2, wind: 0.6, dir: 20}, {t: 11, hour: 22, rain: 1, wind: 0.85, dir: 25}, {t: 12, hour: 22.2, rain: 1, wind: 0.9, dir: 25}];
+
 const world = makeWorld({renderer, scene, camera, timeline, focus: new THREE.Vector3(0, 0, -2)}), grade = makeGrade(renderer, Math.round(W * SCALE), Math.round(H * SCALE));
 const gr = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({map: paintTex('earth', {repeat: [40, 40]}), roughness: 1})); gr.rotation.x = -Math.PI / 2; gr.receiveShadow = true; scene.add(gr);
 const track = place(scene, rails({length: 40}), {z: -3, name: 'rails', ground: true});

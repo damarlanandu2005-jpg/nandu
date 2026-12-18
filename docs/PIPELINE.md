@@ -80,6 +80,12 @@ Phone safe areas: `python3 survey.py name t0 t1 step`.
 ## 6. Audio (after the picture is done)
 Read the voice and time the film to its words. The owner will share links to meme sounds and a free sound
 library; use them for sound effects. Where a sound is missing, add a quiet effect made by code.
+Tools in `engine/audio/` (need numpy, scipy, ffmpeg):
+- `python3 voicetimes.py voice.mp3` lists the spoken lines with start and end times (from silence gaps). Set shot `t` from these.
+- `python3 mix.py --voice voice.mp3 --out mix.m4a --cues cues.json --weather weather.json [--sfxdir DIR]` mixes voice, sound cues
+  (`code:ding|bell|thud|knock|pop|tick|step|horn|steam` made by code, or a file name in `--sfxdir`), and a very quiet wind/rain/night bed
+  from the same weather JSON the picture uses. Voice stays on top, the rest ducks under speech, output about -14 LUFS, whoosh cues are skipped.
+Example: `stories/worldtest/` (`weather.json`, `cues.json`). Checked by numbers only; listen to it before delivering.
 **The voice is louder than everything else.** No whoosh on cuts. Check each sound's licence. Never commit sounds
 or voice recordings to git (the repo is public). If a site cannot be reached from the workspace, ask the owner to attach the file.
 
