@@ -54,6 +54,11 @@ Per frame: place camera, `world.update(t)` (returns the mood for `grade.render`)
 call `world.register(scene)`. Assets only say how they react: `userData.update(t, world)` (sway with `swayPart`, smoke drift,
 `world.light` tint) and `userData.lamp`. No world given = the asset must look exactly as before (old-picture guard).
 Example scene: `stories/worldtest/main.js`. Check light, shine, shadow and how things interact, scene by scene (same 3 rounds, max).
+Place with `place()` from `engine/place.js` (x, z, `on:` what it stands on, `ground:` for flat bases) and check with
+`node engine/placecheck.mjs <story>` (story sets `window.placeReport = () => checkPlacement(cams)`). Give one camera
+per key (start, middle, end of each shot). It lists floating or sunk things, overlaps, assets no camera sees, a camera
+inside a thing, and a 4x6 map of what fills the view. Fix and recheck: at most 2 rounds. If ground stays plain and the
+library has nothing for it, send it to the asset generator. It cannot see one asset hiding another or the hero: look at a frame.
 Place assets one by one. Reuse the same asset in other places with small changes. Build the thing the story is about
 first, with the most care. Everything is a function of time: `frame(t)` draws time `t`, so any frame renders alone.
 Camera always gently moving. Time jumps use a soft white fade. People are never still.
