@@ -1,5 +1,5 @@
 # usage: python3 mix.py --voice voice.mp3 --out mix.m4a [--cues cues.json] [--weather weather.json] [--sfxdir DIR] [--total S]
-#   cues.json  = [{"t": 2.4, "sound": "code:ding" | "file.mp3", "gain": -12}]   file sounds are looked up in --sfxdir (keep it OUTSIDE git)
+#   cues.json  = [{"t": 2.4, "sound": "code:ding" | "file.mp3", "gain": -12, "dur": 2.0}]   file sounds are looked up in --sfxdir (keep it OUTSIDE git)
 #   weather.json = the world timeline [{t, hour, rain, wind}]: makes a very quiet wind/rain/night bed that follows the picture
 # Rules: the voice is the loudest thing. Under speech the bed and effects drop (ducking). Final loudness about -14 LUFS. No whoosh sounds. Prints the checks.
 import argparse, json, subprocess, os, sys, numpy as np
@@ -15,7 +15,7 @@ vr = rms(V[speaking > 0.5]); S = np.zeros(n, np.float32); notes = []
 for c in json.load(open(a.cues)) if a.cues else []:
     name = c['sound']
     if any(w in name.lower() for w in ('whoosh', 'swish', 'swoosh')): notes.append(f"skipped '{name}': no whoosh sounds"); continue
-    x = C.ALL[name[5:]]() if name.startswith('code:') else load(os.path.join(a.sfxdir or '.', name)); x = x / max(1e-6, np.abs(x).max()) * 0.9
+    x = C.ALL[name[5:]]() if name.startswith('code:') else load(os.path.join(a.sfxdir or '.', name)); x = x[:int(c['dur'] * SR)] if c.get('dur') else x; x = x * np.minimum(1, np.arange(len(x))[::-1] / (0.03 * SR + 1)) if c.get('dur') else x; x = x / max(1e-6, np.abs(x).max()) * 0.9
     x = x * 10 ** (c.get('gain', -14) / 20) * vr / 0.9; i = int(c['t'] * SR); S[i:i + len(x)] += x[:max(0, n - i)]
 B = C.bed(json.load(open(a.weather)), total) if a.weather else np.zeros(n, np.float32); B = B[:n]; B = B / max(1e-6, rms(B)) * vr * 10 ** (-27 / 20) if a.weather else B
 M = V + (B + S) * (1 - 0.7 * duck); out = '/tmp/_mix.wav'

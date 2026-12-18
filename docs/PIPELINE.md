@@ -79,12 +79,13 @@ Stills: `cd engine && npm install && node render.mjs frames 1.5,3 0.35` (output 
 Phone safe areas: `python3 survey.py name t0 t1 step`.
 
 ## 6. Audio (after the picture is done)
-Read the voice and time the film to its words. Funny background music and sound effects come from the owner's three sites:
-1. **Pixabay** (pixabay.com, sound effects and music): free for commercial use, no credit needed. Safest. Some music can still get a YouTube claim; keep the licence page.
-2. **Telugumemesounds** (owner's link; not checked, ask the owner for the exact address).
-3. **Myinstants** (myinstants.com): meme buttons. Many come from films or shows, so a mute or claim is possible. Use short clips, few, and tell the owner which ones.
-The workspace cannot download from these sites, so the owner downloads the chosen sounds and attaches them (or names them in `cues.json`);
-they go in a folder outside git (`_private/sounds/`). Write down for each used sound: site, name. Where a sound is missing, add a quiet effect made by code.
+Read the voice and time the film to its words. Funny background music and sound effects come from the owner's three sites. Claude fetches them itself with `engine/audio/fetch_sounds.py`
+into `_private/sounds/` (outside git; `CATALOG.json` lists site, title, page, seconds). Listen-free choosing: search by title, check the seconds.
+1. **Telugumemesounds** (telugumemesounds.com): `fetch_sounds.py telugu find|top|get`. Works from the workspace (about 480 sounds; categories like meme-god, sunil, venu-madhav). The 18+ category is skipped. Its own copyright page says the clips belong to the actors and film houses: claim risk.
+2. **Myinstants** (myinstants.com): `fetch_sounds.py instants find|get`. Works. Many clips come from films or shows: claim risk. Use short clips, few, and tell the owner which ones were used.
+3. **Pixabay** (pixabay.com): free for commercial use, but it blocks scripts (bot check), so Claude cannot fetch from it. The owner downloads the chosen music or effects and attaches them (put them in `_private/sounds/pixabay/`). Best choice for background music.
+Use a sound in `cues.json` as `"sound": "telugu/fahhhh.mp3"` with optional `"dur": 2.0` to cut a long one. Keep a clip's first second for the joke; one sound per joke.
+Where a sound is missing, add a quiet effect made by code.
 Tools in `engine/audio/` (need numpy, scipy, ffmpeg):
 - `python3 voicetimes.py voice.mp3` lists the spoken lines with start and end times (from silence gaps). Set shot `t` from these.
 - `python3 mix.py --voice voice.mp3 --out mix.m4a --cues cues.json --weather weather.json [--sfxdir DIR]` mixes voice, sound cues
