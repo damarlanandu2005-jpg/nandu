@@ -14,6 +14,9 @@ import tree from '../../engine/assets/nature/tree.js';
 import palm from '../../engine/assets/nature/palm.js';
 import hut from '../../engine/assets/buildings/hut.js';
 import vessels from '../../engine/assets/props/vessels.js';
+import bullockCart from '../../engine/assets/vehicles/bullockCart.js';
+import villageProps from '../../engine/assets/props/villageProps.js';
+import crows from '../../engine/assets/nature/crows.js';
 import sandDam from '../../engine/assets/buildings/sandDam.js';
 import timeline from './weather.json';
 import fontUrl from '../../engine/node_modules/@fontsource/noto-sans-telugu/files/noto-sans-telugu-telugu-800-normal.woff2';
@@ -42,6 +45,13 @@ for (let i = 0; i < 30; i++) { const x = (rn(i, 61) - 0.5) * 12, z = 16 - rn(i, 
 for (let i = 0; i < 16; i++) { const x = (rn(i, 71) - 0.5) * 11, z = 14 - rn(i, 72) * 60; if (Math.abs(x - DX) < 4.2 && Math.abs(z - DZ) < 4.5) continue; const rock = new THREE.Mesh(new THREE.SphereGeometry(0.22 + rn(i, 73) * 0.3, 8, 6), new THREE.MeshStandardMaterial({color: '#ffffff', roughness: 0.9})); rock.material.userData.pal = 'granite'; rock.material.userData.rep = [1, 1]; rock.scale.set(1.3, 0.55, 1); rock.rotation.y = i; rock.castShadow = rock.receiveShadow = true; place(scene, rock, {x, z, y: BED + 0.02, name: 'rock' + i, overlapOK: ['river']}); }
 for (let i = 0; i < 10; i++) { const x = (rn(i, 81) - 0.5) * 9, z = 12 - rn(i, 82) * 60; if (Math.abs(x - DX) < 4.2 && Math.abs(z - DZ) < 4.5) continue; const mound = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 8, 0, 6.283, 0, 1.57), new THREE.MeshStandardMaterial({map: paintTex('sand', {repeat: [1, 1]}), roughness: 1})); mound.scale.set(1.8 + rn(i, 83) * 2.2, 0.16 + rn(i, 84) * 0.14, 1.4 + rn(i, 85)); mound.rotation.y = rn(i, 86) * 3; mound.receiveShadow = mound.castShadow = true; place(scene, mound, {x, z, y: BED - 0.03, name: 'mound' + i, overlapOK: ['river']}); }
 for (let i = 0; i < 6; i++) { const x = (rn(i, 91) - 0.5) * 10, z = 10 - rn(i, 92) * 55; if (Math.abs(x - DX) < 4.2 && Math.abs(z - DZ) < 4.5) continue; const lg = dryScrub({kind: 'dead', size: 0.7, seed: i + 30}); lg.rotation.z = 1.45; lg.rotation.y = i * 1.3; place(scene, lg, {x, z, y: BED + 0.1, name: 'log' + i, overlapOK: ['river']}); }
+/* ---------- village life on the banks: well, haystacks, cots, mud walls, parked cart, a cart on the road, crows ---------- */
+bank(villageProps({kind: 'well'}), -12.2, -12.5, {name: 'well1'}); bank(villageProps({kind: 'haystack'}), -17.5, -4.5, {name: 'hay1'}); bank(villageProps({kind: 'haystack', seed: 2}), 17.8, -19.5, {name: 'hay2'});
+bank(villageProps({kind: 'cot'}), -14.2, -9.8, {face: 0.3, name: 'cot1'}); bank(villageProps({kind: 'cot'}), 13.4, -15.6, {face: -0.2, name: 'cot2'});
+bank(villageProps({kind: 'wall', length: 7}), -19, -13.5, {face: Math.PI / 2, name: 'wall1'}); bank(villageProps({kind: 'wall', length: 6}), 18.5, -22, {face: Math.PI / 2, name: 'wall2'});
+const cartP = bullockCart({load: 'pots'}); bank(cartP, 13.6, 2.8, {face: 2.4, name: 'cartParked'});
+const cartR = bullockCart({load: 'hay'}); cartR.userData.walk = 1; place(scene, cartR, {x: -11.3, z: 14, y: BT, name: 'cartRoad', overlapOK: ['river'], face: Math.PI / 2}); const cartS = bullockCart({load: 'sand'}); cartS.userData.walk = 1; place(scene, cartS, {x: 11.6, z: -40, y: BT, name: 'cartRoad2', overlapOK: ['river'], face: -Math.PI / 2});
+const flock = crows({n: 9, radius: 7, height: 9, seed: 3}); flock.position.set(-4, 0, -22); scene.add(flock); const flock2 = crows({n: 6, radius: 5, height: 7, seed: 8}); flock2.position.set(8, 0, 2); scene.add(flock2);
 /* ---------- the dig: hole, sand heap, water, hidden dam line, flood ---------- */
 const holeM = new THREE.MeshStandardMaterial({color: '#3a2a1c', roughness: 1}), hole = new THREE.Mesh(new THREE.CircleGeometry(1, 28), holeM); hole.rotation.x = -Math.PI / 2; hole.position.set(DX, 0.2, DZ); scene.add(hole);
 const holeW = new THREE.Mesh(new THREE.CircleGeometry(1, 28), new THREE.MeshStandardMaterial({color: '#4aa4e0', roughness: 0.1, metalness: 0.1, transparent: true, opacity: 0.85})); holeW.rotation.x = -Math.PI / 2; holeW.position.set(DX, 0.21, DZ); holeW.userData.noWet = true; scene.add(holeW);
@@ -49,7 +59,7 @@ const sandM = new THREE.MeshStandardMaterial({map: paintTex('sand', {repeat: [1,
 const goldLine = new THREE.Mesh(new THREE.PlaneGeometry(14.6, 0.45), new THREE.MeshBasicMaterial({color: '#ffcf60', transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false})); goldLine.rotation.x = -Math.PI / 2; goldLine.position.set(0, 0.24, -14.5); scene.add(goldLine);
 const streak = canvasTex(256, 512, (c, w, h) => { c.fillStyle = '#a07c54'; c.fillRect(0, 0, w, h); for (let i = 0; i < 70; i++) { const x = rr(i, 1) * w, y = rr(i, 2) * h, l = 60 + rr(i, 5) * 180, g = c.createLinearGradient(x, y, x, y + l); const col = rr(i, 3) > 0.5 ? '210,180,140' : '90,62,38'; g.addColorStop(0, `rgba(${col},0)`); g.addColorStop(0.5, `rgba(${col},.32)`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.fillRect(x, y, 4 + rr(i, 4) * 10, l); } });
 streak.wrapS = streak.wrapT = THREE.RepeatWrapping; streak.repeat.set(2, 10); streak.anisotropy = 4;
-const flood = new THREE.Mesh(new THREE.PlaneGeometry(12.5, 150), new THREE.MeshStandardMaterial({color: '#e8c89c', map: streak, roughness: 0.18, metalness: 0.05, transparent: true, opacity: 0.8, depthWrite: false})); flood.rotation.x = -Math.PI / 2; flood.position.set(0, 0.3, -50); flood.userData.noWet = true; flood.visible = false; scene.add(flood);
+const flood = new THREE.Mesh(new THREE.PlaneGeometry(12.5, 150), new THREE.MeshStandardMaterial({color: '#f2dcb8', emissive: '#6a4a2a', emissiveIntensity: 0.5, map: streak, roughness: 0.18, metalness: 0.05, transparent: true, opacity: 0.8, depthWrite: false})); flood.rotation.x = -Math.PI / 2; flood.position.set(0, 0.3, -50); flood.userData.noWet = true; flood.visible = false; scene.add(flood);
 const dust = Array.from({length: 14}, () => { const s = sprite(dotT, '#e4d2a6', scene, {opacity: 0}); s.scale.setScalar(0.22); return s; });
 /* ---------- cut-aways (floating in the sky, far from the village) ---------- */
 const CY = 40, CXH = 200, CXD = 230, hole2 = sandDam({mode: 'hole'}), dam2 = sandDam({mode: 'dam'}); hole2.position.set(CXH, CY, 0); dam2.position.set(CXD, CY, 0); scene.add(hole2, dam2);
@@ -144,6 +154,7 @@ window.frame = (tt) => {
   lane(kid[0], KID, 6, -3, DX + 2.6, DZ + 1.2, 66.6, 69.6, 0.012, 1, -1, 0.62, {}, rest({hip: [0, 0.45], hA: [0.3, 0.9], hB: [-0.3, 0.9], face: FACE.laugh}));
   // a woman with a pot on her head and a man who walk the bank all the time (life in every wide shot)
   { const u = (t % 34) / 34, z = lerp(12, -34, u); stand(walkerW, WM2, -9.7, BT, z, walkQ(t * 4.4, -1, {over: headPot}), 1); const u2 = ((t + 17) % 40) / 40, z2 = lerp(-36, 12, u2); stand(walkerM, ON1, 9.8, BT, z2, walkQ(t * 4.2, 1), 1); }
+  { const u = (t % 52) / 52; cartR.position.set(-11.3, BT, lerp(14, -44, u)); cartR.userData.update(t); const u3 = ((t + 20) % 60) / 60; cartS.position.set(11.6, BT, lerp(-44, 14, u3)); cartS.userData.update(t); flock.userData.update(t); flock2.userData.update(t); }
   goats.forEach((g, i) => { const z = lerp(8, -36, (((t * 0.55 + i * 4) % 44) / 44)) , x = 10.8 + i * 0.7; goat(g, x, BT, z, t * 6 + i, -1); });
   // modern engineers beside the old mason (shot 13 and the last wide)
   if (t >= 61.3) { const point = Math.sin((t - 61.3) * 3); stand(mason, MASON, DX - 0.7, 0.012, DZ - 0.2, rest({hip: [0, 0.45], tilt: 0.05 * Math.sin((t - 61) * 2.5), hA: [0.3, 0.5], hB: [-0.27, 0.46], face: FACE.proud})); stand(eng, ENG, DX + 0.8, 0.012, DZ - 0.1, rest({hip: [0, 0.45], tilt: -0.03, hA: [-0.28, 0.66], hB: [0.1, 0.6 + 0.12 * Math.max(0, point)], face: FACE.calm, over: plan})); }

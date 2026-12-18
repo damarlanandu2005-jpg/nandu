@@ -36,3 +36,11 @@ Only assets that finished their rounds are listed. Sheet: `node assetsheet.mjs n
 - buildings/hut.js - hut({w, d, h, seed}) - village mud hut with a thatched hip roof, dark door and window, faint smoke (update). Front +z. Passed 1 round. Weak: roof is a plain pyramid.
 - props/vessels.js - vessels({kind:'pot'|'basket'|'bucket', size, fill}) - clay pot, cane basket (fill heaps sand), steel bucket. Passed 1 round. Weak: pot has no pattern.
 - buildings/sandDam.js - sandDam({mode:'hole'|'dam', w, d, lift}) - cut-away slice of a dry river bed (crust, sand, bedrock) seen from +z. hole: set({dig, marks, water, seep}, t) with a ruler. dam: set({wall, fill, rain, water, sun, filter}, t) stone wall, sand, rain drops, stored water, sun rays. States for the sheet: dug, half, built, wall, rain. Sheet view: @side (front is the +x side). Passed 3 rounds. Weak: rays are plain strips, sand has no visible grains, wall rows slide in.
+
+## Sand dam story, village life (3 rounds each, stopped there)
+- `vehicles/bullockCart.js` `bullockCart({load:'none'|'hay'|'pots'|'sand'})`: cart with spoked wheels, two bulls (dark and white), yoke; `userData.walk` speed + `update(t)` swings legs and spins wheels. Weak: bulls are blocky, spokes are plain sticks.
+- `props/villageProps.js` `villageProps({kind:'well'|'haystack'|'cot'|'wall', length})`: stone well with frame and bucket (good), golden haystack, rope cot (weave faint), mud wall with thatch cap.
+- `nature/crows.js` `crows({n, radius, height})` + `update(t)`: circling black blobs, only good far away.
+- `sandDam` now also has sand grains, pebbles and roots on the cut face (3 rounds in total). Weak: the back wall of the pit is plain.
+- `sandRiver` got a `amp/period/x0` meander option, NOT used in a film yet and not checked; the sanddam river is still straight.
+- Hut, vessels, dryScrub: 3 rounds each. Weak: hut roof plain, dead tree stiff.
