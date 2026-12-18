@@ -49,3 +49,4 @@ Never use one plain colour for a surface. Colour is built in four layers, all in
 - If a surface still looks flat, add tints and contrast to its palette entry. Do not add a new effect pass.
 - Status: the system is a working base. Walls and car paint are still faint, and most assets are not tagged yet. Tag assets as they finish their rounds.
 - Gloss is set per palette entry (`gloss: true` gives painted metal a clear coat). Black and red paint must stay deep, never milky or foggy. If a colour looks washed out, check the painter fade first.
+- Known faults (not fixed yet): the painter tiles do not wrap seamlessly, so wide ground shows tile seams; unlit smoke sprites do not take the mood tint.
