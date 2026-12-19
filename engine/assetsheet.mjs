@@ -20,6 +20,9 @@ const items = ${JSON.stringify(items)}, cols = ${cols}, rows = ${rows}, TW = ${T
 const out = document.createElement('canvas'); out.width = cols * TW; out.height = rows * TH; document.body.append(out); const oc = out.getContext('2d');
 const r = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true}); r.setSize(TW, TH); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.08;
 const sky = makeSky();
+// Telugu font for signs and banners (same font the stories use, loaded as 'NT')
+import fontUrl from './node_modules/@fontsource/noto-sans-telugu/files/noto-sans-telugu-telugu-800-normal.woff2';
+new FontFace('NT', 'url(' + fontUrl + ')', {weight: '800'}).load().then((f) => document.fonts.add(f)).catch(() => {}).finally(() => {
 items.forEach((it, i) => {
   const [ns, view = '3q'] = it.split('@'); const [nm, st] = ns.split(':'); const mm = nm.match(/^(\\w+)(?:\\((.*)\\))?$/); const n = mm[1], op = {}; (mm[2] || '').split('+').filter(Boolean).forEach((kv) => { const [k, v] = kv.split('='); op[k] = isNaN(v) ? v : Number(v); }); const scene = new THREE.Scene(); scene.background = sky; lightEnv(r, scene, sky);
   scene.add(new THREE.HemisphereLight('#cfe6ff', '#6a8a3a', 1.1));
@@ -37,8 +40,8 @@ items.forEach((it, i) => {
   r.render(scene, cam); oc.drawImage(r.domElement, (i % cols) * TW, Math.floor(i / cols) * TH);
   oc.fillStyle = '#000a'; oc.fillRect((i % cols) * TW, Math.floor(i / cols) * TH, 190, 26); oc.fillStyle = '#fff'; oc.font = '18px sans-serif'; oc.fillText(it + '  h=' + s.y.toFixed(1), (i % cols) * TW + 6, Math.floor(i / cols) * TH + 19);
 });
-window.done = true;`);
-execSync('npx esbuild _as_in.js --bundle --format=iife --outfile=_as_b.js --log-level=warning');
+window.done = true; });`);
+execSync('npx esbuild _as_in.js --bundle --format=iife --loader:.woff2=dataurl --outfile=_as_b.js --log-level=warning');
 writeFileSync('_as.html', '<!doctype html><body style="margin:0"><script src="_as_b.js"></script></body>');
 const b = await chromium.launch({executablePath: process.env.CHROME, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']});
 const p = await b.newPage({viewport: {width: cols * TW, height: rows * TH}});

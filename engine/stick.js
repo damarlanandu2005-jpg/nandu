@@ -83,6 +83,10 @@ function hats(c, sp, yaw) {
     for (const [x, y, r] of [[-0.15, 0.4, 0.12], [0.15, 0.4, 0.12], [-0.07, 0.5, 0.13], [0.07, 0.5, 0.13], [0, 0.36, 0.13]]) oval(c, x, y, r, r * 0.92, '#fffdf8', 0, 0.024);
     shape(c, '#fffdf8', () => c.roundRect(-0.215, 0.16, 0.43, 0.17, 0.035), 0.026);
     line(c, 'rgba(120,120,150,.4)', 0.012, () => { c.moveTo(-0.07, 0.34); c.lineTo(-0.075, 0.5); c.moveTo(0.07, 0.34); c.lineTo(0.075, 0.5); });
+  } else if (sp.hat === 'crown') {     // small gold crown (the 'treated like kings' moment)
+    shape(c, '#f2c230', () => { c.moveTo(-0.17, 0.2); c.lineTo(-0.2, 0.42); c.lineTo(-0.1, 0.32); c.lineTo(0, 0.46); c.lineTo(0.1, 0.32); c.lineTo(0.2, 0.42); c.lineTo(0.17, 0.2); c.quadraticCurveTo(0, 0.17, -0.17, 0.2); }, 0.024);
+    for (const [x, y, col] of [[-0.2, 0.43, '#e2432f'], [0, 0.47, '#2f8fe0'], [0.2, 0.43, '#e2432f'], [0, 0.25, '#3aa050']]) dot(c, x, y, 0.028, col);
+    line(c, 'rgba(255,250,210,.8)', 0.016, () => { c.moveTo(-0.12, 0.24); c.lineTo(-0.13, 0.33); });
   } else if (sp.hat === 'bun') {
     oval(c, 0, 0.34, 0.11, 0.095, sp.hair, 0, 0.026);
     if (sp.jasmine) for (let i = 0; i < 7; i++) { const a = i / 7 * TAU; oval(c, Math.cos(a) * 0.12, 0.34 + Math.sin(a) * 0.1, 0.03, 0.028, '#fffbe8', 0, 0.01); }
@@ -146,6 +150,15 @@ function body(c, sp) {
     shape(c, sp.c1, () => { c.moveTo(-0.24, 0.5); c.lineTo(-0.05, 0.5); c.lineTo(0.27, -0.12); c.lineTo(0.06, -0.12); c.closePath(); }, 0.016);
     line(c, sp.c2, 0.026, () => { c.moveTo(-0.05, 0.47); c.lineTo(0.255, -0.1); }); for (let i = 0; i < 4; i++) line(c, 'rgba(255,255,255,.3)', 0.008, () => { c.moveTo(-0.15 + i * 0.05, 0.2 - i * 0.07); c.lineTo(-0.1 + i * 0.05, -0.1); });
     line(c, sp.c2, 0.03, () => { c.moveTo(-0.3, -0.04); c.lineTo(0.3, -0.04); });
+  } else if (k === 'tie') {           // office shirt with a tie and a pen in the pocket
+    line(c, INK, 0.011, () => { c.moveTo(0, 0.42); c.lineTo(0, -0.1); });
+    for (const sd of [-1, 1]) shape(c, sp.c2 ?? '#fff', () => { c.moveTo(0, 0.33); c.lineTo(sd * 0.13, 0.46); c.lineTo(sd * 0.025, 0.47); c.closePath(); }, 0.014);
+    shape(c, sp.tieC ?? '#b8202c', () => { c.moveTo(-0.028, 0.42); c.lineTo(0.028, 0.42); c.lineTo(0.045, 0.06); c.lineTo(0, -0.0); c.lineTo(-0.045, 0.06); c.closePath(); }, 0.013);
+    for (let y = 0.36; y > 0.05; y -= 0.07) line(c, 'rgba(255,220,140,.55)', 0.01, () => { c.moveTo(-0.03, y); c.lineTo(0.03, y - 0.03); });
+    shape(c, 'rgba(255,255,255,.22)', () => c.rect(0.08, 0.14, 0.09, 0.09), 0.011); line(c, '#2a4ab0', 0.014, () => { c.moveTo(0.1, 0.22); c.lineTo(0.1, 0.27); });
+  } else if (k === 'tshirt') {         // round-neck t-shirt with a chest print
+    line(c, sp.c2 ?? '#fff', 0.03, () => c.arc(0, 0.5, 0.1, Math.PI * 1.15, Math.PI * 1.85));
+    shape(c, sp.c2 ?? '#fff', () => c.arc(0.0, 0.18, 0.075, 0, TAU), 0.012);
   } else if (k === 'dress') {
     c.fillStyle = sp.c2; c.fillRect(-0.3, 0.1, 0.6, 0.05); for (let i = 0; i < 14; i++) dot(c, ((i * 0.37) % 0.4) - 0.2, ((i * 0.23) % 0.45) - 0.03, 0.017, '#fff4d8');
   }
@@ -182,9 +195,12 @@ export function drawStick(c, sp, p) {
   if (sp.specs) { for (const sd of [-1, 1]) line(c, '#5a3a1a', 0.015, () => c.arc(fx + sd * 0.09, 0.0, 0.068, 0, TAU)); line(c, '#5a3a1a', 0.012, () => { c.moveTo(fx - 0.022, 0.012); c.quadraticCurveTo(fx, 0.035, fx + 0.022, 0.012); }); }
   if (sp.stache) shape(c, sp.stache, () => { const m = -0.068; c.moveTo(fx, m + 0.022); c.bezierCurveTo(fx - 0.05, m + 0.045, fx - 0.1, m - 0.02, fx - 0.15, m + 0.02); c.bezierCurveTo(fx - 0.12, m - 0.055, fx - 0.04, m - 0.045, fx, m - 0.012); c.bezierCurveTo(fx + 0.04, m - 0.045, fx + 0.12, m - 0.055, fx + 0.15, m + 0.02); c.bezierCurveTo(fx + 0.1, m - 0.02, fx + 0.05, m + 0.045, fx, m + 0.022); }, 0.012);
   if (sp.mask) { shape(c, sp.mask, () => { c.moveTo(-0.31, -0.035); c.quadraticCurveTo(fx, 0.0 - 0.075, 0.31, -0.035); c.quadraticCurveTo(0.24, -0.23, fx, -0.36); c.quadraticCurveTo(-0.24, -0.23, -0.31, -0.035); }, 0.026); for (let i = 0; i < 5; i++) dot(c, fx - 0.12 + i * 0.06, -0.17 - (i % 2) * 0.05, 0.012, '#fff0d0'); }
+  if (sp.shades) { for (const sd of [-1, 1]) shape(c, '#1a1a26', () => c.ellipse(fx + sd * 0.095, 0.175, 0.07, 0.045, 0, 0, TAU), 0.014); line(c, '#1a1a26', 0.016, () => { c.moveTo(fx - 0.025, 0.18); c.lineTo(fx + 0.025, 0.18); }); line(c, 'rgba(160,200,255,.7)', 0.012, () => { c.moveTo(fx - 0.12, 0.19); c.lineTo(fx - 0.08, 0.2); c.moveTo(fx + 0.07, 0.19); c.lineTo(fx + 0.11, 0.2); }); }
   if (sp.hat !== 'bun') hats(c, sp, p.yaw);
   c.restore();
   if (sp.neck) shape(c, sp.neck, () => { const [x, y] = rot(0, 0.42); c.moveTo(x - 0.09, y + 0.02); c.lineTo(x + 0.09, y + 0.02); c.lineTo(x + 0.01, y - 0.12); }, 0.016);
+  if (sp.tag) { const [x, y] = rot(0, 0.44); line(c, sp.tag, 0.014, () => { c.moveTo(x - 0.09, y); c.lineTo(x - 0.01, y - 0.22); c.moveTo(x + 0.09, y); c.lineTo(x + 0.01, y - 0.22); }); shape(c, '#f6f6f0', () => c.rect(x - 0.045, y - 0.33, 0.09, 0.11), 0.012); shape(c, sp.tag, () => c.rect(x - 0.045, y - 0.24, 0.09, 0.025), 0); dot(c, x, y - 0.285, 0.018, '#7a8aa0'); }
+  if (p.garland) { const [x, y] = rot(0, 0.44), n = 15; for (let i = 0; i < n; i++) { const a = Math.PI * (1.05 + 0.9 * i / (n - 1)), r = 0.16, gy = y - 0.05 + Math.sin(a) * r * 1.55 * p.garland; oval(c, x + Math.cos(a) * r, gy, 0.042, 0.038, i % 4 === 3 ? '#fff6e0' : i % 2 ? '#f6c91f' : '#ef7f1a', 0, 0.011); } dot(c, x, y - 0.05 - 0.25 * p.garland, 0.04, '#d8203c'); }
   // arms go over body and head, ending in a dot
   const hands = {};
   for (const [name, s, t, e] of [['B', shB, p.hB, p.eB], ['A', shA, p.hA, p.eA]]) { const [el, h] = ik(s, t, 0.235, 0.235, e); limb(c, s, el, h, 0.042); hands[name] = h; }

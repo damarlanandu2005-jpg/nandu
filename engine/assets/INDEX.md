@@ -8,6 +8,8 @@ Only assets that finished their rounds are listed. Sheet: `node assetsheet.mjs n
 - vehicles/steamLoco.js - steamLoco({size}) - Indian steam engine only, nose +x, length ~8. setRoll(dist) moves wheels, rods, pistons; update(t, world) chimney smoke (drifts with wind, takes light tint). Passed: default. No valve gear, no rails.
 
 - vehicles/car.js - car({paint:'white'|'red'|'teal'|'ochre', size}) - Indian sedan, nose +x, length ~3.9, see-through glass with seats, dashboard and steering wheel inside. setRoll(dist) turns the wheels. Passed: white, red, teal (2 rounds). Weak: boxy, no door lines or mirrors detail.
+- vehicles/bus.js - bus({stripe, door, banner:'board'|[3 texts], size}) - AC tourist bus, nose +x, length 11, see-through tinted glass with seat rows, roof AC, folding door with steps, flex banner on both sides. setRoll(dist), setDoor(0..1). Passed: red, banner board (2 rounds). Weak: boxy front.
+- vehicles/auto.js - auto({paint:'yellow'|'green', size}) - auto rickshaw, nose +x, canvas hood, 3 wheels. setRoll(dist). Passed 2 rounds. Weak: front hood lip sticks out a little.
 
 ## nature
 - nature/tree.js - tree({kind:'neem'|'banyan', height, seed, lean}) - kind neem: round canopy. kind banyan: wide canopy with aerial roots (weak: roots look like straight poles). Sways with wind (update(t, world)). Passed: neem height=2 (sapling), 3 (small), 7 (big); banyan height=9 (2 rounds).
@@ -21,6 +23,15 @@ Only assets that finished their rounds are listed. Sheet: `node assetsheet.mjs n
 - props/templeWall.js - templeWall({length, height, thick}) - red-white striped compound wall with cap and merlons, runs along x, front +z. Passed: default (1 round). Weak: plain, no gate or statues.
 
 - props/road.js - road({length, width}) - tar road along x with stone kerbs, dashed centre line, patches. userData.top 0.06. Passed: length 12/30 (1 round). Weak: no potholes, no pavement.
+- props/plasticChair.js - plasticChair({colour:'white'|'red'|'blue'}) - monobloc chair, faces +z. Passed 1 round.
+- props/roundTable.js - roundTable({r, plates, bottles, skirt}) - banquet table, biryani plates, cola bottles. setFood(i,u), setStack(i,n). Passed 1 round.
+- props/airCooler.js - airCooler({colour}) - desert cooler, fan spins. Passed 1 round.
+- props/buffet.js - buffet({length}) - skirted counter, copper biryani handi with steam, chafing dishes, plates, drinks crate. Passed 1 round.
+- props/shamiana.js - shamiana({w, d, h, kind:'vip'|'plain', sides}) - striped event tent, valance, cloth ceiling, carpet, flags. Passed 1 round.
+- props/stage.js - stage({w, d, text, sub}) - event stage with flex backdrop, mic stand, speakers; also exports flexTex. Passed 1 round.
+- props/hoarding.js - hoarding({w, h, text, sub}) - billboard on two legs. Passed 1 round.
+- props/plots.js - plots({cols, rows, pw, pd, road}) - venture plots: lime lines, corner stones, flags, number boards, gravel road. Passed 2 rounds. Weak: number boards tiny.
+- props/messTable.js - messTable({length, plates}) - mess table with benches, steel plates, rice, dal (setDal). Passed 2 rounds.
 
 ## buildings
 - buildings/gopuram.js - gopuram({tiers, width, depth, baseH, seed}) - South Indian gateway tower, front +z, open gate passage (1.9 high), painted niche tiers, barrel roof, 5 kalasams. userData.kalasams (the 5 groups, to lift or swap), top, height. Passed: tiers 4/6/8 (3 rounds). Weak: tiers are repeated pictures, no big statues.
@@ -29,3 +40,6 @@ Only assets that finished their rounds are listed. Sheet: `node assetsheet.mjs n
 - buildings/mandapam.js - mandapam({cols, rows, w, d, h}) - open pillared hall with steps, brackets, striped cornice, merlons, 3 small gold kalasams, lit inside. Passed 2 rounds. Weak: pillars repeat, roof is flat.
 - props/flagstaff.js - flagstaff({height}) - gold flagstaff on stone steps with rings and finial. Passed 1 round. Weak: no flag or bells.
 
+- buildings/hostel.js - hostel({floors, w, d, text}) - boys' hostel: balconies with drying clothes, grills, tank, sign, compound wall and gate. Passed 1 round.
+- buildings/messShed.js - messShed({w, d, h}) - tin-roof mess shed, half walls, tube lights, spinning fans, serving counter. Passed 1 round. Weak: plain.
+- buildings/ventureArch.js - ventureArch({w, h, text}) - venture entrance arch with banner, flag strings, balloons. Passed 1 round.

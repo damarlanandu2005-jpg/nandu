@@ -2,7 +2,7 @@
 import {chromium} from 'playwright';
 import {execSync} from 'node:child_process';
 import {writeFileSync} from 'node:fs';
-const entry = process.argv[2]; execSync(`npx esbuild ${entry} --bundle --format=iife --loader:.woff2=dataurl --define:SCALE=0.05 --outfile=_pc.js --log-level=warning`);
+const entry = process.argv[2]; execSync(`npx esbuild ${entry} --bundle --format=iife --loader:.woff2=dataurl --loader:.txt=text --define:SCALE=0.05 --outfile=_pc.js --log-level=warning`);
 writeFileSync('_pc.html', '<!doctype html><body style="margin:0"><script src="_pc.js"></script></body>');
 const b = await chromium.launch({executablePath: process.env.CHROME, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']}), p = await b.newPage();
 p.on('pageerror', (e) => { console.log('ERR', e.message); process.exit(1); });
