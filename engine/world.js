@@ -55,7 +55,7 @@ export function makeWorld({renderer, scene, camera, timeline, focus = V3(0, 0, -
     world.wind.strength = s.wind; world.windVec.set(Math.cos(s.dir * D2R), 0, Math.sin(s.dir * D2R));
     world.light.color.copy(m.char); world.light.level = clamp(0.25 + 0.75 * (m.sunI / 3.4));
     for (const o of objs) o.n.userData.update(t, world);
-    for (const l of lamps) { const ph = l.phase ?? 0, f = 1 + (l.flicker ?? 0.05) * (0.6 * Math.sin(t * 23 + ph) + 0.4 * Math.sin(t * 37.1 + ph * 1.7)); l.light.intensity = l.base * m.lamp * f; if (l.bulb) l.bulb.emissiveIntensity = (0.1 + 2 * m.lamp) * f; if (l.glow) l.glow.material.opacity = 0.55 * m.lamp * f; }
+    for (const l of lamps) { const ph = l.phase ?? 0, f = 1 + (l.flicker ?? 0.05) * (0.6 * Math.sin(t * 23 + ph) + 0.4 * Math.sin(t * 37.1 + ph * 1.7)); if (l.light) l.light.intensity = l.base * m.lamp * f; if (l.bulb) l.bulb.emissiveIntensity = (0.1 + 2 * m.lamp) * f; if (l.glow) l.glow.material.opacity = 0.55 * m.lamp * f; }
     for (const q of wets) { q.m.roughness = Math.max(0.1, q.r0 * (1 - 0.55 * cR)); q.m.color.copy(q.c0).multiplyScalar(1 - 0.22 * cR); }
     camera.updateMatrixWorld(true); const E = camera.matrixWorld.elements, rv = V3(E[0], E[1], E[2]), fx = -E[8], fz = -E[10], cx = cp.x + fx * 17, cz = cp.z + fz * 17, n = Math.floor(RN * clamp(s.rain));
     rainM.visible = n > 0; rainM.geometry.setDrawRange(0, n * 6); rainM.material.opacity = 0.14 + 0.2 * clamp(s.rain);

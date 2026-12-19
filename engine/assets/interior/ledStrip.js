@@ -1,0 +1,17 @@
+// LED strip in an aluminium channel along a wall/ceiling line. ledStrip({length, colour:'purple'|'rgb'|'warm', wash:1}). Origin: centre of the strip, strip faces +z (outward from the wall), wall behind (-z). The wash is a soft additive glow on the wall above and below.
+// userData.setNight(u): glows (and the soft wall wash + light). update(t): rgb colours slowly cycle. Day: a dim visible strip of LED dots.
+import {THREE, P, add, group, canvasTex, rr, bx, cyl, tube, rbx, rep, V, TAU, nm, nl, applyNight} from './_roomkit.js';
+export default function ledStrip({length = 4.5, colour = 'purple', wash = 1, lights = 3} = {}) {
+  const g = group(), alu = rep(P('#b4bac2', 'steel', 0.35, 0.8), 1), cols = {purple: ['#b02cff', '#ff2aa8'], rgb: ['#ff2a4a', '#2a8aff'], warm: ['#ffb050', '#ffd890']}[colour];
+  bx(length, 0.03, 0.02, alu, 0, 0, 0.01, g, false); for (const y of [-0.014, 0.014]) bx(length, 0.004, 0.026, alu, 0, y, 0.013, g, false);
+  const tex = canvasTex(1024, 16, (c, w, h) => { const gr = c.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, cols[0]); gr.addColorStop(0.5, cols[1]); gr.addColorStop(1, cols[0]); c.fillStyle = gr; c.fillRect(0, 0, w, h); c.fillStyle = 'rgba(255,255,255,.55)'; for (let i = 0; i < 128; i++) { c.beginPath(); c.arc(4 + i * 8, h / 2, 2.2, 0, TAU); c.fill(); } });
+  const sm = new THREE.MeshStandardMaterial({map: tex, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: 0.25, roughness: 0.3, color: '#cccccc'}); sm.userData.noWet = true; nm(sm, 0.3, 2.6); add(new THREE.PlaneGeometry(length - 0.02, 0.018), sm, 0, 0, 0.0245, g, false);
+  // soft wash on the wall above and below the strip, additive
+  if (wash) { const wt = canvasTex(8, 128, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, 'rgba(255,255,255,.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, w, h); });
+    const wm = new THREE.MeshBasicMaterial({map: wt, color: cols[0], transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false}); wm.userData.night = {i: [0, 0], opacity: [0.02, 0.5]}; wm.opacity = 0.02; const wp = new THREE.Mesh(new THREE.PlaneGeometry(length, 1.1), wm); wp.position.set(0, -0.15, 0.004); wp.renderOrder = 3; g.add(wp);
+    const ws = new THREE.MeshBasicMaterial({map: wt, color: cols[1], transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false}); ws.userData.night = {i: [0, 0], opacity: [0, 0.3]}; const wp2 = new THREE.Mesh(new THREE.PlaneGeometry(length, 0.5), ws); wp2.position.set(0, 0.2, 0.004); wp2.renderOrder = 3; g.add(wp2); }
+  for (let i = 0; i < lights; i++) { const l = new THREE.PointLight(cols[0], 0, 5, 1.8); l.position.set(-length / 2 + length * (i + 0.5) / lights, -0.25, 0.4); nl(l, 0, 5); g.add(l); g.userData['l' + i] = l; }
+  // power adapter and a dangling cable
+  const ad = rbx(0.08, 0.05, 0.035, P('#16161a', 'rubber', 0.6), length / 2 - 0.2, -0.08, 0.03, g, 0.006); const cab = new THREE.CatmullRomCurve3([V(length / 2 - 0.2, -0.1, 0.03), V(length / 2 - 0.19, -0.35, 0.03), V(length / 2 - 0.1, -0.7, 0.04), V(length / 2 + 0.02, -1.0, 0.03)]); add(new THREE.TubeGeometry(cab, 16, 0.004, 5), P('#16161a', 'rubber', 0.8), 0, 0, 0, g, false);
+  g.userData.setNight = (u) => applyNight(g, u); g.userData.update = (t) => { if (colour !== 'rgb') return; const h = (t * 0.05) % 1; sm.emissive.setHSL(0.8 + Math.sin(t * 0.5) * 0.1, 1, 0.55); }; return g;
+}

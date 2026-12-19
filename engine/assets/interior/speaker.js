@@ -1,0 +1,24 @@
+// Party speaker. speaker({kind:'tower'|'small', ring:'#ff2a8a'}). Origin on the floor centre, front (grille) faces +z. Tower ~0.5 x 0.45 x 1.1. userData.setNight(u): power LED and the ring around the woofer glow (colours cycle slowly in update).
+import {THREE, P, add, group, canvasTex, rr, bx, cyl, tube, rbx, rep, V, TAU, nm, applyNight, glowSprite} from './_roomkit.js';
+import {lathe as lth} from '../_kit.js';
+export default function speaker({kind = 'tower', ring = '#ff2a8a', seed = 1} = {}) {
+  const g = group(), tall = kind === 'tower', W = tall ? 0.5 : 0.3, H = tall ? 1.1 : 0.45, D = tall ? 0.45 : 0.28, vinyl = rep(P('#222226', 'rubber', 0.9), 3), steel = rep(P('#b4bac2', 'steel', 0.3, 0.8), 1), black = P('#16161a', 'glossblack', 0.4);
+  const rg = [];
+  rbx(W, H, D, vinyl, 0, H / 2 + 0.03, 0, g, 0.02); for (const sx of [-1, 1]) for (const sz of [-1, 1]) cyl(0.022, 0.02, 0.03, black, sx * (W / 2 - 0.05), 0.015, sz * (D / 2 - 0.05), g, 8);
+  // corner protectors, handle on top, front grille cloth
+  for (const sx of [-1, 1]) for (const sy of [0.04, H + 0.02]) add(new THREE.SphereGeometry(0.028, 8, 6), steel, sx * (W / 2 - 0.005), sy, D / 2 - 0.005, g, false);
+  const gr = new THREE.MeshStandardMaterial({map: canvasTex(256, 256, (c, w, h) => { c.fillStyle = '#2a2a2e'; c.fillRect(0, 0, w, h); c.fillStyle = '#17171a'; for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) { c.beginPath(); c.arc(x * 4 + (y % 2) * 2 + 2, y * 4 + 2, 1.2, 0, TAU); c.fill(); } }), roughness: 0.95});
+  add(new THREE.PlaneGeometry(W - 0.04, H - 0.04), gr, 0, H / 2 + 0.03, D / 2 + 0.002, g, false);
+  const woof = (y, R) => { const w = group(0, y, D / 2 + 0.004, g); const hole = new THREE.MeshStandardMaterial({color: '#08080a', roughness: 0.8}); add(new THREE.CircleGeometry(R + 0.02, 30), hole, 0, 0, 0.0, w, false); const rm = new THREE.MeshStandardMaterial({color: '#fff', emissive: ring, emissiveIntensity: 0.3, roughness: 0.4}); rm.userData.noWet = true; nm(rm, 0.25, 2.2); rm.userData.ringMat = 1; rg.push(rm); add(new THREE.RingGeometry(R + 0.005, R + 0.02, 40), rm, 0, 0, 0.004, w, false);
+    const cone = add(new THREE.LatheGeometry([[0.001, -0.02], [R * 0.25, -0.016], [R * 0.7, 0.0], [R * 0.96, 0.012], [R, 0.016]].map(([r, hh]) => new THREE.Vector2(r, hh)), 30), P('#2a2a30', 'rubber', 0.6), 0, 0, 0.01, w, false); cone.rotation.x = Math.PI / 2; add(new THREE.SphereGeometry(R * 0.24, 14, 8, 0, TAU, 0, Math.PI / 2), P('#3a3a42', 'rubber', 0.5), 0, 0, -0.005, w, false).rotation.x = Math.PI / 2; add(new THREE.TorusGeometry(R * 0.98, 0.012, 8, 36), P('#101014', 'rubber', 0.9), 0, 0, 0.026, w, false); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU; cyl(0.005, 0.005, 0.01, steel, Math.cos(a) * (R + 0.012), Math.sin(a) * (R + 0.012), 0.008, w, 6).rotation.x = Math.PI / 2; } return w; };
+  if (tall) { woof(0.36, 0.15); woof(0.74, 0.12); const tw = group(0, 1.02, D / 2 + 0.004, g); add(new THREE.CircleGeometry(0.05, 20), P('#08080a', null, 0.8), 0, 0, 0, tw, false); add(new THREE.SphereGeometry(0.03, 10, 6, 0, TAU, 0, Math.PI / 2), steel, 0, 0, 0.006, tw, false).rotation.x = Math.PI / 2; }
+  else woof(0.22, 0.1);
+  // port, label, knobs panel, LED
+  const logo = new THREE.MeshStandardMaterial({map: canvasTex(256, 64, (c, w, h) => { c.fillStyle = '#16161a'; c.fillRect(0, 0, w, h); c.fillStyle = '#e8d8a8'; c.font = 'bold 40px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('THUNDER', w / 2, h / 2 + 2); c.strokeStyle = '#e8d8a8'; c.strokeRect(6, 6, w - 12, h - 12); }), roughness: 0.5}); add(new THREE.PlaneGeometry(0.18, 0.045), logo, 0, tall ? 0.14 : 0.07, D / 2 + 0.006, g, false);
+  const led = new THREE.MeshStandardMaterial({color: '#ff3030', emissive: '#ff2020', emissiveIntensity: 0.5, roughness: 0.3}); led.userData.noWet = true; nm(led, 0.4, 3); add(new THREE.SphereGeometry(0.008, 8, 6), led, W / 2 - 0.06, tall ? 0.14 : 0.07, D / 2 + 0.008, g, false);
+  for (let i = 0; i < 3; i++) cyl(0.014, 0.014, 0.014, steel, -0.12 + i * 0.045, tall ? 0.14 : 0.07, D / 2 + 0.01, g, 12).rotation.x = Math.PI / 2;
+  if (tall) { const hd = tube(V(-0.1, H + 0.06, 0), V(0.1, H + 0.06, 0), 0.012, 0.012, black, g, 8); for (const s of [-1, 1]) tube(V(s * 0.1, H + 0.03, 0), V(s * 0.1, H + 0.06, 0), 0.012, 0.012, black, g, 6); }
+  // power cable, a sticker, scuffs on the corner
+  const cab = new THREE.CatmullRomCurve3([V(-W / 2 + 0.1, 0.3, -D / 2), V(-W / 2 - 0.05, 0.12, -D / 2 - 0.2), V(-W / 2 - 0.3, 0.012, -D / 2 - 0.1), V(-W / 2 - 0.8, 0.012, -D / 2 - 0.5)]); add(new THREE.TubeGeometry(cab, 20, 0.006, 5), P('#16161a', 'rubber', 0.8), 0, 0, 0, g, false);
+  g.userData.setNight = (u) => { applyNight(g, u); }; let ct = 0; g.userData.update = (t) => { const h = (t * 0.1) % 1; for (const m of rg) { m.emissive.setHSL(h, 1, 0.55); } }; return g;
+}

@@ -1,0 +1,41 @@
+// Meeting-room board on a stand. board({kind:'suspects'|'white'|'notice', w, h}). Faces +z. Origin on the floor, centre of the stand (stand depth 0.5).
+// suspects: whiteboard with the title, three portrait cards pinned with red string, a sticky note under each, the time 2:00 AM, marker tray with pens and a duster, castor feet. Layout scales with w and h (default 2.0 x 1.2).
+// userData.cards (the three portrait groups, so a shot can lift one), userData.notes, userData.top.
+import {THREE, P, label, add, group, canvasTex} from '../_kit.js';
+import {bx, cyl, rbx, tube} from '../../common.js';
+import {drawMani, wear, act} from '../../people/mani/index.js';
+const TAU = Math.PI * 2, V = (x, y, z) => new THREE.Vector3(x, y, z);
+const portrait = (who, outfit, bg) => canvasTex(256, 320, (c, w, h) => { c.fillStyle = bg; c.fillRect(0, 0, w, h); c.save(); c.translate(w / 2, h * 0.5 + 1950 * 0.2); c.scale(0.2, 0.2); drawMani(c, wear(who, outfit), act('idle', 0.3), 0.3); c.restore(); c.fillStyle = '#f2efe4'; c.fillRect(0, h - 44, w, 44); c.fillStyle = '#16161a'; c.font = 'bold 28px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('?', w / 2, h - 20); });
+const marker = (c, w, h, f) => { c.font = 'bold ' + f + 'px "Comic Sans MS", "Segoe Print", cursive, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; };
+export default function board({kind = 'suspects', w = 2.0, h = 1.2} = {}) {
+  const g = group(), frame = P('#8c9298', 'steel', 0.35, 0.6), dark = P('#3a3e44', 'steel', 0.45, 0.6), wood = P('#6a3e22', 'brownpaint', 0.45), rubber = P('#1c1c20', 'rubber', 0.8);
+  const standH = 0.65;
+  for (const s of [-1, 1]) { bx(0.05, 0.05, 0.56, frame, s * (w / 2 - 0.1), 0.06, 0, g); bx(0.05, standH + h, 0.05, frame, s * (w / 2 - 0.1), (standH + h) / 2, -0.0, g); for (const z of [-0.24, 0.24]) { cyl(0.032, 0.032, 0.025, rubber, s * (w / 2 - 0.1), 0.0125 + 0.0, z, g, 10).rotation.z = Math.PI / 2 * 0; bx(0.03, 0.035, 0.05, dark, s * (w / 2 - 0.1), 0.04, z, g, false); } }
+  bx(w - 0.2, 0.04, 0.04, frame, 0, 0.3, -0.04, g, false);
+  const frM = kind === 'notice' ? wood : P('#9aa0a8', 'steel', 0.3, 0.7);
+  rbx(w + 0.08, h + 0.08, 0.06, frM, 0, standH + h / 2, 0.0, g, 0.015); for (const sx of [-1, 1]) for (const sy of [-1, 1]) bx(0.07, 0.07, 0.07, dark, sx * (w / 2 + 0.04), standH + h / 2 + sy * (h / 2 + 0.04), 0.0, g, false);
+  const faceM = kind === 'notice' ? P('#b88a5a', 'cork', 0.9) : new THREE.MeshStandardMaterial({map: canvasTex(512, 320, (c, cw, ch) => { c.fillStyle = '#f6f5ef'; c.fillRect(0, 0, cw, ch); for (let i = 0; i < 26; i++) { c.strokeStyle = 'rgba(150,150,165,' + (0.04 + 0.08 * ((i * 7) % 5) / 5) + ')'; c.lineWidth = 6 + (i % 4) * 4; c.beginPath(); const y = 20 + ((i * 53) % (ch - 40)), x = ((i * 97) % (cw - 120)); c.moveTo(x, y); c.lineTo(x + 70 + (i % 5) * 20, y + ((i * 31) % 22) - 11); c.stroke(); } const gl = c.createLinearGradient(0, 0, cw, ch); gl.addColorStop(0, 'rgba(255,255,255,0.35)'); gl.addColorStop(0.35, 'rgba(255,255,255,0)'); gl.addColorStop(1, 'rgba(120,130,150,0.12)'); c.fillStyle = gl; c.fillRect(0, 0, cw, ch); }), roughness: 0.25});
+  if (kind === 'notice') faceM.userData.rep = [2, 1];
+  add(new THREE.PlaneGeometry(w, h), faceM, 0, standH + h / 2, 0.034, g, false); bx(w, 0.035, 0.07, frame, 0, standH - 0.012, 0.055, g, false);
+  for (let i = 0; i < 4; i++) cyl(0.011, 0.011, 0.11, P(['#c42020', '#2c62b4', '#16161a', '#2c8a4a'][i], 'plasticred', 0.4), -w * 0.3 + i * 0.12, standH + 0.012, 0.075, g, 8).rotation.z = Math.PI / 2 + (i % 2) * 0.05;
+  rbx(0.12, 0.04, 0.06, P('#2a62b4', 'plasticblue', 0.5), -w * 0.1, standH + 0.025, 0.07, g, 0.01); bx(0.1, 0.03, 0.05, P('#e0d0a0', 'jute', 0.9), -w * 0.1, standH + 0.05, 0.07, g, false);
+  const cards = [], notes = []; g.userData.cards = cards; g.userData.notes = notes;
+  if (kind === 'suspects') {
+    const tw = Math.min(1.5, w * 0.75), th = tw * 0.133;
+    add(new THREE.PlaneGeometry(tw, th), new THREE.MeshStandardMaterial({map: canvasTex(768, 102, (c, ww, hh) => { c.clearRect(0, 0, ww, hh); c.fillStyle = '#c42020'; marker(c, ww, hh, 74); c.fillText('SUSPECTS ???', ww / 2, hh / 2 - 4); c.strokeStyle = '#c42020'; c.lineWidth = 6; c.beginPath(); c.moveTo(60, 92); c.lineTo(700, 88); c.stroke(); }), transparent: true, roughness: 0.4}), 0, standH + h - th * 0.85, 0.036, g, false);
+    const cW = Math.min(0.46, (w - 0.35) / 3 - 0.08), cH = cW * 1.26, gap = cW + Math.min(0.18, w * 0.07), cy = standH + h * 0.52 - cH * 0.12;
+    const spec = [['vijay', 'hoodie', '#f2d8a0', 'DRUMS AT NIGHT?'], ['babai', 'white_belt', '#cfe0ee', 'ALWAYS WEARS SPECS'], ['pushpa', 'pink_saree', '#f6c0c8', 'MAGNIFYING GLASS!']];
+    spec.forEach(([who, o, bg, note], i) => { const x = (i - 1) * gap, c = group(x, cy, 0.04, g); bx(cW, cH, 0.008, P('#f2efe4', 'paper', 0.8), 0, 0, 0, c, false); add(new THREE.PlaneGeometry(cW * 0.87, cW * 1.09), new THREE.MeshStandardMaterial({map: portrait(who, o, bg), roughness: 0.7}), 0, cH * 0.05, 0.006, c, false); c.rotation.z = (i - 1) * 0.06 + (i === 1 ? -0.015 : 0);
+      cyl(0.013, 0.013, 0.014, P('#c42020', 'plasticred', 0.3), 0, cH / 2 - 0.03, 0.012, c, 8).rotation.x = Math.PI / 2; add(new THREE.SphereGeometry(0.012, 8, 6), P('#c42020', 'plasticred', 0.3), 0, cH / 2 - 0.03, 0.02, c, false); bx(cW * 0.4, 0.03, 0.002, P('#e8dcb0', 'paper', 0.7), cW * 0.32 * (i % 2 ? -1 : 1), cH / 2 - 0.01, 0.007, c, false).rotation.z = 0.2 * (i - 1) + 0.15; cards.push(c);
+      const nt = group(x + (i - 1) * 0.02, cy - cH / 2 - 0.095, 0.046, g); nt.rotation.z = (i === 1 ? 0.05 : -0.06) + i * 0.02; bx(cW * 0.92, 0.1, 0.004, P(['#f6e46a', '#f2a8c0', '#9ad8f0'][i], 'paper', 0.8), 0, 0, 0, nt, false); add(new THREE.PlaneGeometry(cW * 0.9, 0.09), new THREE.MeshStandardMaterial({map: canvasTex(320, 64, (cc, ww, hh) => { cc.fillStyle = '#26364e'; marker(cc, ww, hh, note.length > 16 ? 25 : 30); cc.fillText(note, ww / 2, hh / 2 + 2); }), transparent: true, roughness: 0.6}), 0, 0, 0.0024, nt, false); notes.push(nt); });
+    const pin = (x, y) => V(x, y, 0.07), top = (c) => pin(c.position.x, c.position.y + cH / 2 - 0.03), rs = P('#c42020', 'plasticred', 0.5);
+    const pts = cards.map(top); const cv = new THREE.CatmullRomCurve3([pts[0], V(-gap / 2, pts[0].y + 0.07, 0.075), pts[1], V(gap / 2, pts[1].y + 0.06, 0.072), pts[2]]); add(new THREE.TubeGeometry(cv, 40, 0.0035, 4), rs, 0, 0, 0, g, false);
+    const tl = V(Math.min(w * 0.3, w / 2 - 0.3), standH + h * 0.12, 0.07), edge = cW / 2 + 0.05;
+    add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([pts[2], V(pts[2].x + edge, pts[2].y - 0.05, 0.07), V(pts[2].x + edge + 0.02, cy - cH * 0.4, 0.07), V(tl.x, tl.y + 0.12, 0.07), tl]), 24, 0.0035, 4), rs, 0, 0, 0, g, false);
+    add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([pts[0], V(pts[0].x - edge, pts[0].y - 0.05, 0.07), V(pts[0].x - edge - 0.02, cy - cH * 0.4, 0.07), V(-w * 0.3 + 0.1, standH + h * 0.12 + 0.1, 0.07)]), 20, 0.003, 4), rs, 0, 0, 0, g, false);
+    add(new THREE.SphereGeometry(0.014, 8, 6), rs, tl.x, tl.y, 0.07, g, false);
+    add(new THREE.PlaneGeometry(0.5, 0.18), new THREE.MeshStandardMaterial({map: canvasTex(256, 90, (c, ww, hh) => { c.fillStyle = '#2c62b4'; marker(c, ww, hh, 56); c.fillText('2:00 AM', ww / 2, hh / 2); c.strokeStyle = '#2c62b4'; c.lineWidth = 4; c.beginPath(); c.ellipse(ww / 2, hh / 2, ww * 0.47, hh * 0.46, 0, 0, TAU); c.stroke(); }), transparent: true}), tl.x, tl.y - 0.1, 0.036, g, false);
+    add(new THREE.PlaneGeometry(0.4, 0.14), new THREE.MeshStandardMaterial({map: canvasTex(256, 90, (c, ww, hh) => { c.fillStyle = '#16161a'; marker(c, ww, hh, 36); c.fillText('WHO??', ww / 2, hh / 2); }), transparent: true}), -w * 0.3, standH + h * 0.12, 0.036, g, false).rotation.z = 0.1; }
+  else if (kind === 'white') { add(new THREE.PlaneGeometry(1.2, 0.5), new THREE.MeshStandardMaterial({map: canvasTex(512, 220, (c, ww, hh) => { c.strokeStyle = '#2c62b4'; c.lineWidth = 6; for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(40, 50 + i * 40); c.lineTo(300 + i * 40, 50 + i * 40 + (i % 2) * 6); c.stroke(); } c.strokeStyle = '#c42020'; c.beginPath(); c.arc(420, 110, 70, 0, TAU); c.stroke(); c.font = 'bold 90px sans-serif'; c.fillStyle = '#c42020'; c.fillText('?', 398, 140); }), transparent: true}), 0, standH + h / 2, 0.036, g, false); }
+  g.userData.top = standH + h; return g;
+}

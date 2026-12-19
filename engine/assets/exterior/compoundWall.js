@@ -1,0 +1,17 @@
+// Plastered compound wall with pillars, painted band and a cap; optional bougainvillea creeper. compoundWall({length, height, creeper, seed}). Runs along x, front +z. Origin on the ground, centre.
+import {THREE, P, add, group, rr} from '../_kit.js';
+import {bx, cyl} from '../../common.js';
+const rep = (m, a, b = a) => { m.userData.rep = [a, b]; return m; };
+export default function compoundWall({length = 8, height = 1.9, creeper = 1, seed = 1} = {}) {
+  const g = group(), wall = rep(P('#efdfae', 'creampaint', 0.92), length / 2, 1), band = rep(P('#a8302a', 'redpaint', 0.6), length / 2, 1), cap = rep(P('#b3a48c', 'stone', 0.7), length / 2, 1), dado = rep(P('#7a6a58', 'cement', 0.9), length / 2, 1);
+  bx(length, height, 0.22, wall, 0, height / 2, 0, g); bx(length, 0.3, 0.25, dado, 0, 0.15, 0, g, false); bx(length, 0.08, 0.25, band, 0, 0.34, 0, g, false); bx(length, 0.07, 0.3, cap, 0, height + 0.035, 0, g, false); bx(length, 0.05, 0.25, band, 0, height - 0.16, 0, g, false);
+  const n = Math.max(1, Math.round(length / 3)); for (let i = 0; i <= n; i++) { const x = -length / 2 + i * length / n; bx(0.34, height + 0.2, 0.34, wall, x, (height + 0.2) / 2, 0, g); bx(0.42, 0.09, 0.42, cap, x, height + 0.25, 0, g, false); const k = add(new THREE.SphereGeometry(0.1, 10, 8), cap, x, height + 0.35, 0, g); }
+  if (creeper) { const lm = [P('#3c741e', 'leavesdark', 0.7), P('#4e8a24', 'leaves', 0.7)], fm = [P('#c8206a', 'pinkpaint', 0.6), P('#e04a8a', 'pinkpaint', 0.6)]; fm[0].userData.pal = null; fm[1].userData.pal = null; fm[0].color.set('#c8206a'); fm[1].color.set('#e8508e'); const geo = new THREE.IcosahedronGeometry(1, 0);
+    for (let i = 0; i < length * 40; i++) { const x = -length / 2 + rr(i, seed) * length, y = height - 0.05 + rr(i, seed + 1) * 0.35 + (rr(i, 3) < 0.35 ? -rr(i, 4) * 0.7 : 0), isF = rr(i, 5) < 0.4, s = isF ? 0.05 + rr(i, 6) * 0.04 : 0.07 + rr(i, 6) * 0.06; const o = add(geo, isF ? fm[i % 2] : lm[i % 2], x, y, 0.1 + rr(i, 8) * 0.12 - 0.08, g, false); o.scale.set(s, s * 0.7, s * 0.6); o.rotation.set(rr(i, 9) * 3, rr(i, 10) * 3, 0); } }
+  if (creeper) { // hanging vines and dense flower clumps over the pillars and along the cap, soot and rain streaks on the plaster
+    const fm = P('#c8206a', null, 0.6); fm.color.set('#d4287a'); const fm2 = P('#e8508e', null, 0.6); fm2.color.set('#f06aa0'); const lm = P('#3c741e', 'leavesdark', 0.7), geo2 = new THREE.IcosahedronGeometry(1, 1);
+    for (let k = 0; k < Math.max(2, length / 1.2); k++) { const x = -length / 2 + rr(k, seed + 20) * length, y = height + 0.05; for (let j = 0; j < 14; j++) { const o = add(geo2, j % 3 === 0 ? lm : (j % 2 ? fm : fm2), x + (rr(j, k) - 0.5) * 0.7, y + (rr(j, k + 1) - 0.3) * 0.32, 0.08 + rr(j, k + 2) * 0.16, g, false); const sz = 0.05 + rr(j, k + 3) * 0.07; o.scale.set(sz, sz * 0.8, sz * 0.7); } }
+    for (let k = 0; k < length * 1.2; k++) { const x = -length / 2 + rr(k, seed + 30) * length, len = 0.3 + rr(k, 2) * 0.7; for (let j = 0; j < 4; j++) { const o = add(geo2, lm, x, height - 0.05 - j * len / 4, 0.12 + rr(k, j) * 0.04, g, false); o.scale.set(0.05, 0.07, 0.025); } }
+    for (let k = 0; k < length * 2; k++) { const st = new THREE.Mesh(new THREE.PlaneGeometry(0.06 + rr(k, 4) * 0.1, 0.5 + rr(k, 5) * 0.9), new THREE.MeshBasicMaterial({color: '#4a4036', transparent: true, opacity: 0.14, depthWrite: false})); st.material.userData.noWet = true; st.position.set(-length / 2 + rr(k, seed + 40) * length, height * 0.55, 0.115); g.add(st); } }
+  g.userData.top = height; return g;
+}

@@ -1,0 +1,29 @@
+// Ceiling fan, 1200 mm sweep. ceilingFan({speed, blades, colour:'white'|'cream'|'brown', drop}). Origin at the ceiling, hangs down (hub at -0.05-drop).
+// update(t): blades spin (speed = turns per second). Above 1.5 rps the blades smear: ghost blades trail behind each blade and a soft swept disc fades in (motion blur hint); above 4 rps the spin is slowed on screen so it does not strobe.
+// userData.setSpeed(rps), userData.state('off'|'slow'|'fast') (sheets: ceilingFan:fast), userData.top, userData.height.
+import {THREE, P, add, group, rshape, lathe, canvasTex} from '../_kit.js';
+import {bx, cyl, rbx} from '../../common.js';
+const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+export default function ceilingFan({speed = 2.2, blades = 3, colour = 'white', drop = 0.35, size = 1} = {}) {
+  const g = group(), steel = P('#8c9298', 'steel', 0.35, 0.6), cream = colour === 'cream', white = colour === 'white' || cream, body = cream ? P('#d8c8a0', 'creampaint', 0.4) : P(white ? '#f2f0e8' : '#6a3e22', white ? 'plasticwhite' : 'brownpaint', 0.35), blade = cream ? P('#c8b080', 'creampaint', 0.45) : P(white ? '#ece8da' : '#9a6a3c', white ? 'plasticwhite' : 'wood', 0.5), dark = P('#2a2a30', 'blackpaint', 0.5), rim = cream ? P('#7a5a34', 'brownpaint', 0.4) : P(white ? '#c8c4b4' : '#4a2a14', white ? 'plasticwhite' : 'brownpaint', 0.4);
+  g.userData.size = size;
+  lathe([[0.001, 0], [0.1, 0], [0.105, -0.008], [0.09, -0.03], [0.05, -0.045], [0.03, -0.05], [0.001, -0.05]].map(([r, h]) => [r, h]), body, 0, 0, 0, g, 24).scale.y = 1; // canopy (bell)
+  cyl(0.013, 0.013, drop, steel, 0, -0.05 - drop / 2, 0, g, 10); cyl(0.032, 0.026, 0.05, body, 0, -0.07, 0, g, 14); add(new THREE.SphereGeometry(0.022, 12, 8), steel, 0, -0.05 - drop + 0.012, 0, g, false);
+  const hub = group(0, -0.05 - drop, 0, g);
+  lathe([[0.001, 0.0], [0.04, 0.0], [0.07, -0.012], [0.105, -0.03], [0.11, -0.05], [0.106, -0.085], [0.095, -0.1], [0.07, -0.108], [0.04, -0.112], [0.001, -0.115]], body, 0, 0.0, 0, hub, 28); cyl(0.113, 0.113, 0.008, rim, 0, -0.065, 0, hub, 28);
+  lathe([[0.001, -0.115], [0.036, -0.112], [0.045, -0.12], [0.03, -0.14], [0.001, -0.15]], rim, 0, 0, 0, hub, 20);
+  for (const [px, pz] of [[0.04, 0.03], [-0.03, -0.045]]) { const ch = cyl(0.002, 0.002, 0.13, steel, px, -0.19, pz, hub, 4); cyl(0.006, 0.006, 0.018, P('#c8962e', 'brass', 0.4, 0.7), px, -0.265, pz, hub, 6); }
+  const rot = group(0, -0.06, 0, hub), R = 0.6 * size, bl = R - 0.2, bw = 0.19;
+  const sh = rshape(bl, bw, 0.05), mk = () => { const geo = new THREE.ExtrudeGeometry(sh, {depth: 0.01, bevelEnabled: true, bevelSize: 0.005, bevelThickness: 0.004, bevelSegments: 2, curveSegments: 8}); geo.translate(0, 0, -0.005); geo.rotateX(-Math.PI / 2); const p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const x = (p.getX(i) / bl + 0.5); p.setY(i, p.getY(i) + 0.012 * Math.sin(p.getZ(i) / bw * 3.1) * 0.3 - 0.004 * x); } geo.computeVertexNormals(); return geo; }, geo = mk();
+  const ghostM = [], ghosts = [];
+  for (let i = 0; i < blades; i++) { const a = i / blades * TAU, h = group(0, 0, 0, rot); h.rotation.y = a;
+    bx(0.16, 0.008, 0.045, steel, 0.12, 0.012, 0, h, false); const b = add(geo, blade, 0.2 + bl / 2, 0.016, 0, h); b.rotation.x = 0.1; cyl(0.008, 0.008, bw * 0.9, P('#c8962e', 'brass', 0.4, 0.7), R - 0.012, 0.018, 0, h, 8).rotation.x = Math.PI / 2; for (const z of [-0.013, 0.013]) cyl(0.007, 0.007, 0.006, dark, 0.2 + 0.03, 0.026, z * 2, h, 8); cyl(0.007, 0.007, 0.006, dark, 0.2 + 0.1, 0.026, 0, h, 8);
+    for (let k = 1; k <= 3; k++) { const gm = new THREE.MeshStandardMaterial({color: white ? '#e8e4d6' : '#8a5a30', roughness: 0.6, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide}); gm.userData.noWet = true; ghostM.push([gm, k]); const gb = new THREE.Mesh(geo, gm); gb.position.set(0.2 + bl / 2, 0.016, 0); gb.rotation.set(0.1, -0.13 * k, 0); const gh = group(0, 0, 0, h); gh.rotation.y = 0; gh.add(gb); gh.visible = false; ghosts.push(gh); } }
+  const sw = canvasTex(256, 256, (c, w, h) => { c.clearRect(0, 0, w, h); for (let i = 0; i < blades; i++) { const a0 = i / blades * TAU; const gr = c.createConicGradient(a0 - 0.0, w / 2, h / 2); gr.addColorStop(0, 'rgba(255,255,255,0.0)'); gr.addColorStop(0.0001, 'rgba(255,255,255,0.0)'); gr.addColorStop(0.28 / blades, 'rgba(255,255,255,0.0)'); gr.addColorStop(1 / blades - 0.001, 'rgba(255,255,255,0.0)'); const g2 = c.createConicGradient(a0 - 0.55, w / 2, h / 2); g2.addColorStop(0, 'rgba(255,255,255,0)'); g2.addColorStop(0.55 / TAU, 'rgba(255,255,255,0.5)'); g2.addColorStop(0.5 / TAU * 1.01 + 0.55 / TAU, 'rgba(255,255,255,0)'); g2.addColorStop(1, 'rgba(255,255,255,0)'); c.save(); c.beginPath(); c.arc(w / 2, h / 2, w / 2, 0, TAU); c.arc(w / 2, h / 2, w * 0.14, 0, TAU, true); c.clip(); c.fillStyle = g2; c.fillRect(0, 0, w, h); c.restore(); } });
+  const blurM = new THREE.MeshBasicMaterial({map: sw, color: white ? '#f4f0e4' : '#d8c8a8', transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide}); blurM.userData.noWet = true; const blur = add(new THREE.CircleGeometry(R + 0.04, 48), blurM, 0, 0.02, 0, rot, false); blur.rotation.x = -Math.PI / 2;
+  g.userData.setSpeed = (s) => { g.userData.speed = s; set(s); }; g.userData.speed = speed;
+  const set = (s) => { const k = clamp((s - 1.2) / 3, 0, 1); for (const [m, i] of ghostM) m.opacity = k * 0.5 / i; for (const gh of ghosts) gh.visible = k > 0.02; blurM.opacity = clamp((s - 1.5) * 0.12, 0, 0.5); }; set(speed);
+  g.userData.state = (st) => { if (st === 'off') g.userData.setSpeed(0); else if (st === 'slow') g.userData.setSpeed(1.0); else if (st === 'fast') g.userData.setSpeed(5.5); };
+  g.userData.update = (t) => { const s = g.userData.speed; rot.rotation.y = -t * s * TAU * (s > 4 ? 0.4 : 1) % TAU; };
+  g.userData.top = 0; g.userData.height = 0.05 + drop + 0.15; return g;
+}
