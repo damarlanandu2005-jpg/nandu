@@ -7,7 +7,7 @@ on:
     inputs:
       story: {description: "story entry", default: "stories/apartment/main.js"}
   push:
-    branches: ["render", "render-kalasam"]
+    branches: ["render", "render-kalasam", "render-apartment"]
     paths: ["engine/**", ".github/workflows/render.yml"]
 permissions:
   contents: read
