@@ -152,7 +152,7 @@ function build() {
     {t: S(17), fly: 0.6, pos: [VX - 1.3, 2.0, 3.9], look: [VX - 1.3, 1.15, 0.4], fov: 52, to: {pos: [VX - 1.0, 1.9, 3.1]}, move: 2.0},
     {t: T1(17, 0.5), fly: 0.9, pos: [VX - 0.8, 3.4, 10.2], look: [VX - 0.9, 0.9, 0.4], fov: 50, to: {pos: [VX - 0.8, 3.0, 9.0]}, move: 2.4},
     // thirty people stare
-    {t: S(18), join: 'cut', pos: [VX - 0.7, 1.6, 0.9], look: [VX - 0.8, 1.0, 6.5], fov: 62, to: {pos: [VX - 0.7, 1.55, 1.7], fov: 56}, move: 2.4},
+    {t: S(18), join: 'cut', pos: [VX - 1.6, 2.5, -1.4], look: [VX - 5.0, 0.9, 5.5], fov: 62, to: {pos: [VX - 0.4, 2.4, -1.2], look: [VX + 2.2, 0.9, 5.5]}, move: 2.2},
     // the QR phone
     {t: S(19), join: 'cut', pos: [VX - 1.8, 1.35, 2.9], look: [VX - 2.05, 1.15, 0.5], fov: 46, to: {pos: [VX - 1.85, 1.32, 2.4], fov: 42}, move: 3.0},
     // Karthik's legs
@@ -160,7 +160,7 @@ function build() {
     // the whisper
     {t: S(21), fly: 0.6, pos: [VX - 0.65, 1.38, 3.5], look: [VX - 0.72, 1.12, 0.4], fov: 44, to: {pos: [VX - 0.3, 1.36, 2.6], fov: 42}, move: 5.0},
     // pull back: trapped in the middle
-    {t: S(22), fly: 0.6, pos: [VX - 0.7, 1.6, 3.2], look: [VX - 0.7, 1.0, 0.4], fov: 50, to: {pos: [VX - 0.7, 13, 25], look: [VX - 0.7, 0.8, 0.4], fov: 56}, move: 5.5},
+    {t: S(22), fly: 0.6, pos: [VX - 0.7, 1.6, 3.2], look: [VX - 0.7, 1.0, 0.4], fov: 50, to: {pos: [VX - 0.7, 14, 13.5], look: [VX - 0.7, 0.6, 0.0], fov: 58}, move: 5.5},
   ], {total: TOTAL_S});
 }
 
