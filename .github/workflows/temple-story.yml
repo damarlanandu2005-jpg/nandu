@@ -2,7 +2,7 @@ name: Temple story split render
 on:
   push:
     branches: [render-temple-wish]
-    paths: ['stories/temple_wish/**', '.github/workflows/temple-story.yml']
+    paths: ['stories/temple_wish/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -72,6 +72,7 @@ jobs:
       - name: Verify frames and encode the silent film
         run: |
           test "$(find frames -maxdepth 1 -name '*.jpg' | wc -l)" -eq 480
+          command -v ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
           ffmpeg -v error -framerate 24 -i frames/%04d.jpg -c:v libx264 -crf 19 -pix_fmt yuv420p -movflags +faststart temple_wish_silent.mp4
           ffmpeg -v error -i temple_wish_silent.mp4 -vf 'fps=1,scale=216:-1,tile=5x4' -frames:v 1 temple_contact.jpg
       - uses: actions/upload-artifact@v4
