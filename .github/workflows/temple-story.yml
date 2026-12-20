@@ -56,7 +56,10 @@ jobs:
       - name: Render interleaved frames
         run: node stories/temple_wish/render.mjs ${{ matrix.part }} 4
       - uses: actions/upload-artifact@v4
-        with: {name: temple-part-${{ matrix.part }}, path: frames/, retention-days: 3}
+        with:
+          name: temple-part-${{ matrix.part }}
+          path: frames/
+          retention-days: 3
   assemble:
     needs: render
     runs-on: ubuntu-latest
