@@ -17,8 +17,16 @@ try {
   browser = await chromium.launch({executablePath: process.env.CHROME, args: ['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--disable-dev-shm-usage']});
   const page = await browser.newPage({viewport: {width: 720, height: 1280}, deviceScaleFactor: 1});
   page.on('pageerror', error => { console.error('PAGE ERROR:',error); process.exitCode = 1; });
-  await page.goto(`http://127.0.0.1:${port}/`, {waitUntil: 'domcontentloaded',timeout: 120000});
-  await page.waitForFunction(() => typeof window.storyFrameAt === 'function' && document.querySelector('#mesh-counter')?.textContent !== '0 meshes', {timeout: 120000});
+  page.on('console', message => { if (message.type() === 'error') console.error('BROWSER:',message.text()); });
+  page.on('requestfailed',request => console.error('REQUEST FAILED:',request.url(),request.failure()));
+  const response = await page.goto(`http://127.0.0.1:${port}/`, {waitUntil: 'domcontentloaded',timeout: 120000});
+  console.log('Scene HTTP status:',response.status());
+  try {
+    await page.waitForFunction(() => typeof window.storyFrameAt === 'function' && document.querySelector('#mesh-counter')?.textContent !== '0 meshes', null, {timeout: 120000});
+  } catch(e) {
+    console.error('Scene state:', await page.evaluate(() => ({title: document.title, mesh:document.querySelector('#mesh-counter')?.textContent, story:typeof window.storyFrameAt, body:document.body?.innerText?.slice(0,160)})));
+    throw e;
+  }
   await page.evaluate(() => document.body.classList.add('film'));
   const list = preview ? [0,1.2,3.8,4.6,6,8.8,9,11.3,14.3,14.4,17,19.8].map(t => Math.round(t*fps))
     : Array.from({length: total}, (_,i) => i).filter(n => n % parts === part);
