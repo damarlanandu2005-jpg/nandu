@@ -1819,6 +1819,7 @@
     }
 
     window.onload = () => {
+      if (window.__CAPTURE) return; // GitHub draws exact timestamps on demand.
       document.fonts.ready.then(() => {
         animate();
       });
