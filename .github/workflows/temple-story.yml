@@ -24,6 +24,7 @@ jobs:
         run: |
           mkdir -p stories/temple_wish/vendor
           cp engine/node_modules/three/build/three.module.js stories/temple_wish/vendor/three.module.js
+          cp engine/node_modules/three/build/three.core.js stories/temple_wish/vendor/three.core.js
           cp engine/node_modules/three/examples/jsm/controls/OrbitControls.js stories/temple_wish/vendor/OrbitControls.js
           cp engine/node_modules/@fontsource/noto-sans-telugu/files/noto-sans-telugu-telugu-700-normal.woff2 stories/temple_wish/font.woff2
       - name: Capture 12 key frames
@@ -51,6 +52,7 @@ jobs:
         run: |
           mkdir -p stories/temple_wish/vendor
           cp engine/node_modules/three/build/three.module.js stories/temple_wish/vendor/three.module.js
+          cp engine/node_modules/three/build/three.core.js stories/temple_wish/vendor/three.core.js
           cp engine/node_modules/three/examples/jsm/controls/OrbitControls.js stories/temple_wish/vendor/OrbitControls.js
           cp engine/node_modules/@fontsource/noto-sans-telugu/files/noto-sans-telugu-telugu-700-normal.woff2 stories/temple_wish/font.woff2
       - name: Render interleaved frames
