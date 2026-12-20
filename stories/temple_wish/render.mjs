@@ -1,4 +1,4 @@
-import { chromium } from 'playwright';
+import { chromium } from '../../engine/node_modules/playwright/index.mjs';
 import { spawn } from 'node:child_process';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
