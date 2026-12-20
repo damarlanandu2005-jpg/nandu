@@ -22,7 +22,7 @@ try {
   const response = await page.goto(`http://127.0.0.1:${port}/`, {waitUntil: 'domcontentloaded',timeout: 120000});
   console.log('Scene HTTP status:',response.status());
   try {
-    await page.waitForFunction(() => typeof window.storyFrameAt === 'function' && document.querySelector('#mesh-counter')?.textContent !== '0 meshes', null, {timeout: 120000});
+    await page.waitForFunction(() => typeof window.storyFrameAt === 'function' && document.querySelector('#mesh-counter')?.textContent !== '0 meshes', null, {timeout: 40000});
   } catch(e) {
     console.error('Scene state:', await page.evaluate(() => ({title: document.title, mesh:document.querySelector('#mesh-counter')?.textContent, story:typeof window.storyFrameAt, body:document.body?.innerText?.slice(0,160)})));
     throw e;
