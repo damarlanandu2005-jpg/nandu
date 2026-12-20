@@ -1,0 +1,78 @@
+name: Temple story split render
+on:
+  push:
+    branches: [render-temple-wish]
+    paths: ['stories/temple_wish/**', '.github/workflows/temple-story.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browser and engine dependencies
+        working-directory: engine
+        run: |
+          npm install --no-audit --no-fund
+          npx -y @puppeteer/browsers install chrome@158.0.8127.88 --path "$HOME/cft"
+          echo "CHROME=$(find "$HOME/cft" -type f -name chrome | head -1)" >> "$GITHUB_ENV"
+      - name: Stage local Three.js and Telugu font
+        run: |
+          mkdir -p stories/temple_wish/vendor
+          cp engine/node_modules/three/build/three.module.js stories/temple_wish/vendor/three.module.js
+          cp engine/node_modules/three/examples/jsm/controls/OrbitControls.js stories/temple_wish/vendor/OrbitControls.js
+          cp engine/node_modules/@fontsource/noto-sans-telugu/files/noto-sans-telugu-telugu-700-normal.woff2 stories/temple_wish/font.woff2
+      - name: Capture 12 key frames
+        run: node stories/temple_wish/render.mjs 0 4 --preview
+      - uses: actions/upload-artifact@v4
+        with: {name: temple-preview, path: preview/, retention-days: 14}
+  render:
+    needs: preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix: {part: [0, 1, 2, 3]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Install browser and engine dependencies
+        working-directory: engine
+        run: |
+          npm install --no-audit --no-fund
+          npx -y @puppeteer/browsers install chrome@158.0.8127.88 --path "$HOME/cft"
+          echo "CHROME=$(find "$HOME/cft" -type f -name chrome | head -1)" >> "$GITHUB_ENV"
+      - name: Stage local Three.js and Telugu font
+        run: |
+          mkdir -p stories/temple_wish/vendor
+          cp engine/node_modules/three/build/three.module.js stories/temple_wish/vendor/three.module.js
+          cp engine/node_modules/three/examples/jsm/controls/OrbitControls.js stories/temple_wish/vendor/OrbitControls.js
+          cp engine/node_modules/@fontsource/noto-sans-telugu/files/noto-sans-telugu-telugu-700-normal.woff2 stories/temple_wish/font.woff2
+      - name: Render interleaved frames
+        run: node stories/temple_wish/render.mjs ${{ matrix.part }} 4
+      - uses: actions/upload-artifact@v4
+        with: {name: temple-part-${{ matrix.part }}, path: frames/, retention-days: 3}
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: temple-part-*, path: frames/, merge-multiple: true}
+      - name: Verify frames and encode the silent film
+        run: |
+          test "$(find frames -maxdepth 1 -name '*.jpg' | wc -l)" -eq 480
+          ffmpeg -v error -framerate 24 -i frames/%04d.jpg -c:v libx264 -crf 19 -pix_fmt yuv420p -movflags +faststart temple_wish_silent.mp4
+          ffmpeg -v error -i temple_wish_silent.mp4 -vf 'fps=1,scale=216:-1,tile=5x4' -frames:v 1 temple_contact.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: temple-film
+          path: |
+            temple_wish_silent.mp4
+            temple_contact.jpg
+          retention-days: 14
