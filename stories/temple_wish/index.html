@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tirumala Sri Venkateswara Temple — 3D Toon Hero Asset</title>
+
+  <!-- Google Fonts: Baloo Tammudu 2 for crisp Telugu + English signage, Inter for UI -->
+
+
+  <!-- Temple story player -->
+
+
+  <style>
+    @font-face { font-family: 'Noto Sans Telugu'; src: url('./font.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Inter', sans-serif;
+      background: #205cbe;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* 4-Side Turnaround Split-Screen Overlay */
+    #quad-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+      z-index: 10;
+    }
+    #quad-overlay.active { display: block; }
+    .quad-hline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.55);
+      box-shadow: 0 0 6px rgba(15, 23, 42, 0.35);
+    }
+    .quad-vline {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.55);
+      box-shadow: 0 0 6px rgba(15, 23, 42, 0.35);
+    }
+    .quad-label {
+      position: absolute;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    #story-hud { position: fixed; z-index: 25; left: 50%; transform: translateX(-50%); bottom: 5.5rem;
+      width: min(570px, calc(100vw - 26px)); color: white; font-family: system-ui, sans-serif; pointer-events: auto; }
+    #story-card { border: 1px solid rgba(253,226,158,.45); border-radius: 18px; padding: 13px 17px;
+      background: linear-gradient(135deg,rgba(27,26,36,.90),rgba(63,42,27,.84)); box-shadow: 0 10px 45px #0a0808a8; }
+    #story-kicker { font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: #fcd689; font-weight: 700; }
+    #story-caption { font: 700 clamp(16px, 3vw, 23px)/1.55 'Noto Sans Telugu',system-ui,sans-serif; margin: 3px 0 0; }
+    #story-translation { font-size: 12px; color: #e6d9c5; line-height: 1.35; }
+    #story-controls { display: flex; align-items: center; gap: 8px; margin-top: 9px; }
+    #story-controls button { padding: 6px 12px; background: #fbbf24; color: #1c1917; border-radius: 9px; font-size: 12px; font-weight: 800; }
+    #story-seek { flex: 1; min-width: 50px; accent-color: #fbbf24; }
+    #story-time { min-width: 36px; text-align: right; font-size: 11px; }
+    #story-hud[hidden] { display: none; }
+    body.film #main-hud, body.film #legend-hud, body.film #story-controls,
+    body.film #story-kicker, body.film #story-translation { display: none !important; }
+    body.film #story-hud { bottom: 13%; width: min(94%, 900px); text-align: center; }
+    body.film #story-card { background: none; border: none; box-shadow: none; padding: 0; }
+    body.film #story-caption { font-size: clamp(29px,5.2vw,62px); line-height: 1.5;
+      color: #fff; text-shadow: 0 3px 2px #140d12, -2px -2px 3px #140d12, 2px 2px 7px #140d12; }
+    /* Essential UI layout also works when the optional Tailwind CDN is offline. */
+    #main-hud { position: fixed; top: 10px; left: 10px; right: 10px; z-index: 20;
+      display: flex; align-items: start; justify-content: space-between; gap: 9px; pointer-events: none; }
+    #main-hud > div { pointer-events: auto; padding: 7px 10px; background: #101827d9;
+      color: white; border: 1px solid #ffffff30; border-radius: 13px; }
+    #main-hud > div:last-child { display: flex; flex-wrap: wrap; gap: 4px; max-width: 76%; }
+    #main-hud button { border: 0; border-radius: 8px; padding: 5px 7px; background: #303d4c;
+      color: white; cursor: pointer; font-size: 11px; }
+    #main-hud #btn-story { background: #fbbf24; color: #101827; font-weight: 800; }
+    #legend-hud { position: fixed; z-index: 20; left: 10px; bottom: 10px; color: #fff;
+      background: #101827d9; border: 1px solid #ffffff30; border-radius: 13px; padding: 8px 11px; font-size: 11px; }
+    #legend-hud[hidden] { display: none; }
+    #story-vignette { position: fixed; inset: 0; z-index: 9; pointer-events: none;
+      background: radial-gradient(ellipse at 50% 45%, transparent 47%, rgba(20,10,20,.24) 100%); }
+    #story-cut { position: fixed; inset: 0; background: #120b0a; z-index: 11; pointer-events: none; opacity: 0; }
+    @media(max-width: 650px) { #story-hud { bottom: 6.8rem; } }
+  </style>
+
+  <!-- ES Module Import Map for Three.js 0.160.0 -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js",
+        "three/addons/": "./vendor/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- 3D Viewport -->
+  <div id="canvas-container"></div>
+
+  <!-- 4-Side Split-Screen Overlay -->
+  <div id="quad-overlay">
+    <div class="quad-hline"></div>
+    <div class="quad-vline"></div>
+    <div class="quad-label" style="top: 76px; left: 16px;">FRONT</div>
+    <div class="quad-label" style="top: 76px; left: calc(50% + 16px);">RIGHT</div>
+    <div class="quad-label" style="top: calc(50% + 14px); left: 16px;">BACK</div>
+    <div class="quad-label" style="top: calc(50% + 14px); left: calc(50% + 16px);">LEFT</div>
+  </div>
+
+  <!-- Top Sleek Glassmorphic HUD -->
+  <div id="main-hud" class="fixed top-2.5 left-2.5 right-2.5 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+    <!-- Title Badge -->
+    <div class="pointer-events-auto flex items-center gap-2.5 bg-slate-900/75 backdrop-blur-md text-white px-3.5 py-2 rounded-2xl border border-white/15 shadow-lg">
+      <div class="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.95)]"></div>
+      <div>
+        <div class="text-xs sm:text-sm font-bold tracking-tight leading-tight">Tirumala Sri Venkateswara Temple &mdash; 3D Toon Hero Asset</div>
+        <div class="text-[10px] sm:text-[11px] text-slate-300 leading-tight">Drag to orbit 360&deg; &bull; Scroll to zoom &bull; Right-drag to pan</div>
+      </div>
+    </div>
+
+    <!-- Controls Bar -->
+    <div class="pointer-events-auto flex flex-wrap items-center gap-1.5 bg-slate-900/75 backdrop-blur-md p-1.5 rounded-2xl border border-white/15 shadow-lg max-w-full overflow-x-auto no-scrollbar">
+      <!-- Camera Presets -->
+      <div class="flex items-center gap-1 pr-1.5 border-r border-white/15">
+        <button data-cam="hero" class="cam-btn whitespace-nowrap px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-amber-400 text-slate-900 transition">3/4 Hero</button>
+        <button data-cam="front" class="cam-btn whitespace-nowrap px-2 py-1 rounded-xl text-[11px] font-semibold text-white/90 hover:bg-white/15 transition">Front</button>
+        <button data-cam="back" class="cam-btn whitespace-nowrap px-2 py-1 rounded-xl text-[11px] font-semibold text-white/90 hover:bg-white/15 transition">Back</button>
+        <button data-cam="left" class="cam-btn whitespace-nowrap px-2 py-1 rounded-xl text-[11px] font-semibold text-white/90 hover:bg-white/15 transition">Left</button>
+        <button data-cam="right" class="cam-btn whitespace-nowrap px-2 py-1 rounded-xl text-[11px] font-semibold text-white/90 hover:bg-white/15 transition">Right</button>
+        <button data-cam="top" class="cam-btn whitespace-nowrap px-2 py-1 rounded-xl text-[11px] font-semibold text-white/90 hover:bg-white/15 transition">Top Aerial</button>
+        <button data-cam="ananda" class="cam-btn whitespace-nowrap px-2 py-1 rounded-xl text-[11px] font-semibold text-amber-200 hover:bg-white/15 transition">Ananda Nilayam</button>
+        <button data-cam="mahadwaram" class="cam-btn whitespace-nowrap px-2 py-1 rounded-xl text-[11px] font-semibold text-white/90 hover:bg-white/15 transition">Maha Dwaram</button>
+        <button data-cam="courtyard" class="cam-btn whitespace-nowrap px-2 py-1 rounded-xl text-[11px] font-semibold text-white/90 hover:bg-white/15 transition">Courtyard</button>
+      </div>
+
+      <!-- View & Lighting & Toggles -->
+      <div class="flex items-center gap-1">
+        <button id="btn-story" class="whitespace-nowrap px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-amber-400 text-slate-900">▶ Play Story</button>
+        <button id="btn-quad" class="whitespace-nowrap px-2.5 py-1 rounded-xl text-[11px] font-semibold text-white/90 hover:bg-white/15 transition">4-Side View</button>
+        <button id="btn-light" class="whitespace-nowrap px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-sky-400/20 text-sky-200 border border-sky-300/30 hover:bg-sky-400/30 transition">Daylight</button>
+        <button id="btn-spin" class="whitespace-nowrap px-2.5 py-1 rounded-xl text-[11px] font-semibold text-white/90 hover:bg-white/15 transition">Auto-Spin</button>
+        <button id="btn-outline" class="whitespace-nowrap px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-emerald-400/20 text-emerald-200 border border-emerald-300/30 hover:bg-emerald-400/30 transition">Outlines: ON</button>
+        <button id="btn-wall" class="whitespace-nowrap px-2.5 py-1 rounded-xl text-[11px] font-semibold text-white/90 hover:bg-white/15 transition">Hide Outer Wall</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom-Left Architectural Legend Chip -->
+  <div id="legend-hud" class="fixed bottom-3 left-3 z-20 pointer-events-none max-w-[calc(100vw-24px)]">
+    <div class="pointer-events-auto bg-slate-900/75 backdrop-blur-md text-white px-3.5 py-2 rounded-2xl border border-white/15 shadow-lg flex flex-wrap items-center gap-2 text-[11px]">
+      <span class="font-bold text-amber-300">Included:</span>
+      <span class="text-slate-200">Maha Dwaram</span> &bull;
+      <span class="text-amber-200 font-semibold">Ananda Nilayam</span> &bull;
+      <span class="text-slate-200">Vendi Vakili</span> &bull;
+      <span class="text-slate-200">Dhvajasthambam</span> &bull;
+      <span class="text-slate-200">Maha Prakaram</span> &bull;
+      <span class="text-slate-200">Mandapams</span>
+      <span id="mesh-counter" class="ml-1 px-2 py-0.5 rounded-full bg-white/15 text-sky-200 font-semibold">0 meshes</span>
+    </div>
+  </div>
+
+  <div id="story-vignette" hidden></div><div id="story-cut"></div>
+  <div id="story-hud" hidden>
+    <div id="story-card"><div id="story-kicker">A SMALL WISH · చిన్న కోరిక</div>
+    <div id="story-caption" lang="te"></div><div id="story-translation"></div>
+    <div id="story-controls"><button id="story-play" type="button">Pause</button>
+    <input id="story-seek" type="range" min="0" max="20" step="0.01" value="0" aria-label="Story timeline">
+    <span id="story-time">0:00</span></div></div>
+  </div>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { drawMani, wear, ACTIONS } from './characters.js';
+
+    // =========================================================================
+    // 1. RENDERER, SCENE, CAMERAS & LIGHTING
+    // =========================================================================
+    const container = document.getElementById('canvas-container');
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.NeutralToneMapping;
+    renderer.toneMappingExposure = 1.12;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.2, 320);
+    camera.position.set(24, 17, 29);
+
+    const quadCameras = [
+      new THREE.PerspectiveCamera(36, 1, 0.2, 260),
+      new THREE.PerspectiveCamera(36, 1, 0.2, 260),
+      new THREE.PerspectiveCamera(36, 1, 0.2, 260),
+      new THREE.PerspectiveCamera(36, 1, 0.2, 260)
+    ];
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.065;
+    controls.maxPolarAngle = Math.PI / 2 - 0.025;
+    controls.minDistance = 6;
+    controls.maxDistance = 85;
+    controls.target.set(0, 4.5, 1.5);
+
+    // Sky Gradient Dome
+    const skyUniforms = {
+      topColor: { value: new THREE.Color('#205cbe') },
+      bottomColor: { value: new THREE.Color('#d6ecfa') },
+      offset: { value: 14.0 },
+      exponent: { value: 0.62 }
+    };
+    const skyDome = new THREE.Mesh(
+      new THREE.SphereGeometry(150, 32, 20),
+      new THREE.ShaderMaterial({
+        uniforms: skyUniforms,
+        vertexShader: `
+          varying vec3 vWorldPos;
+          void main() {
+            vec4 wp = modelMatrix * vec4(position, 1.0);
+            vWorldPos = wp.xyz;
+            gl_Position = projectionMatrix * viewMatrix * wp;
+          }
+        `,
+        fragmentShader: `
+          uniform vec3 topColor;
+          uniform vec3 bottomColor;
+          uniform float offset;
+          uniform float exponent;
+          varying vec3 vWorldPos;
+          void main() {
+            float h = normalize(vWorldPos + vec3(0.0, offset, 0.0)).y;
+            gl_FragColor = vec4(mix(bottomColor, topColor, max(pow(max(h, 0.0), exponent), 0.0)), 1.0);
+          }
+        `,
+        side: THREE.BackSide,
+        depthWrite: false
+      })
+    );
+    scene.add(skyDome);
+
+    // Lighting Setup (Daylight default)
+    const hemiLight = new THREE.HemisphereLight('#eef7ff', '#c9b69a', 1.25);
+    hemiLight.position.set(0, 45, 0);
+    scene.add(hemiLight);
+
+    const sunLight = new THREE.DirectionalLight('#ffe8bc', 2.85);
+    sunLight.position.set(28, 38, 24);
+    sunLight.castShadow = true;
+    sunLight.shadow.mapSize.set(2048, 2048);
+    sunLight.shadow.camera.near = 2;
+    sunLight.shadow.camera.far = 115;
+    sunLight.shadow.camera.left = -28;
+    sunLight.shadow.camera.right = 28;
+    sunLight.shadow.camera.top = 28;
+    sunLight.shadow.camera.bottom = -28;
+    sunLight.shadow.bias = -0.0005;
+    scene.add(sunLight);
+
+    // Evening Darshan Warm Accent Spotlights (inactive in Daylight)
+    const anandaSpot = new THREE.PointLight('#ffbf47', 0, 26, 1.4);
+    anandaSpot.position.set(0, 12.5, -2.5);
+    scene.add(anandaSpot);
+
+    const gopuramSpot = new THREE.PointLight('#ffae42', 0, 24, 1.4);
+    gopuramSpot.position.set(0, 9.0, 15.5);
+    scene.add(gopuramSpot);
+
+    const courtyardGlow = new THREE.PointLight('#ffd27d', 0, 22, 1.5);
+    courtyardGlow.position.set(0, 5.5, 4.5);
+    scene.add(courtyardGlow);
+
+    // =========================================================================
+    // 2. SHARED MATERIALS, PROCEDURAL TEXTURES & TOON OUTLINES
+    // =========================================================================
+    const outlineMat = new THREE.MeshBasicMaterial({ color: '#17101a', side: THREE.BackSide });
+
+    function mat(color, roughness = 0.62, metalness = 0.06, extra = {}) {
+      return new THREE.MeshStandardMaterial({ color, roughness, metalness, ...extra });
+    }
+
+    // Core Temple Palette
+    const M = {
+      granite: mat('#c8beae', 0.82, 0.04),
+      graniteDark: mat('#9b9080', 0.85, 0.05),
+      graniteLight: mat('#dfd6c5', 0.78, 0.03),
+      stuccoCream: mat('#f7f0e1', 0.66, 0.03),
+      stuccoIvory: mat('#efe2c8', 0.68, 0.03),
+      sandstone: mat('#d6a874', 0.72, 0.04),
+      saffron: mat('#e67a1e', 0.56, 0.05),
+      crimson: mat('#b83227', 0.62, 0.05),
+      gold: mat('#f5b82e', 0.24, 0.78),
+      goldBright: mat('#ffd24d', 0.18, 0.86, { emissive: '#945b00', emissiveIntensity: 0.12 }),
+      brass: mat('#d49a2a', 0.3, 0.72),
+      silver: mat('#dbe4ee', 0.22, 0.85),
+      woodDark: mat('#6b391f', 0.72, 0.05),
+      leafGreen: mat('#2d8a3e', 0.62, 0.02),
+      treeGreen: mat('#389947', 0.68, 0.02),
+      marigoldOrange: mat('#f97316', 0.52, 0.02),
+      marigoldYellow: mat('#facc15', 0.52, 0.02),
+      namamWhite: mat('#ffffff', 0.35, 0.05, { emissive: '#ffffff', emissiveIntensity: 0.18 }),
+      namamRed: mat('#dc2626', 0.35, 0.05, { emissive: '#b91c1c', emissiveIntensity: 0.18 }),
+      flame: mat('#fff4b8', 0.1, 0.0, { emissive: '#ff9800', emissiveIntensity: 1.6 })
+    };
+
+    // Procedural Geometric Granite Plaza Tile Texture
+    function createGraniteTileTexture(repX = 12, repY = 12) {
+      const c = document.createElement('canvas');
+      c.width = 512;
+      c.height = 512;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#d8cebc';
+      ctx.fillRect(0, 0, 512, 512);
+      const n = 4;
+      const s = 512 / n;
+      const shades = ['#dcd2c0', '#d1c6b3', '#e0d7c7', '#ccc0ac'];
+      for (let y = 0; y < n; y++) {
+        for (let x = 0; x < n; x++) {
+          ctx.fillStyle = shades[(x * 3 + y * 5) % shades.length];
+          ctx.fillRect(x * s + 3, y * s + 3, s - 6, s - 6);
+        }
+      }
+      ctx.strokeStyle = '#b4a690';
+      ctx.lineWidth = 4;
+      for (let i = 0; i <= n; i++) {
+        ctx.beginPath(); ctx.moveTo(i * s, 0); ctx.lineTo(i * s, 512); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, i * s); ctx.lineTo(512, i * s); ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(repX, repY);
+      return tex;
+    }
+
+    // Procedural Kaavi-White Vertical Striped Temple Wall Texture
+    function createKaaviStripeTexture(repeatX = 12) {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 256;
+      const ctx = c.getContext('2d');
+      // Warm cream-white base
+      ctx.fillStyle = '#f7f2e7';
+      ctx.fillRect(0, 0, 256, 256);
+      // Alternating vertical crimson-red stripes
+      ctx.fillStyle = '#b83227';
+      ctx.fillRect(0, 0, 64, 256);
+      ctx.fillRect(128, 0, 64, 256);
+      // Subtle top & bottom horizontal sandstone bands
+      ctx.fillStyle = '#d6a874';
+      ctx.fillRect(0, 0, 256, 14);
+      ctx.fillRect(0, 242, 256, 14);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.ClampToEdgeWrapping;
+      tex.repeat.set(repeatX, 1);
+      return tex;
+    }
+
+    // Crisp Canvas Signboard Texture
+    function createTempleSignTexture() {
+      const c = document.createElement('canvas');
+      c.width = 1024;
+      c.height = 220;
+      const ctx = c.getContext('2d');
+
+      ctx.fillStyle = '#7c1d18';
+      ctx.fillRect(0, 0, 1024, 220);
+
+      // Ornate double gold border
+      ctx.strokeStyle = '#facc15';
+      ctx.lineWidth = 12;
+      ctx.strokeRect(12, 12, 1000, 196);
+      ctx.strokeStyle = '#fde68a';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(24, 24, 976, 172);
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#fef08a';
+      ctx.font = '800 56px "Noto Sans Telugu", sans-serif';
+      ctx.fillText('శ్రీ వేంకటేశ్వర స్వామి దేవస్థానం', 512, 86);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 40px "Inter", sans-serif';
+      ctx.fillText('•  T I R U M A L A  •', 512, 156);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    // Helper: Vijayanagara Carved Granite Pillar
+    function createVijayanagaraPillar(height = 3.2) {
+      const p = new THREE.Group();
+      const base = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.34, 0.46), M.graniteDark);
+      base.position.y = 0.17;
+      const plinth = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.22, 0.38), M.granite);
+      plinth.position.y = 0.45;
+      const shaftH = height - 1.15;
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.17, shaftH, 8), M.graniteLight);
+      shaft.position.y = 0.56 + shaftH / 2;
+      const lotus = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.15, 0.2, 8), M.sandstone);
+      lotus.position.y = 0.56 + shaftH + 0.1;
+      const abacus = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.16, 0.52), M.graniteDark);
+      abacus.position.y = height - 0.32;
+      const corbelX = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.18, 0.26), M.granite);
+      corbelX.position.y = height - 0.14;
+      const corbelZ = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.18, 0.76), M.granite);
+      corbelZ.position.y = height - 0.14;
+      p.add(base, plinth, shaft, lotus, abacus, corbelX, corbelZ);
+      [0.62, 0.56 + shaftH * 0.5, 0.56 + shaftH - 0.08].forEach((ry, i) => {
+        const ring = new THREE.Mesh(new THREE.CylinderGeometry(i === 1 ? 0.2 : 0.19, i === 1 ? 0.2 : 0.19, i === 1 ? 0.1 : 0.06, 10), M.sandstone);
+        ring.position.y = ry; p.add(ring);
+      });
+      const kumbha = new THREE.Mesh(new THREE.SphereGeometry(0.2, 10, 8), M.sandstone);
+      kumbha.scale.set(1, 0.8, 1); kumbha.position.y = 0.56 + shaftH * 0.72; p.add(kumbha);
+      [[-0.36, 0], [0.36, 0], [0, -0.36], [0, 0.36]].forEach(([bx, bz]) => {
+        const bud = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.22, 6), M.goldBright);
+        bud.rotation.x = Math.PI; bud.position.set(bx, height - 0.34, bz); p.add(bud);
+      });
+      return p;
+    }
+
+    // Helper: Golden Kalasam Finial
+    function createKalasam(scale = 1.0) {
+      const k = new THREE.Group();
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.17, 0.12, 12), M.goldBright);
+      base.position.y = 0.06;
+      const pot = new THREE.Mesh(new THREE.SphereGeometry(0.17, 14, 12), M.goldBright);
+      pot.scale.set(1, 1.18, 1);
+      pot.position.y = 0.26;
+      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 0.14, 10), M.goldBright);
+      neck.position.y = 0.46;
+      const tip = new THREE.Mesh(new THREE.ConeGeometry(0.075, 0.34, 10), M.goldBright);
+      tip.position.y = 0.68;
+      k.add(base, pot, neck, tip);
+      k.scale.setScalar(scale);
+      return k;
+    }
+
+    // Animated Collections
+    const animatedFlames = [];
+    const animatedFlags = [];
+    const animatedGarlands = [];
+    const animatedPigeons = [];
+    const updaters = [];
+    let anandaGlintMesh = null;
+
+    // =========================================================================
+    // 3. ENVIRONMENT: CLOUDS & SEVEN HILLS (SESHACHALAM SILHOUETTES)
+    // =========================================================================
+    const cloudGroup = new THREE.Group();
+    const cloudMat = mat('#ffffff', 0.95, 0.0);
+    [
+      [-38, 28, -55, 3.2], [22, 32, -62, 3.8], [52, 24, -28, 2.8],
+      [-55, 25, -12, 3.0], [-18, 34, 48, 3.4], [38, 27, 44, 3.0], [0, 36, -75, 4.2]
+    ].forEach(([cx, cy, cz, s]) => {
+      const c = new THREE.Group();
+      [[0, 0, 0, 1.6], [-1.4, -0.2, 0.2, 1.2], [1.45, -0.15, -0.1, 1.25], [0.4, 0.7, 0.1, 1.1]].forEach(([px, py, pz, r]) => {
+        const m = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 10), cloudMat);
+        m.position.set(px, py, pz);
+        m.scale.set(1.2, 0.75, 0.95);
+        m.userData.noOutline = true;
+        c.add(m);
+      });
+      c.position.set(cx, cy, cz);
+      c.scale.setScalar(s);
+      cloudGroup.add(c);
+    });
+    scene.add(cloudGroup);
+
+    // Distant Stylized Seven Hills (Seshachalam / Tirumala Hills)
+    function createSevenHills() {
+      const g = new THREE.Group();
+      const hillNear = mat('#4e8c57', 0.92, 0.0);
+      const hillFar = mat('#5c8fa8', 0.95, 0.0);
+      const hillDefs = [
+        // 7 rolling peaks around the back & sides
+        { a: -2.4, r: 62, h: 15, w: 28, m: hillNear },
+        { a: -1.9, r: 68, h: 21, w: 34, m: hillFar },
+        { a: -1.45, r: 60, h: 17, w: 26, m: hillNear },
+        { a: -1.0, r: 70, h: 24, w: 38, m: hillFar },
+        { a: -0.5, r: 62, h: 16, w: 28, m: hillNear },
+        { a: 0.15, r: 68, h: 19, w: 32, m: hillFar },
+        { a: 2.75, r: 66, h: 18, w: 30, m: hillFar }
+      ];
+      hillDefs.forEach((hd) => {
+        const cone = new THREE.Mesh(new THREE.ConeGeometry(hd.w, hd.h, 9), hd.m);
+        cone.position.set(Math.cos(hd.a) * hd.r, hd.h * 0.35 - 3.5, Math.sin(hd.a) * hd.r);
+        cone.scale.set(1.3, 1, 0.9);
+        cone.userData.noOutline = true;
+        g.add(cone);
+      });
+      return g;
+    }
+    scene.add(createSevenHills());
+
+    // =========================================================================
+    // 4. MODULAR TEMPLE ARCHITECTURE BUILDERS
+    // =========================================================================
+    const templeRoot = new THREE.Group();
+    scene.add(templeRoot);
+
+    // --- 4.1 TEMPLE PLINTH & MADA STREET FORECOURT ---
+    function createForecourt() {
+      const g = new THREE.Group();
+
+      // Broad Granite Plaza Floor
+      const plazaMat = new THREE.MeshStandardMaterial({
+        map: createGraniteTileTexture(14, 14),
+        roughness: 0.82,
+        metalness: 0.02
+      });
+      const plaza = new THREE.Mesh(
+        new THREE.CylinderGeometry(22.5, 23.2, 0.5, 48),
+        [M.graniteDark, plazaMat, M.graniteDark]
+      );
+      plaza.position.y = -0.25;
+      plaza.userData.noOutline = true;
+      g.add(plaza);
+
+      // Raised Temple Complex Plinth Base
+      const plinth = new THREE.Mesh(new THREE.BoxGeometry(23.8, 0.6, 22.8), M.granite);
+      plinth.position.set(0, 0.3, -0.5);
+      g.add(plinth);
+
+      // Wide Ceremonial Stone Steps leading up to Maha Dwaram
+      for (let i = 0; i < 4; i++) {
+        const step = new THREE.Mesh(new THREE.BoxGeometry(6.8 + i * 0.35, 0.16, 0.52), M.graniteLight);
+        step.position.set(0, 0.54 - i * 0.15, 11.4 + i * 0.48);
+        g.add(step);
+      }
+
+      // Low Carved Balustrades flanking steps
+      [-3.7, 3.7].forEach((bx) => {
+        const bal = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.72, 2.2), M.graniteDark);
+        bal.position.set(bx, 0.36, 12.1);
+        const cap = new THREE.Mesh(new THREE.SphereGeometry(0.24, 10, 8), M.sandstone);
+        cap.position.set(bx, 0.82, 13.1);
+        g.add(bal, cap);
+      });
+
+      // Ornamental Brass Deepam Lamp Stands with Animated Flickering Flames
+      const makeDeepamStand = (x, z) => {
+        const d = new THREE.Group();
+        const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.44, 0.45, 8), M.graniteDark);
+        ped.position.y = 0.225;
+        const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.13, 1.45, 10), M.brass);
+        stem.position.y = 1.15;
+        const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.12, 0.18, 12), M.gold);
+        bowl.position.y = 1.92;
+        const finial = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.32, 8), M.goldBright);
+        finial.position.y = 2.16;
+        d.add(ped, stem, bowl, finial);
+
+        // 4 small flames around the bowl
+        for (let i = 0; i < 4; i++) {
+          const a = (i * Math.PI) / 2;
+          const flame = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.18, 8), M.flame);
+          flame.position.set(Math.cos(a) * 0.24, 2.08, Math.sin(a) * 0.24);
+          flame.userData.noOutline = true;
+          d.add(flame);
+          animatedFlames.push({ mesh: flame, baseY: 2.08, phase: i * 1.4 + x });
+        }
+        d.position.set(x, 0, z);
+        return d;
+      };
+
+      g.add(makeDeepamStand(-4.5, 13.6));
+      g.add(makeDeepamStand(4.5, 13.6));
+      g.add(makeDeepamStand(-3.6, 11.1));
+      g.add(makeDeepamStand(3.6, 11.1));
+
+      // Telugu + English Temple Arch Signboard near Approach
+      const arch = new THREE.Group();
+      [-3.8, 3.8].forEach((px) => {
+        const p = createVijayanagaraPillar(3.6);
+        p.position.set(px, 0, 0);
+        arch.add(p);
+        const k = createKalasam(0.65);
+        k.position.set(px, 4.45, 0);
+        arch.add(k);
+      });
+      const signTex = createTempleSignTexture();
+      const signFace = new THREE.MeshStandardMaterial({ map: signTex, roughness: 0.4 });
+      const signBoard = new THREE.Mesh(
+        new THREE.BoxGeometry(8.2, 1.35, 0.24),
+        [M.crimson, M.crimson, M.gold, M.gold, signFace, signFace]
+      );
+      signBoard.position.set(0, 3.85, 0);
+      arch.add(signBoard);
+      const centerKalasam = createKalasam(0.85);
+      centerKalasam.position.set(0, 4.52, 0);
+      arch.add(centerKalasam);
+      arch.position.set(0, 0, 15.8);
+      g.add(arch);
+
+      // Stylized Sacred Ashoka / Champa Trees in Carved Stone Planters
+      const makeSacredTree = (x, z, type = 'ashoka') => {
+        const t = new THREE.Group();
+        const planter = new THREE.Mesh(new THREE.CylinderGeometry(0.92, 0.82, 0.56, 8), M.granite);
+        planter.position.y = 0.28;
+        const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.98, 0.94, 0.12, 8), M.sandstone);
+        rim.position.y = 0.58;
+        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.2, 1.5, 8), M.woodDark);
+        trunk.position.y = 1.25;
+        t.add(planter, rim, trunk);
+
+        if (type === 'ashoka') {
+          for (let i = 0; i < 4; i++) {
+            const cone = new THREE.Mesh(new THREE.ConeGeometry(0.95 - i * 0.16, 1.35, 8), i % 2 === 0 ? M.treeGreen : M.leafGreen);
+            cone.position.y = 2.0 + i * 0.72;
+            t.add(cone);
+          }
+        } else {
+          [[0, 2.4, 0, 0.95], [-0.55, 2.1, 0.35, 0.72], [0.55, 2.15, -0.3, 0.75], [0, 2.95, 0.1, 0.68]].forEach(([cx, cy, cz, r]) => {
+            const puff = new THREE.Mesh(new THREE.SphereGeometry(r, 10, 8), M.treeGreen);
+            puff.position.set(cx, cy, cz);
+            t.add(puff);
+          });
+        }
+        t.position.set(x, 0, z);
+        return t;
+      };
+
+      g.add(makeSacredTree(-8.4, 13.8, 'ashoka'));
+      g.add(makeSacredTree(8.4, 13.8, 'ashoka'));
+      g.add(makeSacredTree(-11.4, 12.2, 'champa'));
+      g.add(makeSacredTree(11.4, 12.2, 'champa'));
+
+      // Fluttering Saffron/Gold Temple Banners on Poles
+      [-6.2, 6.2].forEach((fx, idx) => {
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.075, 5.2, 10), M.brass);
+        pole.position.set(fx, 2.6, 13.8);
+        const topK = createKalasam(0.45);
+        topK.position.set(fx, 5.2, 13.8);
+        const flagGeo = new THREE.BoxGeometry(1.15, 0.65, 0.04, 6, 1, 1);
+        flagGeo.translate(0.575, 0, 0);
+        const flag = new THREE.Mesh(flagGeo, M.saffron);
+        flag.position.set(fx, 4.75, 13.8);
+        g.add(pole, topK, flag);
+        animatedFlags.push({ mesh: flag, phase: idx * 1.9 });
+      });
+
+      return g;
+    }
+
+    // --- 4.2 MAHA PRAKARAM (OUTER COMPOUND WALL — KAAVI STRIPED) ---
+    let outerWallGroup = null;
+    function createMahaPrakaram() {
+      const g = new THREE.Group();
+      const kaaviMatLong = new THREE.MeshStandardMaterial({ map: createKaaviStripeTexture(16), roughness: 0.64 });
+      const kaaviMatSide = new THREE.MeshStandardMaterial({ map: createKaaviStripeTexture(15), roughness: 0.64 });
+      const kaaviMatFrontSeg = new THREE.MeshStandardMaterial({ map: createKaaviStripeTexture(6), roughness: 0.64 });
+
+      const wallY = 2.15;
+      const wallH = 2.6;
+      const wallT = 0.72;
+
+      // Helper for wall segment with granite base + Kaavi stripes + scalloped parapet
+      const addWallSeg = (w, d, x, z, sideMat, isZ = false) => {
+        const base = new THREE.Mesh(new THREE.BoxGeometry(w + 0.14, 0.5, d + 0.14), M.graniteDark);
+        base.position.set(x, 0.85, z);
+        const wall = new THREE.Mesh(new THREE.BoxGeometry(w, wallH, d), sideMat);
+        wall.position.set(x, wallY, z);
+        const coping = new THREE.Mesh(new THREE.BoxGeometry(w + 0.2, 0.24, d + 0.2), M.stuccoCream);
+        coping.position.set(x, 3.55, z);
+        g.add(base, wall, coping);
+
+        // Scalloped Dravidian parapet merlons along top
+        const len = isZ ? d : w;
+        const count = Math.floor(len / 1.15);
+        for (let i = 0; i < count; i++) {
+          const offset = -len / 2 + 0.58 + i * (len / count);
+          const merlon = new THREE.Mesh(new THREE.BoxGeometry(isZ ? 0.32 : 0.62, 0.34, isZ ? 0.62 : 0.32), M.stuccoIvory);
+          merlon.position.set(isZ ? x : x + offset, 3.82, isZ ? z + offset : z);
+          g.add(merlon);
+        }
+      };
+
+      // Back Wall (z = -11.5)
+      addWallSeg(23.0, wallT, 0, -11.5, kaaviMatLong, false);
+      // Left & Right Walls (x = ±11.5)
+      addWallSeg(wallT, 22.0, -11.5, -0.5, kaaviMatSide, true);
+      addWallSeg(wallT, 22.0, 11.5, -0.5, kaaviMatSide, true);
+      // Front Left & Front Right Wall Segments (flanking Maha Dwaram)
+      addWallSeg(8.4, wallT, -7.3, 10.5, kaaviMatFrontSeg, false);
+      addWallSeg(8.4, wallT, 7.3, 10.5, kaaviMatFrontSeg, false);
+
+      // 4 Ornamental Corner Pavilions (Mini Domed Mandapams)
+      [[-11.5, -11.5], [11.5, -11.5], [-11.5, 10.5], [11.5, 10.5]].forEach(([cx, cz]) => {
+        const pav = new THREE.Group();
+        const body = new THREE.Mesh(new THREE.BoxGeometry(1.65, 3.8, 1.65), M.stuccoCream);
+        body.position.y = 2.2;
+        const cornice = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.24, 2.05), M.sandstone);
+        cornice.position.y = 4.15;
+        const dome = new THREE.Mesh(new THREE.SphereGeometry(0.85, 12, 10, 0, Math.PI * 2, 0, Math.PI / 2), M.saffron);
+        dome.position.y = 4.25;
+        const kal = createKalasam(0.65);
+        kal.position.y = 5.05;
+        pav.add(body, cornice, dome, kal);
+        pav.position.set(cx, 0, cz);
+        g.add(pav);
+      });
+
+      // Front Pillared Veranda / Colonnade flanking Maha Dwaram
+      [-1, 1].forEach((side) => {
+        const roof = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.24, 1.75), M.granite);
+        roof.position.set(side * 7.1, 3.72, 11.55);
+        const eave = new THREE.Mesh(new THREE.BoxGeometry(7.0, 0.14, 0.65), M.sandstone);
+        eave.position.set(side * 7.1, 3.55, 12.55);
+        eave.rotation.x = 0.35;
+        g.add(roof, eave);
+
+        for (let i = 0; i < 4; i++) {
+          const p = createVijayanagaraPillar(3.0);
+          p.position.set(side * (4.2 + i * 1.9), 0.6, 12.1);
+          g.add(p);
+        }
+      });
+
+      return g;
+    }
+
+    // --- 4.3 MAHA DWARAM (MAIN 5-TIERED OUTER GOPURAM) ---
+    function createMahaDwaram() {
+      const g = new THREE.Group();
+
+      // Solid Granite Base Flanking the Grand Central Passage
+      [-2.1, 2.1].forEach((sx) => {
+        const pier = new THREE.Mesh(new THREE.BoxGeometry(2.2, 3.6, 3.4), M.granite);
+        pier.position.set(sx, 2.4, 0);
+        const molding = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.35, 3.6), M.graniteDark);
+        molding.position.set(sx, 0.78, 0);
+        // Guardian Alcove Pedestal (Sankanidhi & Padmanidhi)
+        const niche = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.4, 0.35), M.sandstone);
+        niche.position.set(sx, 2.0, 1.72);
+        const statue = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.28, 0.85, 10), M.gold);
+        statue.position.set(sx, 1.9, 1.88);
+        g.add(pier, molding, niche, statue);
+      });
+
+      // Passage Lintel & Upper Base Cornice
+      const lintel = new THREE.Mesh(new THREE.BoxGeometry(6.6, 0.75, 3.65), M.graniteDark);
+      lintel.position.set(0, 4.18, 0);
+      g.add(lintel);
+
+      // Ornate Brass-Studded Double Wooden Doors (slightly open inward)
+      [-1, 1].forEach((side) => {
+        const doorPivot = new THREE.Group();
+        const door = new THREE.Mesh(new THREE.BoxGeometry(0.95, 3.05, 0.14), M.woodDark);
+        door.position.set(-side * 0.475, 2.12, 0);
+        // Brass studs grid
+        for (let r = 0; r < 4; r++) {
+          for (let c = 0; c < 2; c++) {
+            const stud = new THREE.Mesh(new THREE.SphereGeometry(0.045, 6, 6), M.goldBright);
+            stud.position.set(-side * (0.26 + c * 0.42), 1.15 + r * 0.62, 0.08);
+            doorPivot.add(stud);
+          }
+        }
+        doorPivot.add(door);
+        doorPivot.position.set(side * 0.98, 0, 0.85);
+        doorPivot.rotation.y = side * 0.65;
+        g.add(doorPivot);
+      });
+
+      // Draped Marigold & Mango-Leaf Toranam Festoon across Doorway
+      const toranam = new THREE.Group();
+      for (let i = -5; i <= 5; i++) {
+        const t = i / 5;
+        const x = t * 1.15;
+        const y = 3.62 - Math.cos(t * Math.PI * 0.5) * 0.28;
+        const bead = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 8), i % 2 === 0 ? M.marigoldOrange : M.marigoldYellow);
+        bead.position.set(x, y, 1.78);
+        const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.22, 5), M.leafGreen);
+        leaf.rotation.x = Math.PI;
+        leaf.position.set(x, y - 0.14, 1.78);
+        toranam.add(bead, leaf);
+      }
+      g.add(toranam);
+      animatedGarlands.push(toranam);
+
+      // Prominent Sculpted Glowing Gold-and-White THIRUNAMAM (Shankha - Namam - Chakra)
+      const emblem = new THREE.Group();
+      // Central Namam (White U + Red Tilak)
+      const uL = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.65, 0.12), M.namamWhite);
+      uL.position.set(-0.22, 0.08, 0);
+      const uR = uL.clone();
+      uR.position.x = 0.22;
+      const uB = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.14, 0.12), M.namamWhite);
+      uB.position.set(0, -0.22, 0);
+      const tilak = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.54, 0.14), M.namamRed);
+      tilak.position.set(0, 0.1, 0.02);
+      // Shankha (Left Conch) & Chakra (Right Disc)
+      const shankha = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.48, 10), M.goldBright);
+      shankha.rotation.z = 0.4;
+      shankha.position.set(-0.85, 0.05, 0);
+      const chakra = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.055, 8, 16), M.goldBright);
+      chakra.position.set(0.85, 0.05, 0);
+      emblem.add(uL, uR, uB, tilak, shankha, chakra);
+      emblem.position.set(0, 4.35, 1.9);
+      g.add(emblem);
+
+      // 5 Tapering Dravidian Tiers (Tala 1 to 5)
+      let curY = 4.55;
+      for (let tier = 0; tier < 5; tier++) {
+        const w = 6.0 - tier * 0.72;
+        const d = 3.2 - tier * 0.36;
+        const h = 1.28 - tier * 0.07;
+
+        // Tier Core
+        const core = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), tier % 2 === 0 ? M.stuccoCream : M.stuccoIvory);
+        core.position.y = curY + h / 2;
+        g.add(core);
+
+        // Horizontal Cornice & Gold Trim Band
+        const cornice = new THREE.Mesh(new THREE.BoxGeometry(w + 0.32, 0.18, d + 0.32), M.sandstone);
+        cornice.position.y = curY + h;
+        const goldBand = new THREE.Mesh(new THREE.BoxGeometry(w + 0.36, 0.06, d + 0.36), M.gold);
+        goldBand.position.y = curY + h + 0.1;
+        g.add(cornice, goldBand);
+
+        // Miniature Corner Kutas & Central Shalas on Front & Back
+        [-1, 1].forEach((fz) => {
+          // Corner Kutas
+          [-1, 1].forEach((cx) => {
+            const kuta = new THREE.Mesh(new THREE.BoxGeometry(0.52, h * 0.72, 0.42), M.stuccoCream);
+            kuta.position.set(cx * (w / 2 - 0.18), curY + h * 0.36, fz * (d / 2 + 0.06));
+            const kDome = new THREE.Mesh(new THREE.SphereGeometry(0.26, 8, 6, 0, Math.PI * 2, 0, Math.PI / 2), M.saffron);
+            kDome.position.set(cx * (w / 2 - 0.18), curY + h * 0.72, fz * (d / 2 + 0.06));
+            g.add(kuta, kDome);
+          });
+          // Central Recessed Niche / Shala
+          const shala = new THREE.Mesh(new THREE.BoxGeometry(w * 0.34, h * 0.76, 0.32), M.saffron);
+          shala.position.set(0, curY + h * 0.38, fz * (d / 2 + 0.08));
+          const nicheArch = new THREE.Mesh(new THREE.BoxGeometry(w * 0.2, h * 0.48, 0.36), M.gold);
+          nicheArch.position.set(0, curY + h * 0.36, fz * (d / 2 + 0.08));
+          g.add(shala, nicheArch);
+        });
+
+        curY += h + 0.12;
+      }
+
+      // Crown: Barrel-Vaulted Dravidian Shala Roof + Circular Kudu Gable Ends + 7 Golden Kalasams
+      const shalaW = 2.75;
+      const shalaR = 0.85;
+      const barrel = new THREE.Mesh(new THREE.CylinderGeometry(shalaR, shalaR, shalaW, 14, 1, false, 0, Math.PI), M.stuccoCream);
+      barrel.rotation.z = Math.PI / 2;
+      barrel.rotation.x = -Math.PI / 2;
+      barrel.position.y = curY + 0.05;
+      g.add(barrel);
+
+      // Ornate Circular Kudu Gable Ends
+      [-1, 1].forEach((gx) => {
+        const kudu = new THREE.Mesh(new THREE.TorusGeometry(shalaR * 0.95, 0.14, 8, 16, Math.PI), M.gold);
+        kudu.rotation.y = Math.PI / 2;
+        kudu.position.set(gx * (shalaW / 2), curY + 0.05, 0);
+        g.add(kudu);
+      });
+
+      // 7 Gleaming Golden Kalasams along the Top Ridge
+      for (let i = 0; i < 7; i++) {
+        const kx = -1.14 + i * 0.38;
+        const kal = createKalasam(0.68);
+        kal.position.set(kx, curY + shalaR + 0.02, 0);
+        g.add(kal);
+      }
+
+      g.position.set(0, 0, 10.5);
+      return g;
+    }
+
+    // --- 4.4 SAMPANGI PRADAKSHINAM (COURTYARD), MANDAPAMS & DHVAJASTHAMBAM ---
+    function createCourtyardAndMandapams() {
+      const g = new THREE.Group();
+
+      // Central Ceremonial Pathway Carpet/Stone
+      const path = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.05, 11.4), M.sandstone);
+      path.position.set(0, 0.625, 4.4);
+      g.add(path);
+
+      // Bali Peetam (Stepped Granite & Brass Altar) at z = 6.6
+      const bali = new THREE.Group();
+      const b1 = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.32, 1.45), M.graniteDark);
+      b1.position.y = 0.16;
+      const b2 = new THREE.Mesh(new THREE.BoxGeometry(1.08, 0.28, 1.08), M.granite);
+      b2.position.y = 0.46;
+      const b3 = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.56, 0.32, 12), M.brass);
+      b3.position.y = 0.76;
+      const bTop = new THREE.Mesh(new THREE.SphereGeometry(0.42, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), M.gold);
+      bTop.position.y = 0.9;
+      bali.add(b1, b2, b3, bTop);
+      bali.position.set(0, 0.6, 6.7);
+      g.add(bali);
+
+      // Tall Gleaming Golden Dhvajasthambam (Temple Flagstaff) at z = 5.1
+      const dhvaja = new THREE.Group();
+      const dBase = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.68, 1.5), M.graniteDark);
+      dBase.position.y = 0.34;
+      const dGoldBase = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.52, 1.15), M.gold);
+      dGoldBase.position.y = 0.94;
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.2, 7.6, 14), M.goldBright);
+      shaft.position.y = 5.0;
+      dhvaja.add(dBase, dGoldBase, shaft);
+
+      // Horizontal Golden Flag Arms & Hanging Mini Bells near top
+      for (let i = 0; i < 3; i++) {
+        const arm = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.08, 1.25 - i * 0.22), M.goldBright);
+        arm.position.set(0, 7.6 + i * 0.38, 0.45);
+        dhvaja.add(arm);
+        const bell = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.14, 8), M.gold);
+        bell.position.set(0, 7.48 + i * 0.38, 0.98 - i * 0.11);
+        dhvaja.add(bell);
+      }
+      const topFinial = createKalasam(0.62);
+      topFinial.position.y = 8.8;
+      dhvaja.add(topFinial);
+
+      // Tiny Sacred Garuda Flag at top
+      const gFlagGeo = new THREE.BoxGeometry(0.85, 0.45, 0.04, 4, 1, 1);
+      gFlagGeo.translate(0.425, 0, 0);
+      const gFlag = new THREE.Mesh(gFlagGeo, M.saffron);
+      gFlag.position.set(0.08, 8.35, 0);
+      dhvaja.add(gFlag);
+      animatedFlags.push({ mesh: gFlag, phase: 0.7 });
+
+      dhvaja.position.set(0, 0.6, 5.1);
+      g.add(dhvaja);
+
+      // Flanking Vijayanagara Pillared Mandapams (Ranganayaka & Tirumalaraya inspired)
+      [-6.8, 6.8].forEach((mx) => {
+        const m = new THREE.Group();
+        const floor = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.42, 6.2), M.graniteDark);
+        floor.position.y = 0.21;
+        m.add(floor);
+
+        // 3 x 3 Grid of Vijayanagara Pillars
+        for (let px = -2.0; px <= 2.0; px += 2.0) {
+          for (let pz = -2.4; pz <= 2.4; pz += 2.4) {
+            const p = createVijayanagaraPillar(2.9);
+            p.position.set(px, 0.42, pz);
+            m.add(p);
+          }
+        }
+        // Stepped Mandapam Roof & Decorative Eaves
+        const roof1 = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.28, 6.6), M.granite);
+        roof1.position.y = 3.45;
+        const roof2 = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.35, 5.6), M.stuccoCream);
+        roof2.position.y = 3.76;
+        const parapet = new THREE.Mesh(new THREE.BoxGeometry(4.9, 0.16, 5.9), M.sandstone);
+        parapet.position.y = 3.98;
+        m.add(roof1, roof2, parapet);
+
+        m.position.set(mx, 0.6, 4.6);
+        g.add(m);
+      });
+
+      return g;
+    }
+
+    // --- 4.5 VENDI VAKILI (INNER 3-TIERED SILVER-DOOR GOPURAM) ---
+    function createVendiVakili() {
+      const g = new THREE.Group();
+
+      // Inner Enclosure Connecting Walls
+      [-4.6, 4.6].forEach((wx) => {
+        const wall = new THREE.Mesh(new THREE.BoxGeometry(4.8, 2.5, 0.55), M.stuccoCream);
+        wall.position.set(wx, 1.85, 0);
+        const cap = new THREE.Mesh(new THREE.BoxGeometry(4.9, 0.2, 0.68), M.sandstone);
+        cap.position.set(wx, 3.18, 0);
+        g.add(wall, cap);
+      });
+
+      // Base Piers Flanking Silver-Accented Doorway
+      [-1.55, 1.55].forEach((sx) => {
+        const pier = new THREE.Mesh(new THREE.BoxGeometry(1.5, 3.1, 2.2), M.granite);
+        pier.position.set(sx, 2.15, 0);
+        g.add(pier);
+      });
+      const lintel = new THREE.Mesh(new THREE.BoxGeometry(4.65, 0.52, 2.35), M.graniteDark);
+      lintel.position.set(0, 3.65, 0);
+      g.add(lintel);
+
+      // Gleaming Silver-Accented Doorway Panels
+      [-0.78, 0.78].forEach((dx) => {
+        const frame = new THREE.Mesh(new THREE.BoxGeometry(0.24, 2.75, 0.32), M.silver);
+        frame.position.set(dx, 1.98, 1.02);
+        g.add(frame);
+      });
+      const silverTop = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.26, 0.34), M.silver);
+      silverTop.position.set(0, 3.32, 1.02);
+      g.add(silverTop);
+
+      // 3 Detailed Tapering Tiers
+      let curY = 3.92;
+      for (let tier = 0; tier < 3; tier++) {
+        const w = 4.2 - tier * 0.65;
+        const d = 2.05 - tier * 0.28;
+        const h = 1.05 - tier * 0.08;
+        const core = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), tier % 2 === 0 ? M.stuccoCream : M.stuccoIvory);
+        core.position.y = curY + h / 2;
+        const cornice = new THREE.Mesh(new THREE.BoxGeometry(w + 0.26, 0.16, d + 0.26), M.sandstone);
+        cornice.position.y = curY + h;
+        g.add(core, cornice);
+
+        // Mini Saffron Shalas on Front & Back
+        [-1, 1].forEach((fz) => {
+          const sh = new THREE.Mesh(new THREE.BoxGeometry(w * 0.35, h * 0.72, 0.24), M.saffron);
+          sh.position.set(0, curY + h * 0.36, fz * (d / 2 + 0.06));
+          g.add(sh);
+        });
+        curY += h + 0.1;
+      }
+
+      // Shala Roof & 5 Golden Kalasams
+      const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 2.1, 12, 1, false, 0, Math.PI), M.stuccoCream);
+      barrel.rotation.z = Math.PI / 2;
+      barrel.rotation.x = -Math.PI / 2;
+      barrel.position.y = curY + 0.04;
+      g.add(barrel);
+
+      for (let i = 0; i < 5; i++) {
+        const kal = createKalasam(0.55);
+        kal.position.set(-0.76 + i * 0.38, curY + 0.66, 0);
+        g.add(kal);
+      }
+
+      g.position.set(0, 0, 1.2);
+      return g;
+    }
+
+    // --- 4.6 ANANDA NILAYAM (THE ICONIC GOLDEN VIMANA — CENTERPIECE) ---
+    function createAnandaNilayam() {
+      const g = new THREE.Group();
+
+      // Richly Molded Granite & Gold-Trimmed Garbhagriha Sanctum Base
+      const basePlinth = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.7, 6.8), M.graniteDark);
+      basePlinth.position.y = 0.95;
+      const sanctum = new THREE.Mesh(new THREE.BoxGeometry(6.1, 2.75, 6.1), M.granite);
+      sanctum.position.y = 2.65;
+      const goldTrimBase = new THREE.Mesh(new THREE.BoxGeometry(6.3, 0.24, 6.3), M.gold);
+      goldTrimBase.position.y = 1.4;
+      const goldCornice = new THREE.Mesh(new THREE.BoxGeometry(6.55, 0.3, 6.55), M.goldBright);
+      goldCornice.position.y = 4.12;
+      g.add(basePlinth, sanctum, goldTrimBase, goldCornice);
+
+      // Front Mukha Mandapam Porch with Golden Pillars
+      const porchFloor = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.45, 2.4), M.graniteDark);
+      porchFloor.position.set(0, 0.82, 4.1);
+      const porchRoof = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.3, 2.5), M.gold);
+      porchRoof.position.set(0, 3.85, 4.1);
+      g.add(porchFloor, porchRoof);
+      [-1.5, -0.5, 0.5, 1.5].forEach((px) => {
+        const p = createVijayanagaraPillar(2.8);
+        p.position.set(px, 1.02, 4.95);
+        g.add(p);
+      });
+
+      // 3-Tiered Stepped Pyramidal Golden Tower (Clad in Shimmering Embossed Gold Plates)
+      let curY = 4.28;
+      for (let tier = 0; tier < 3; tier++) {
+        const s = 5.4 - tier * 1.1;
+        const h = 1.65 - tier * 0.14;
+
+        // Golden Tier Body
+        const body = new THREE.Mesh(new THREE.BoxGeometry(s, h, s), M.gold);
+        body.position.y = curY + h / 2;
+        g.add(body);
+
+        // Lotus-Petal Scalloped Golden Cornice
+        const cornice = new THREE.Mesh(new THREE.BoxGeometry(s + 0.36, 0.22, s + 0.36), M.goldBright);
+        cornice.position.y = curY + h;
+        g.add(cornice);
+
+        // 4 Sides: Gilded Corner Kutas, Central Shalas & Stylized Garuda/Deity Accents
+        for (let side = 0; side < 4; side++) {
+          const rot = (side * Math.PI) / 2;
+          const faceGrp = new THREE.Group();
+          faceGrp.rotation.y = rot;
+
+          // Corner Kutas
+          [-1, 1].forEach((cx) => {
+            const kuta = new THREE.Mesh(new THREE.BoxGeometry(0.68, h * 0.72, 0.38), M.goldBright);
+            kuta.position.set(cx * (s / 2 - 0.2), curY + h * 0.36, s / 2 + 0.08);
+            const kCap = new THREE.Mesh(new THREE.SphereGeometry(0.32, 8, 6, 0, Math.PI * 2, 0, Math.PI / 2), M.goldBright);
+            kCap.position.set(cx * (s / 2 - 0.2), curY + h * 0.72, s / 2 + 0.08);
+            faceGrp.add(kuta, kCap);
+          });
+
+          // Central Shala & Golden Deity Niche
+          const shala = new THREE.Mesh(new THREE.BoxGeometry(s * 0.34, h * 0.8, 0.34), M.goldBright);
+          shala.position.set(0, curY + h * 0.4, s / 2 + 0.1);
+          const niche = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, h * 0.46, 8), M.brass);
+          niche.position.set(0, curY + h * 0.36, s / 2 + 0.22);
+          faceGrp.add(shala, niche);
+
+          g.add(faceGrp);
+        }
+
+        curY += h + 0.16;
+      }
+
+      // Griva (Octagonal Neck) + Corner Seated Golden Garudas
+      const griva = new THREE.Mesh(new THREE.CylinderGeometry(1.22, 1.35, 0.65, 8), M.gold);
+      griva.position.y = curY + 0.32;
+      g.add(griva);
+      for (let i = 0; i < 4; i++) {
+        const a = (i * Math.PI) / 2 + Math.PI / 4;
+        const garuda = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.55, 6), M.goldBright);
+        garuda.position.set(Math.cos(a) * 1.48, curY + 0.28, Math.sin(a) * 1.48);
+        g.add(garuda);
+      }
+
+      // Iconic Large Rounded/Octagonal Golden Shikhara Dome with Gilded Ribs & Lotus Cap
+      const domeY = curY + 0.64;
+      const shikhara = new THREE.Mesh(new THREE.SphereGeometry(1.52, 8, 12, 0, Math.PI * 2, 0, Math.PI * 0.58), M.goldBright);
+      shikhara.scale.set(1, 1.12, 1);
+      shikhara.position.y = domeY;
+      g.add(shikhara);
+
+      // Lotus Cap
+      const lotusCap = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.92, 0.22, 12), M.gold);
+      lotusCap.position.y = domeY + 1.56;
+      g.add(lotusCap);
+
+      // Tall Radiant Golden Kalasam Finial at the Summit
+      const summitKalasam = createKalasam(1.35);
+      summitKalasam.position.y = domeY + 1.66;
+      g.add(summitKalasam);
+
+      // Subtle Animated Sun-Glint Halo at Summit
+      anandaGlintMesh = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.32, 0),
+        mat('#fffbeb', 0.1, 0.0, { emissive: '#fde047', emissiveIntensity: 1.8, transparent: true, opacity: 0.78 })
+      );
+      anandaGlintMesh.position.y = domeY + 2.85;
+      anandaGlintMesh.userData.noOutline = true;
+      g.add(anandaGlintMesh);
+
+      g.position.set(0, 0, -5.0);
+      return g;
+    }
+
+    // --- 4.7 LIVING MOTION: CIRCLING STYLIZED WHITE PIGEONS ---
+    function createCirclingPigeons() {
+      const g = new THREE.Group();
+      const white = mat('#ffffff', 0.6, 0.02);
+      const wingMat = mat('#f1f5f9', 0.6, 0.02);
+      for (let i = 0; i < 6; i++) {
+        const bird = new THREE.Group();
+        const body = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), white);
+        body.scale.set(0.8, 0.7, 1.5);
+        const wingL = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.04, 0.18), wingMat);
+        wingL.position.x = -0.24;
+        const wingR = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.04, 0.18), wingMat);
+        wingR.position.x = 0.24;
+        bird.add(body, wingL, wingR);
+        bird.userData.noOutline = true;
+        g.add(bird);
+        animatedPigeons.push({
+          group: bird,
+          wingL,
+          wingR,
+          radius: 9.5 + (i % 3) * 2.6,
+          height: 14.5 + (i % 3) * 1.4,
+          speed: 0.28 + (i % 2) * 0.08,
+          phase: (i * Math.PI * 2) / 6
+        });
+      }
+      return g;
+    }
+
+    // =========================================================================
+    // 4.8 EXTRA DETAILING LAYER (carvings, doors, shrines, tank, trees, lamps, devotees)
+    // =========================================================================
+    Object.assign(M, {
+      dark: mat('#2b1b14', 0.9, 0.02),
+      glow: mat('#ffd37a', 0.5, 0.0, { emissive: '#ff9a1f', emissiveIntensity: 0.9 }),
+      lampGlow: mat('#fff2c4', 0.3, 0.0, { emissive: '#ffc24a', emissiveIntensity: 1.1 }),
+      water: mat('#2f8fb8', 0.06, 0.1, { transparent: true, opacity: 0.86 }),
+      palm: mat('#3f8f3a', 0.7, 0.02), coco: mat('#5a3a1c', 0.8, 0.02), trunk: mat('#7a5a3a', 0.9, 0.02)
+    });
+    const G = {
+      box: new THREE.BoxGeometry(1, 1, 1), sph: new THREE.SphereGeometry(1, 8, 6),
+      cone: new THREE.ConeGeometry(1, 1, 8), cyl: new THREE.CylinderGeometry(1, 1, 1, 10)
+    };
+    function Batch(parent) {
+      const map = new Map(), m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(0, 0, 0, 'YXZ'),
+        p = new THREE.Vector3(), sc = new THREE.Vector3();
+      return {
+        put(k, geo, mt, x, y, z, o = {}) {
+          let r = map.get(k); if (!r) map.set(k, r = { geo, mt, l: [] });
+          q.setFromEuler(e.set(o.rx || 0, o.ry || 0, o.rz || 0));
+          m.compose(p.set(x, y, z), q, sc.set(o.sx || 1, o.sy || 1, o.sz || 1)); r.l.push(m.clone());
+        },
+        done() {
+          map.forEach((r) => {
+            const im = new THREE.InstancedMesh(r.geo, r.mt, r.l.length);
+            r.l.forEach((mm, i) => im.setMatrixAt(i, mm)); im.userData.noOutline = true; parent.add(im);
+          });
+        }
+      };
+    }
+    // Pilasters, arched-window recesses, lintels, rooftop sculpture row and corner finials on one tier
+    function tierDetail(B, w, d, y, h, gold) {
+      const pm = gold ? M.goldBright : M.sandstone, tg = gold ? 'g' : 's';
+      for (let f = 0; f < 4; f++) {
+        const ry = f * Math.PI / 2, fw = f % 2 ? d : w, fd = f % 2 ? w / 2 : d / 2, c = Math.cos(ry), sn = Math.sin(ry);
+        const put = (k, geo, mt, lx, yy, lz, o = {}) => B.put(k, geo, mt, lx * c + lz * sn, yy, -lx * sn + lz * c, { ...o, ry });
+        const n = Math.max(3, Math.round(fw / 0.8)), step = (fw - 0.24) / n;
+        for (let i = 0; i <= n; i++) {
+          const lx = -fw / 2 + 0.12 + step * i;
+          put('pil' + tg, G.box, pm, lx, y + h * 0.45, fd + 0.03, { sx: 0.13, sy: h * 0.82, sz: 0.1 });
+          if (i < n) {
+            const cx = lx + step / 2;
+            put('win' + tg, G.box, M.dark, cx, y + h * 0.42, fd + 0.02, { sx: 0.26, sy: h * 0.42, sz: 0.06 });
+            put('lin' + tg, G.box, pm, cx, y + h * 0.66, fd + 0.04, { sx: 0.36, sy: 0.05, sz: 0.08 });
+            put('fig' + tg, G.sph, pm, cx, y + h + 0.2, fd + 0.08, { sx: 0.07, sy: 0.12, sz: 0.07 });
+          }
+        }
+        [-1, 1].forEach((k) => put('fin' + tg, G.cone, M.goldBright, k * (fw / 2 - 0.05), y + h + 0.32, fd - 0.05, { sx: 0.08, sy: 0.3, sz: 0.08 }));
+      }
+    }
+    function makeLamp(parent, x, y, z) {
+      const l = new THREE.Group();
+      const st = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.1, 0.5, 8), M.brass); st.position.y = 0.25;
+      const bw = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.07, 0.1, 10), M.gold); bw.position.y = 0.55;
+      const fl = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.16, 8), M.flame); fl.position.y = 0.68; fl.userData.noOutline = true;
+      l.add(st, bw, fl); l.position.set(x, y, z); parent.add(l);
+      animatedFlames.push({ mesh: fl, baseY: 0.68, phase: x * 3 + z });
+    }
+    function makeToranam(half, y, z) {
+      const t = new THREE.Group();
+      for (let i = -5; i <= 5; i++) {
+        const k = i / 5, x = k * half, yy = y - Math.cos(k * Math.PI * 0.5) * 0.25;
+        const b = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 8), i % 2 ? M.marigoldYellow : M.marigoldOrange); b.position.set(x, yy, z);
+        const lf = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.2, 5), M.leafGreen); lf.rotation.x = Math.PI; lf.position.set(x, yy - 0.13, z);
+        t.add(b, lf);
+      }
+      animatedGarlands.push(t); return t;
+    }
+    function figure(parent, x, y, z, mt, sc = 1) { // standing dvarapalaka
+      const b = new THREE.Mesh(new THREE.CylinderGeometry(0.2 * sc, 0.26 * sc, 0.9 * sc, 10), mt); b.position.set(x, y + 0.45 * sc, z);
+      const hd = new THREE.Mesh(new THREE.SphereGeometry(0.16 * sc, 10, 8), M.gold); hd.position.set(x, y + 1.02 * sc, z);
+      const cr = new THREE.Mesh(new THREE.ConeGeometry(0.14 * sc, 0.3 * sc, 8), M.goldBright); cr.position.set(x, y + 1.28 * sc, z);
+      const mc = new THREE.Mesh(new THREE.CylinderGeometry(0.035 * sc, 0.035 * sc, 1.1 * sc, 6), M.brass); mc.position.set(x + 0.3 * sc, y + 0.6 * sc, z + 0.05);
+      parent.add(b, hd, cr, mc);
+    }
+    function detailDwaram(g) {
+      const B = Batch(g); let y = 4.55;
+      for (let t = 0; t < 5; t++) { const h = 1.28 - t * 0.07; tierDetail(B, 6 - t * 0.72, 3.2 - t * 0.36, y, h, false); y += h + 0.12; }
+      [-1, 1].forEach((s) => {
+        B.put('jamb', G.box, M.goldBright, s * 1.04, 2.1, 1.74, { sx: 0.1, sy: 3.2, sz: 0.12 });
+        B.put('dpH', G.sph, M.gold, s * 2.1, 2.5, 1.9, { sx: 0.17, sy: 0.19, sz: 0.17 });
+        B.put('dpC', G.cone, M.goldBright, s * 2.1, 2.78, 1.9, { sx: 0.15, sy: 0.3, sz: 0.15 });
+        B.put('mace', G.cyl, M.brass, s * 2.36, 2.0, 1.98, { sx: 0.04, sy: 1.1, sz: 0.04 });
+        for (let r = 0; r < 5; r++) B.put('wallR', G.box, M.sandstone, s * 2.1, 0.95 + r * 0.6, 1.72, { sx: 1.9, sy: 0.05, sz: 0.04 });
+      });
+      B.put('lint', G.box, M.goldBright, 0, 3.68, 1.74, { sx: 2.2, sy: 0.12, sz: 0.12 });
+      for (let i = -6; i <= 6; i++) B.put('arch', G.sph, M.gold, i * 0.5, 4.5, 1.78, { sx: 0.08, sy: 0.08, sz: 0.08 });
+      const med = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.08, 20), M.goldBright); med.rotation.x = Math.PI / 2; med.position.set(0, 4.2, 1.86);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.44, 0.05, 8, 20), M.gold); ring.position.copy(med.position);
+      g.add(med, ring); B.done();
+    }
+    function detailVendi(g) {
+      const B = Batch(g); let y = 3.92;
+      for (let t = 0; t < 3; t++) { const h = 1.05 - t * 0.08; tierDetail(B, 4.2 - t * 0.65, 2.05 - t * 0.28, y, h, false); y += h + 0.1; }
+      [-1, 1].forEach((s) => {
+        B.put('leaf', G.box, M.silver, s * 0.4, 1.98, 0.85, { sx: 0.74, sy: 2.7, sz: 0.08 });
+        for (let r = 0; r < 6; r++) for (let c = 0; c < 3; c++) B.put('stud', G.sph, M.goldBright, s * (0.15 + c * 0.25), 0.9 + r * 0.36, 0.91, { sx: 0.04, sy: 0.04, sz: 0.04 });
+        B.put('knob', G.sph, M.gold, s * 0.08, 1.9, 0.93, { sx: 0.07, sy: 0.07, sz: 0.05 });
+        figure(g, s * 3.2, 0, 1.2, M.gold, 1.5);
+      });
+      g.add(makeToranam(1.0, 3.3, 2.45)); B.done();
+    }
+    function detailAnanda(g) {
+      const B = Batch(g); let y = 4.28;
+      for (let t = 0; t < 3; t++) { const sz = 5.4 - t * 1.1, h = 1.65 - t * 0.14; tierDetail(B, sz, sz, y, h, true); y += h + 0.16; }
+      const domeY = y + 0.64;
+      for (let k = 0; k < 4; k++) {
+        const geo = new THREE.TorusGeometry(1.545, 0.03, 6, 28, Math.PI + 0.4); geo.rotateZ(-0.2);
+        const rib = new THREE.Mesh(geo, M.gold); rib.scale.y = 1.12; rib.rotation.y = k * Math.PI / 4; rib.position.y = domeY; rib.userData.noOutline = true; g.add(rib);
+      }
+      [-1, 1].forEach((s) => {
+        B.put('jamb', G.box, M.goldBright, s * 0.75, 2.45, 3.1, { sx: 0.1, sy: 2.3, sz: 0.12 });
+        figure(g, s * 1.2, 1.05, 3.55, M.gold, 1.1);
+        makeLamp(g, s * 1.9, 1.05, 4.3);
+      });
+      B.put('lint', G.box, M.goldBright, 0, 3.62, 3.1, { sx: 1.6, sy: 0.14, sz: 0.12 });
+      B.put('door', G.box, M.glow, 0, 2.45, 3.07, { sx: 1.4, sy: 2.2, sz: 0.04 });
+      for (let i = -3; i <= 3; i++) B.put('bell', G.cone, M.gold, i * 0.6, 3.52, 5.25, { sx: 0.1, sy: 0.18, sz: 0.1, rx: Math.PI });
+      for (let k = 0; k < 3; k++) B.put('porchBand', G.box, M.goldBright, 0, 1.4 + k * 0.9, 3.04, { sx: 6.2, sy: 0.07, sz: 0.04 });
+      B.done();
+    }
+    function createRangoli() {
+      const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.translate(128, 128);
+      const cols = ['#e11d48', '#f59e0b', '#ffffff', '#16a34a', '#6366f1'];
+      for (let r = 0; r < 5; r++) { const n = 8 + r * 4; for (let i = 0; i < n; i++) {
+        x.save(); x.rotate(i / n * Math.PI * 2); x.fillStyle = cols[(r + i) % 5]; x.beginPath(); x.ellipse(0, -(112 - r * 20), 9, 14 - r, 0, 0, Math.PI * 2); x.fill(); x.restore(); } }
+      x.fillStyle = '#fde047'; x.beginPath(); x.arc(0, 0, 14, 0, 7); x.fill();
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+      const m = new THREE.Mesh(new THREE.CircleGeometry(1.15, 48), new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.9 }));
+      m.rotation.x = -Math.PI / 2; m.position.set(0, 0.66, 8.6); m.userData.noOutline = true; return m;
+    }
+    function createDevotees() {
+      const N = 30, body = new THREE.InstancedMesh(new THREE.ConeGeometry(0.2, 0.8, 8), mat('#ffffff', 0.8), N),
+        head = new THREE.InstancedMesh(new THREE.SphereGeometry(0.11, 8, 6), mat('#8d5a3b', 0.8), N);
+      const cols = ['#f97316', '#ffffff', '#dc2626', '#facc15', '#2563eb', '#16a34a', '#f5f5f4', '#c026d3'], col = new THREE.Color(), m = new THREE.Matrix4();
+      for (let i = 0; i < N; i++) body.setColorAt(i, col.set(cols[i % 8]));
+      body.userData.noOutline = head.userData.noOutline = true;
+      updaters.push((t) => {
+        for (let i = 0; i < N; i++) {
+          const z = 15.5 - ((t * 0.8 + i * 13 / N) % 13), x = (i % 2 ? 0.9 : -0.9) + Math.sin(z * 0.8 + i) * 0.06;
+          const y = Math.min(1, Math.max(0, (13.2 - z) / 1.8)) * 0.6 + Math.abs(Math.sin(t * 6 + i)) * 0.03;
+          body.setMatrixAt(i, m.makeTranslation(x, y + 0.4, z)); head.setMatrixAt(i, m.makeTranslation(x, y + 0.9, z));
+        }
+        body.instanceMatrix.needsUpdate = head.instanceMatrix.needsUpdate = true;
+      });
+      const g = new THREE.Group(); g.add(body, head); return g;
+    }
+    function createShrine(x, z) {
+      const g = new THREE.Group();
+      const add = (geo, mt, px, py, pz) => { const m = new THREE.Mesh(geo, mt); m.position.set(px, py, pz); g.add(m); return m; };
+      add(new THREE.BoxGeometry(2.4, 0.5, 2.4), M.graniteDark, 0, 0.25, 0);
+      add(new THREE.BoxGeometry(1.7, 1.5, 1.7), M.stuccoIvory, 0, 1.25, 0);
+      add(new THREE.BoxGeometry(0.55, 1.0, 0.08), M.dark, 0, 1.0, 0.87);
+      add(new THREE.BoxGeometry(0.4, 0.8, 0.04), M.glow, 0, 0.98, 0.9);
+      [-1, 1].forEach((s) => { add(new THREE.BoxGeometry(0.12, 1.4, 0.12), M.goldBright, s * 0.38, 1.2, 0.9); add(new THREE.BoxGeometry(0.1, 1.4, 0.1), M.sandstone, s * 0.8, 1.2, 0.86); });
+      [[2.0, 0.22, M.sandstone], [1.5, 0.3, M.saffron], [1.0, 0.3, M.stuccoCream]].forEach(([w, h, mt], i) => add(new THREE.BoxGeometry(w, h, w), mt, 0, 2.15 + i * 0.32, 0));
+      add(new THREE.SphereGeometry(0.42, 10, 8, 0, Math.PI * 2, 0, Math.PI / 2), M.goldBright, 0, 3.1, 0);
+      const k = createKalasam(0.6); k.position.y = 3.5; g.add(k);
+      makeLamp(g, 0.9, 0.5, 1.45); makeLamp(g, -0.9, 0.5, 1.45);
+      g.position.set(x, 0.6, z); return g;
+    }
+    function createPushkarini() {
+      const g = new THREE.Group(), W = 6.4, D = 8.4;
+      for (let i = 0; i < 4; i++) {
+        const h = 0.5 - i * 0.12, w = W - i * 0.7, d = D - i * 0.7, t = 0.35, mt = i % 2 ? M.granite : M.graniteLight;
+        [[w, t, 0, d / 2 - t / 2], [w, t, 0, -d / 2 + t / 2], [t, d - 2 * t, w / 2 - t / 2, 0], [t, d - 2 * t, -w / 2 + t / 2, 0]].forEach(([bw, bd, bx, bz]) => {
+          const m = new THREE.Mesh(new THREE.BoxGeometry(bw, h, bd), mt); m.position.set(bx, h / 2, bz); g.add(m);
+        });
+      }
+      const water = new THREE.Mesh(new THREE.PlaneGeometry(W - 2.8, D - 2.8), M.water); water.rotation.x = -Math.PI / 2; water.position.y = 0.09; water.userData.noOutline = true; g.add(water);
+      const isl = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.2, 1.5), M.granite); isl.position.y = 0.12; g.add(isl);
+      [[-0.6, -0.6], [0.6, -0.6], [-0.6, 0.6], [0.6, 0.6]].forEach(([px, pz]) => { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 1.5, 8), M.graniteLight); p.position.set(px, 0.97, pz); g.add(p); });
+      const roof = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.16, 1.7), M.sandstone); roof.position.y = 1.8;
+      const dome = new THREE.Mesh(new THREE.SphereGeometry(0.62, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), M.saffron); dome.position.y = 1.88;
+      const kal = createKalasam(0.55); kal.position.y = 2.45; g.add(roof, dome, kal);
+      g.position.set(-16.8, 0, -2); return g;
+    }
+    function addDetailing() {
+      const kids = templeRoot.children;
+      detailDwaram(kids[2]); detailVendi(kids[4]); detailAnanda(kids[5]);
+      const W = Batch(templeRoot);
+      [-6.8, 6.8].forEach((mx) => { for (let i = -4; i <= 4; i++) {
+        W.put('mb', G.cone, M.gold, mx + i * 0.66, 3.78, 7.8, { sx: 0.09, sy: 0.16, sz: 0.09, rx: Math.PI });
+        W.put('mb', G.cone, M.gold, mx + i * 0.66, 3.78, 1.4, { sx: 0.09, sy: 0.16, sz: 0.09, rx: Math.PI });
+        W.put('mb', G.cone, M.gold, mx - 2.7, 3.78, 4.6 + i * 0.7, { sx: 0.09, sy: 0.16, sz: 0.09, rx: Math.PI });
+        W.put('mb', G.cone, M.gold, mx + 2.7, 3.78, 4.6 + i * 0.7, { sx: 0.09, sy: 0.16, sz: 0.09, rx: Math.PI });
+      } });
+      for (let i = 0; i < 7; i++) { const yy = 1.9 + i * 1.05, r = 0.2 - (yy - 0.6 - 1.2) / 7.6 * 0.09 + 0.03; W.put('ring', G.cyl, M.brass, 0, yy + 0.6, 5.1, { sx: r, sy: 0.07, sz: r }); }
+      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; W.put('petal', G.sph, M.goldBright, Math.cos(a) * 0.42, 1.95, 5.1 + Math.sin(a) * 0.42, { sx: 0.12, sy: 0.22, sz: 0.06, ry: Math.PI / 2 - a }); }
+      for (let k = 0; k < 11; k++) { const a = k * Math.PI * 2 / 11 + 0.2, x = 21.2 * Math.cos(a), z = 21.2 * Math.sin(a);
+        W.put('pole', G.box, M.graniteDark, x, 1.6, z, { sx: 0.1, sy: 3.2, sz: 0.1 }); W.put('bulb', G.sph, M.lampGlow, x, 3.35, z, { sx: 0.22, sy: 0.26, sz: 0.22 }); W.put('cap', G.cone, M.dark, x, 3.7, z, { sx: 0.28, sy: 0.22, sz: 0.28 }); }
+      for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6 + Math.PI / 12, x = 18.8 * Math.cos(a), z = 18.8 * Math.sin(a);
+        if ((Math.abs(x + 16.8) < 5.5 && Math.abs(z + 2) < 6.5) || (Math.abs(x) < 6 && z > 12)) continue;
+        W.put('trunk', G.cyl, M.trunk, x, 2.5, z, { sx: 0.16, sy: 5, sz: 0.16 });
+        for (let f = 0; f < 7; f++) { const fa = f * Math.PI * 2 / 7 + k, tau = 1.15;
+          W.put('frond', G.cone, M.palm, x + Math.sin(fa) * Math.sin(tau) * 0.8, 5.1 + Math.cos(tau) * 0.8, z + Math.cos(fa) * Math.sin(tau) * 0.8, { sx: 0.22, sy: 1.6, sz: 0.05, rx: tau, ry: fa }); }
+        for (let c = 0; c < 3; c++) W.put('coco', G.sph, M.coco, x + Math.cos(c * 2.1) * 0.18, 4.95, z + Math.sin(c * 2.1) * 0.18, { sx: 0.13, sy: 0.13, sz: 0.13 });
+      }
+      W.done();
+      templeRoot.add(createRangoli(), createDevotees(), createPushkarini(), createShrine(-8, -8), createShrine(8, -8));
+      const hundi = new THREE.Group();
+      [[0.6, 0.9, 0.6, M.crimson, 0.45], [0.66, 0.08, 0.66, M.gold, 0.92], [0.2, 0.04, 0.04, M.dark, 0.96]].forEach(([w, h, d, mt, py]) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mt); m.position.y = py; hundi.add(m); });
+      hundi.position.set(1.9, 0.6, 3.4); templeRoot.add(hundi);
+    }
+
+    // =========================================================================
+    // 5. ASSEMBLE TEMPLE, APPLY SHADOWS & TOON OUTLINES
+    // =========================================================================
+    templeRoot.add(createForecourt());
+    outerWallGroup = createMahaPrakaram();
+    templeRoot.add(outerWallGroup);
+    templeRoot.add(createMahaDwaram());
+    templeRoot.add(createCourtyardAndMandapams());
+    templeRoot.add(createVendiVakili());
+    templeRoot.add(createAnandaNilayam());
+    templeRoot.add(createCirclingPigeons());
+    addDetailing();
+
+    // Finalize shadows & optional crisp toon outlines
+    const baseMeshes = [];
+    templeRoot.traverse((obj) => {
+      if (obj.isMesh && !obj.userData.isOutline) {
+        obj.castShadow = true;
+        obj.receiveShadow = true;
+        baseMeshes.push(obj);
+      }
+    });
+    baseMeshes.forEach((m) => {
+      if (m.userData.noOutline) return;
+      const out = new THREE.Mesh(m.geometry, outlineMat);
+      out.userData.isOutline = true;
+      out.scale.setScalar(1.028);
+      m.add(out);
+    });
+    document.getElementById('mesh-counter').textContent = `${baseMeshes.length} meshes`;
+
+    // =========================================================================
+    // 6. INTERACTIVE CAMERA PRESETS, 4-SIDE VIEW & LIGHTING MODES
+    // =========================================================================
+    let quadView = false;
+    let autoSpin = false;
+    let outlinesOn = true;
+    let outerWallHidden = false;
+    let lightModeIdx = 0; // 0: Daylight, 1: Golden Hour, 2: Evening Darshan
+
+    const camPresets = {
+      hero:       { pos: [24, 17, 29],    look: [0, 4.5, 1.5] },
+      front:      { pos: [0, 8.5, 34],    look: [0, 5.2, 2.0] },
+      back:       { pos: [0, 10, -32],    look: [0, 5.2, -2.0] },
+      left:       { pos: [-34, 10, 0],    look: [0, 5.0, 0] },
+      right:      { pos: [34, 10, 0],     look: [0, 5.0, 0] },
+      top:        { pos: [0, 42, 4],      look: [0, 2.0, 0.5] },
+      ananda:     { pos: [9.5, 11.2, 4.2], look: [0, 6.8, -5.0] },
+      mahadwaram: { pos: [7.5, 7.2, 22.5], look: [0, 5.8, 10.5] },
+      courtyard:  { pos: [8.8, 6.8, 9.5], look: [0, 3.8, 1.5] }
+    };
+
+    const camLerp = { active: false, pos: new THREE.Vector3(), look: new THREE.Vector3() };
+
+    function goToPreset(key) {
+      if (!storyHud.hidden) stopStory();
+      if (quadView) toggleQuadView();
+      const p = camPresets[key] || camPresets.hero;
+      camLerp.pos.set(...p.pos);
+      camLerp.look.set(...p.look);
+      camLerp.active = true;
+
+      document.querySelectorAll('.cam-btn').forEach((btn) => {
+        const act = btn.dataset.cam === key;
+        btn.className = act
+          ? 'cam-btn whitespace-nowrap px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-amber-400 text-slate-900 transition'
+          : 'cam-btn whitespace-nowrap px-2 py-1 rounded-xl text-[11px] font-semibold text-white/90 hover:bg-white/15 transition';
+      });
+    }
+
+    document.querySelectorAll('.cam-btn').forEach((btn) => {
+      btn.addEventListener('click', () => goToPreset(btn.dataset.cam));
+    });
+
+    // 4-Side Turnaround Toggle
+    const btnQuad = document.getElementById('btn-quad');
+    const quadOverlay = document.getElementById('quad-overlay');
+    function toggleQuadView() {
+      if (!storyHud.hidden) stopStory();
+      quadView = !quadView;
+      quadOverlay.classList.toggle('active', quadView);
+      btnQuad.className = quadView
+        ? 'whitespace-nowrap px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-amber-400 text-slate-900 transition'
+        : 'whitespace-nowrap px-2.5 py-1 rounded-xl text-[11px] font-semibold text-white/90 hover:bg-white/15 transition';
+    }
+    btnQuad.addEventListener('click', toggleQuadView);
+
+    // Lighting Mode Switcher (Daylight -> Golden Hour -> Evening Darshan)
+    const btnLight = document.getElementById('btn-light');
+    function applyLightingMode(idx) {
+      lightModeIdx = idx % 3;
+      if (lightModeIdx === 0) {
+        // Daylight
+        sunLight.color.set('#ffe8bc');
+        sunLight.intensity = 2.85;
+        sunLight.position.set(28, 38, 24);
+        hemiLight.color.set('#eef7ff');
+        hemiLight.groundColor.set('#c9b69a');
+        hemiLight.intensity = 1.25;
+        skyUniforms.topColor.value.set('#205cbe');
+        skyUniforms.bottomColor.value.set('#d6ecfa');
+        anandaSpot.intensity = 0;
+        gopuramSpot.intensity = 0;
+        courtyardGlow.intensity = 0;
+        btnLight.textContent = 'Daylight';
+        btnLight.className = 'whitespace-nowrap px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-sky-400/20 text-sky-200 border border-sky-300/30 hover:bg-sky-400/30 transition';
+      } else if (lightModeIdx === 1) {
+        // Golden Hour
+        sunLight.color.set('#ffae52');
+        sunLight.intensity = 3.1;
+        sunLight.position.set(36, 15, 22);
+        hemiLight.color.set('#ffe1b5');
+        hemiLight.groundColor.set('#966f4c');
+        hemiLight.intensity = 1.05;
+        skyUniforms.topColor.value.set('#3c4f8f');
+        skyUniforms.bottomColor.value.set('#ffd199');
+        anandaSpot.intensity = 14;
+        gopuramSpot.intensity = 10;
+        courtyardGlow.intensity = 8;
+        btnLight.textContent = 'Golden Hour';
+        btnLight.className = 'whitespace-nowrap px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-amber-400 text-slate-900 transition';
+      } else {
+        // Evening Darshan
+        sunLight.color.set('#7aa0e6');
+        sunLight.intensity = 0.65;
+        sunLight.position.set(-22, 24, -18);
+        hemiLight.color.set('#2e3d6b');
+        hemiLight.groundColor.set('#221814');
+        hemiLight.intensity = 0.65;
+        skyUniforms.topColor.value.set('#0b1126');
+        skyUniforms.bottomColor.value.set('#27325e');
+        anandaSpot.intensity = 52;
+        gopuramSpot.intensity = 42;
+        courtyardGlow.intensity = 34;
+        btnLight.textContent = 'Evening Darshan';
+        btnLight.className = 'whitespace-nowrap px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-indigo-500 text-white transition';
+      }
+    }
+    btnLight.addEventListener('click', () => applyLightingMode(lightModeIdx + 1));
+
+    // Auto-Spin Toggle
+    const btnSpin = document.getElementById('btn-spin');
+    btnSpin.addEventListener('click', () => {
+      autoSpin = !autoSpin;
+      btnSpin.className = autoSpin
+        ? 'whitespace-nowrap px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-amber-400 text-slate-900 transition'
+        : 'whitespace-nowrap px-2.5 py-1 rounded-xl text-[11px] font-semibold text-white/90 hover:bg-white/15 transition';
+    });
+
+    // Toon Outlines Toggle
+    const btnOutline = document.getElementById('btn-outline');
+    btnOutline.addEventListener('click', () => {
+      outlinesOn = !outlinesOn;
+      templeRoot.traverse((o) => {
+        if (o.userData.isOutline) o.visible = outlinesOn;
+      });
+      btnOutline.textContent = outlinesOn ? 'Outlines: ON' : 'Outlines: OFF';
+      btnOutline.className = outlinesOn
+        ? 'whitespace-nowrap px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-emerald-400/20 text-emerald-200 border border-emerald-300/30 hover:bg-emerald-400/30 transition'
+        : 'whitespace-nowrap px-2.5 py-1 rounded-xl text-[11px] font-semibold text-white/80 hover:bg-white/15 transition';
+    });
+
+    // Hide Outer Wall Cutaway Toggle
+    const btnWall = document.getElementById('btn-wall');
+    btnWall.addEventListener('click', () => {
+      outerWallHidden = !outerWallHidden;
+      outerWallGroup.visible = !outerWallHidden;
+      btnWall.textContent = outerWallHidden ? 'Show Outer Wall' : 'Hide Outer Wall';
+      btnWall.className = outerWallHidden
+        ? 'whitespace-nowrap px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-rose-400 text-slate-900 transition'
+        : 'whitespace-nowrap px-2.5 py-1 rounded-xl text-[11px] font-semibold text-white/90 hover:bg-white/15 transition';
+    });
+
+    controls.addEventListener('start', () => { camLerp.active = false; });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+
+    // STORY: The devotee's small wish. Characters are actual 2D cast drawings on
+    // transparent planes in the 3D world, so they occlude naturally behind props.
+    // All blocking is on the plaza: |x| <= 3.3, 13.7 <= z <= 18.8.
+    const ST = { duration: 20, time: 0, playing: false, lastShot: -1 };
+    const storyHud = document.getElementById('story-hud');
+    const storyCaption = document.getElementById('story-caption');
+    const storyTranslation = document.getElementById('story-translation');
+    const storySeek = document.getElementById('story-seek');
+    const storyPlay = document.getElementById('story-play');
+    const storyButton = document.getElementById('btn-story');
+    const storyVignette = document.getElementById('story-vignette');
+    const storyCut = document.getElementById('story-cut');
+    const storyLegend = document.getElementById('legend-hud');
+    const storyCast = [];
+    function makeStoryCharacter(id, outfit, size = 1) {
+      const canvas = document.createElement('canvas'); canvas.width = 768; canvas.height = 1024;
+      const ctx = canvas.getContext('2d');
+      const tex = new THREE.CanvasTexture(canvas); tex.colorSpace = THREE.SRGBColorSpace;
+      tex.minFilter = THREE.LinearFilter; tex.magFilter = THREE.LinearFilter;
+      const material = new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.025,
+        depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
+      const sprite = new THREE.Mesh(new THREE.PlaneGeometry(1.55 * size, 2.6 * size), material);
+      sprite.position.y = 1.235 * size + 0.6;
+      sprite.visible = false; sprite.renderOrder = 6;
+      templeRoot.add(sprite);
+      const entry = { id, person: wear(id, outfit), canvas, ctx, tex, sprite, size };
+      storyCast.push(entry); return entry;
+    }
+    const maniStory = makeStoryCharacter('mani', 'festival_m');
+    const pushpaStory = makeStoryCharacter('pushpa', 'festival_f');
+    const bujjiStory = makeStoryCharacter('bujji', 'school_girl', 0.75);
+    const priestStory = makeStoryCharacter('sharma', 'priest');
+    // The camera is always outside the front wall (z >= 21.8), above the
+    // ground and never near the gate structure. Cuts switch between wide views.
+    const storyShots = [
+      { start: 0, end: 4.6, name: '01 · ARRIVAL', te: 'బుజ్జి ఒక్క చిన్న కోరికతో గుడికి వచ్చింది.', en: 'Bujji came to the temple with one small wish.',
+        from: [10, 10, 29], to: [8.4, 10.4, 27.4], aim: [0, 4.8, 6.0], fov: 46 },
+      { start: 4.6, end: 9.0, name: '02 · THE QUESTION', te: '“దేవుడికి నా కోరిక ఎలా తెలుస్తుంది?”', en: '“How will God hear my wish?”',
+        from: [-9.0, 9.0, 25.5], to: [-8.0, 9.3, 25.0], aim: [0.1, 2.7, 13.1], fov: 49 },
+      { start: 9.0, end: 14.4, name: '03 · A SMALL LIGHT', te: 'పూజారి దీపం చూపించాడు. బుజ్జి కళ్లు వెలిగాయి.', en: 'The priest showed her a lamp. Her eyes lit up.',
+        from: [7.7, 8.0, 23.8], to: [7.3, 8.2, 23.4], aim: [0.4, 2.3, 14.3], fov: 52 },
+      { start: 14.4, end: 20.0, name: '04 · THE WISH', te: '“మా ఇంట్లో అందరూ నవ్వుతూ ఉండాలి.”', en: '“I wish for everyone at home to be happy.”',
+        from: [0, 10.2, 28], to: [1.3, 10.8, 29], aim: [0, 4.9, 7.2], fov: 46 }
+    ];
+    function storyPose(entry, t) {
+      let x, z, action, phase = t;
+      if (entry.id === 'mani') {
+        x = -1.5; z = t < 4.5 ? 18.6 - 0.42*t : 16.7;
+        action = t < 4.5 ? 'walk' : t < 9 ? 'idle' : 'namaste';
+      } else if (entry.id === 'pushpa') {
+        x = 1.4; z = t < 4.5 ? 18.8 - 0.42*t : 16.9;
+        action = t < 4.5 ? 'walk' : t < 14.4 ? 'idle' : 'namaste';
+      } else if (entry.id === 'bujji') {
+        x = -0.2; z = t < 4.5 ? 18.2 - 0.42*t : 16.3;
+        action = t < 4.5 ? 'walk' : t < 9 ? 'think' : t < 14.4 ? 'wave' : 'namaste';
+      } else {
+        x = 3.0; z = 15.8; action = t < 4.6 ? 'idle' : t < 9 ? 'point' : 'namaste';
+      }
+      if (action === 'namaste') phase = Math.max(1, t - (entry.id === 'pushpa' ? 14.4 : 9));
+      return { x, z, pose: ACTIONS[action](phase) };
+    }
+    function updateStory(t) {
+      const shotIndex = storyShots.findIndex(s => t >= s.start && t < s.end);
+      const idx = shotIndex === -1 ? storyShots.length-1 : shotIndex;
+      const shot = storyShots[idx];
+      const u = Math.min(1, Math.max(0, (t-shot.start)/(shot.end-shot.start)));
+      const motion = u*u*(3-2*u);
+      camera.position.set(...shot.from).lerp(new THREE.Vector3(...shot.to), motion);
+      camera.fov = shot.fov; camera.updateProjectionMatrix();
+      controls.target.set(...shot.aim); camera.lookAt(controls.target);
+      // Three frame black dissolve limited to the cut. No camera interpolation through solids.
+      const cutAge = t-shot.start;
+      storyCut.style.opacity = idx > 0 && cutAge < .20 ? String(Math.max(0, 0.75 - cutAge*3.75)) : '0';
+      if (ST.lastShot !== idx) {
+        ST.lastShot = idx; document.getElementById('story-kicker').textContent = shot.name;
+        storyCaption.textContent = shot.te; storyTranslation.textContent = shot.en;
+      }
+      for (const c of storyCast) {
+        c.sprite.visible = true;
+        const q = storyPose(c, t); c.sprite.position.x = q.x; c.sprite.position.z = q.z;
+        // Keep the illustrated card facing the camera while retaining its real 3D depth.
+        c.sprite.quaternion.copy(camera.quaternion);
+        c.ctx.clearRect(0, 0, 768, 1024);
+        c.ctx.save(); c.ctx.translate(384, 998); c.ctx.scale(.39, .39);
+        drawMani(c.ctx, c.person, q.pose, t, {ground: false}); c.ctx.restore();
+        c.tex.needsUpdate = true;
+      }
+      storySeek.value = String(t); document.getElementById('story-time').textContent = `0:${String(Math.floor(t)).padStart(2,'0')}`;
+    }
+    function stopStory() {
+      ST.playing = false; ST.time = 0; ST.lastShot = -1;
+      storyHud.hidden = true; storyVignette.hidden = true; storyLegend.hidden = false;
+      storyCast.forEach(c => c.sprite.visible = false);
+      storyCut.style.opacity = '0'; storyButton.textContent = '▶ Play Story';
+      camera.fov = 40; camera.updateProjectionMatrix(); controls.enabled = true;
+      controls.target.set(0, 4.5, 1.5); camera.position.set(24, 17, 29); camera.lookAt(controls.target);
+    }
+    function startStory() {
+      if (quadView) toggleQuadView();
+      autoSpin = false; templeRoot.rotation.y = 0; camLerp.active = false;
+      ST.time = 0; ST.playing = true; ST.lastShot = -1;
+      controls.enabled = false; storyHud.hidden = false; storyVignette.hidden = false; storyLegend.hidden = true;
+      storyPlay.textContent = 'Pause'; storyButton.textContent = '✕ Exit Story'; updateStory(0);
+    }
+    storyButton.addEventListener('click', () => storyHud.hidden ? startStory() : stopStory());
+    storyPlay.addEventListener('click', () => { ST.playing = !ST.playing; if (ST.time >= ST.duration) { ST.time = 0; ST.playing = true; }
+      storyPlay.textContent = ST.playing ? 'Pause' : ST.time >= ST.duration ? 'Replay' : 'Play'; });
+    window.storyFrameAt = (time) => {
+      if (storyHud.hidden) startStory();
+      ST.playing = false; ST.time = Math.min(19.999, Math.max(0, time));
+      updateStory(ST.time); renderer.render(scene, camera);
+      return {caption: storyCaption.textContent, shot: ST.lastShot};
+    };
+    storySeek.addEventListener('input', () => { ST.time = Math.min(19.999, Number(storySeek.value)); updateStory(ST.time); });
+
+    // =========================================================================
+    // 7. ANIMATION LOOP
+    // =========================================================================
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.getElapsedTime();
+
+      if (!storyHud.hidden) {
+        if (ST.playing) {
+          ST.time = Math.min(ST.duration, ST.time + dt);
+          if (ST.time >= ST.duration) { ST.playing = false; storyPlay.textContent = 'Replay'; }
+        }
+        updateStory(Math.min(19.999, ST.time));
+      }
+      // Drift Clouds
+      cloudGroup.rotation.y = t * 0.01;
+
+      // Auto-Spin Temple
+      if (autoSpin && storyHud.hidden) {
+        templeRoot.rotation.y += dt * 0.22;
+      }
+
+      // Flickering Deepam Flames
+      for (let i = 0; i < animatedFlames.length; i++) {
+        const f = animatedFlames[i];
+        const flicker = 0.85 + Math.sin(t * 11 + f.phase) * 0.18 + Math.cos(t * 17 + f.phase) * 0.1;
+        f.mesh.scale.set(0.9 + (flicker - 0.85) * 0.3, flicker, 0.9 + (flicker - 0.85) * 0.3);
+        f.mesh.position.y = f.baseY + (flicker - 1.0) * 0.04;
+      }
+
+      // Fluttering Saffron Flags
+      for (let i = 0; i < animatedFlags.length; i++) {
+        const fl = animatedFlags[i];
+        fl.mesh.rotation.y = Math.sin(t * 4.2 + fl.phase) * 0.18;
+      }
+
+      // Swaying Marigold Toranam
+      for (let i = 0; i < animatedGarlands.length; i++) {
+        animatedGarlands[i].rotation.x = Math.sin(t * 2.2) * 0.04;
+      }
+
+      // Ananda Nilayam Summit Sun-Glint
+      if (anandaGlintMesh) {
+        anandaGlintMesh.rotation.y = t * 1.4;
+        anandaGlintMesh.rotation.x = t * 0.7;
+        const pulse = 0.85 + Math.sin(t * 3.2) * 0.25;
+        anandaGlintMesh.scale.setScalar(pulse);
+      }
+
+      // Circling Stylized White Pigeons
+      for (let i = 0; i < animatedPigeons.length; i++) {
+        const p = animatedPigeons[i];
+        const a = t * p.speed + p.phase;
+        const nx = Math.cos(a) * p.radius;
+        const nz = Math.sin(a) * p.radius;
+        p.group.position.set(nx, p.height + Math.sin(t * 1.8 + p.phase) * 0.45, nz);
+        p.group.rotation.y = -a;
+        const flap = Math.sin(t * 13 + p.phase * 3) * 0.55;
+        p.wingL.rotation.z = flap;
+        p.wingR.rotation.z = -flap;
+      }
+
+      updaters.forEach((u) => u(t, dt));
+
+      // Smooth Camera Preset Transition
+      if (camLerp.active && !quadView && storyHud.hidden) {
+        camera.position.lerp(camLerp.pos, 0.085);
+        controls.target.lerp(camLerp.look, 0.085);
+        if (camera.position.distanceTo(camLerp.pos) < 0.05) camLerp.active = false;
+      }
+
+      if (storyHud.hidden) controls.update();
+
+      // Render Fullscreen or 4-Side Turnaround
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      if (quadView) {
+        const hw = Math.floor(w / 2);
+        const hh = Math.floor(h / 2);
+        const views = [
+          { cam: quadCameras[0], x: 0,  y: hh, pos: [0, 9.5, 34] },   // FRONT
+          { cam: quadCameras[1], x: hw, y: hh, pos: [34, 9.5, 0] },   // RIGHT
+          { cam: quadCameras[2], x: 0,  y: 0,  pos: [0, 9.5, -34] },  // BACK
+          { cam: quadCameras[3], x: hw, y: 0,  pos: [-34, 9.5, 0] }   // LEFT
+        ];
+        renderer.setScissorTest(true);
+        views.forEach((v) => {
+          v.cam.aspect = hw / hh;
+          v.cam.updateProjectionMatrix();
+          v.cam.position.set(...v.pos);
+          v.cam.lookAt(0, 5.0, 0);
+          renderer.setViewport(v.x, v.y, hw, hh);
+          renderer.setScissor(v.x, v.y, hw, hh);
+          renderer.render(scene, v.cam);
+        });
+        renderer.setScissorTest(false);
+      } else {
+        renderer.setScissorTest(false);
+        renderer.setViewport(0, 0, w, h);
+        renderer.render(scene, camera);
+      }
+    }
+
+    window.onload = () => {
+      document.fonts.ready.then(() => {
+        animate();
+      });
+    };
+  </script>
+</body>
+</html>
