@@ -1,5 +1,6 @@
 import {drawMani,wear,act} from './mani/nandu/index.js';
 let CAM;
+import {thin,pair,forest} from './lod.js';
 function person(T,world,who,outfit,h){const cv=document.createElement('canvas');cv.width=900;cv.height=1100;const c=cv.getContext('2d'),tex=new T.CanvasTexture(cv);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=8;
  const g=new T.Group(),s=h/(2400*.36/1100*1);const H=1100/(2400*.38)*h,W=H*900/1100;
  const m=new T.Mesh(new T.PlaneGeometry(W,H),new T.MeshBasicMaterial({map:tex,transparent:true,alphaTest:.05,toneMapped:false,color:'#eee6dc'}));m.position.y=H/2-H*(50/1100);g.add(m);
@@ -18,7 +19,7 @@ export async function build(LIB,world,O){const T=LIB.T,used=[],list=[],ppl=[],ca
  /* place only where nothing else stands; slide along the street to find room */
  function put(code,x,z,deg=0,y=0,{set={},lite=false,variant=0,size=1,gap=.25,slide=4,box}={}){const q=get(code,set,lite,variant);
   for(let d=0;d<=slide;d+=.5)for(const sg of d?[1,-1]:[1]){const px=x+d*sg,r=box?[px-box[0],px+box[0],z-box[1],z+box[1]]:rect(q.b,px,z,deg,size);if(!free(r,gap))continue;
-   let g;if(/^AN/.test(code)){g=LIB.make(code,set).group}else g=q.a.group.clone();if(q.a.riders){const R=q.a.riders.filter(r=>r.sit),crew=[['mani'],['satish'],['sharma'],['vicky'],['nanna'],['rangarao']];R.slice(0,4).forEach((r,i)=>{const w=crew[(list.length+i)%6],d=driver(T,w[0],w[1],Math.max(.55,(r.s||.66)*1.12));d.position.set(r.x,r.y,r.z);g.add(d)})}g.position.set(px,y,z);g.rotation.y=deg*Math.PI/180;g.scale.setScalar(size);world.add(g);if(q.a.wheels?.length&&drive){const idx=q.a.wheels.map(w=>[q.a.group.children.indexOf(w.g),w.r||.3]).filter(v=>v[0]>=0);drive.push({g,x:px,dir:deg?-1:1,w:idx.map(([i,r])=>({o:g.children[i],q:g.children[i].quaternion.clone(),r}))})}const core=/^TR-00[1-8]$/.test(code)?[px-.6,px+.6,z-.6,z+.6]:r;used.push(core);list.push([code,core]);return true}
+   let g;if(/^AN/.test(code)){g=LIB.make(code,set).group}else if(O.lod&&/^TR-00[1-8]$/.test(code)){const k='thin'+code+variant;cache[k]=cache[k]||thin(T,q.a.group,6);g=pair(T,q.a.group.clone(),cache[k].clone(),45)}else if(O.lod&&/^(HS|HC|AP|PB|CT)-/.test(code)&&!/^CT-00[36]$/.test(code)){const full=get(code,set,false,variant),light=get(code,set,true,variant),b=full.b,rad=Math.max(b.max[0]-b.min[0],b.max[2]-b.min[2],b.max[1]-b.min[1])/2;g=pair(T,full.a.group.clone(),light.a.group.clone(),Math.max(60,rad*7))}else g=q.a.group.clone();if(q.a.riders){const R=q.a.riders.filter(r=>r.sit),crew=[['mani'],['satish'],['sharma'],['vicky'],['nanna'],['rangarao']];R.slice(0,4).forEach((r,i)=>{const w=crew[(list.length+i)%6],d=driver(T,w[0],w[1],Math.max(.55,(r.s||.66)*1.12));d.position.set(r.x,r.y,r.z);g.add(d)})}g.position.set(px,y,z);g.rotation.y=deg*Math.PI/180;g.scale.setScalar(size);world.add(g);if(q.a.wheels?.length&&drive){const idx=q.a.wheels.map(w=>[q.a.group.children.indexOf(w.g),w.r||.3]).filter(v=>v[0]>=0);drive.push({g,x:px,dir:deg?-1:1,w:idx.map(([i,r])=>({o:g.children[i],q:g.children[i].quaternion.clone(),r}))})}const core=/^TR-00[1-8]$/.test(code)?[px-.6,px+.6,z-.6,z+.6]:r;used.push(core);list.push([code,core]);return true}
   return false}
  plane('#6f8f4a',0,0,1600,1600,.05);
  for(let x=-252;x<=180;x+=12){const a=get('RD-003',{},false).a.group.clone();a.position.set(x,0,0);world.add(a)}
@@ -58,8 +59,8 @@ export async function build(LIB,world,O){const T=LIB.T,used=[],list=[],ppl=[],ca
  const far=['HC-001','HS-004','HC-003','PB-001','AP-001','HS-003','HC-004','CT-001','PB-005','HC-006','AP-002','PB-006','HS-005','CT-002','AP-003','PB-007'];
  let j=0;for(const z of O.top?[-52,-68,-82,-98,-112,-132,-156,52,68,82,98,112,132,156]:[-52,52]){for(let x=-236;x<=250;x+=13){const c=far[(j*5+Math.floor(j/7))%far.length];j++;put(c,x,z,z<0?0:180,.05,{lite:true,gap:.6,slide:5})}}
  const ts=[];for(const z of O.top?[-40,-60,-90,-105,-122,-145,-175,40,60,90,105,122,145,175]:[-42,42])for(let x=-240;x<=250;x+=9){const r=[x-2,x+2,z-2,z+2];if(free(r,0))ts.push([x,0,z,x*13,.7])}
- LIB.crowd('TR-007',world,ts);
- for(const[x,z,c]of[[230,-90,'NT-006'],[250,60,'NT-005'],[180,-190,'NT-005'],[190,180,'NT-006'],[-40,-230,'NT-005'],[30,240,'NT-004']]){const a=LIB.make(c);LIB.place(a,world,x,0,z,0)}
+ if(O.lod){const t=LIB.make('TR-007').group;forest(T,world,ts,t,thin(T,t,4),70)}else LIB.crowd('TR-007',world,ts);
+ for(const[x,z,c]of[[230,-90,'NT-006'],[250,60,'NT-005'],[180,-190,'NT-005'],[190,180,'NT-006'],[-40,-230,'NT-005'],[30,240,'NT-004']]){if(O.lod){const h=LIB.make(c).group,L=pair(T,h,thin(T,h,8),150);L.position.set(x,0,z);world.add(L)}else{const a=LIB.make(c);LIB.place(a,world,x,0,z,0)}}
  /* report */
  let bad=[];for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length;j++){const[a,r]=list[i],[b,u]=list[j];if(r[0]<u[1]-.01&&r[1]>u[0]+.01&&r[2]<u[3]-.01&&r[3]>u[2]+.01)bad.push(a+' x '+b)}
  console.error('REPORT placed '+list.length+' overlaps '+bad.length+' '+bad.slice(0,10).join(' | '));
