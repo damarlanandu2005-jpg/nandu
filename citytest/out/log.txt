@@ -1,0 +1,12 @@
+LOG REPORT placed 406 overlaps 0 
+frame 20 seconds 196.846 triangles_M 99.683974
+done before 20
+LOG REPORT placed 406 overlaps 0 
+frame 175 seconds 166.511 triangles_M 84.055291
+done before 175
+LOG REPORT placed 406 overlaps 0 
+frame 20 seconds 56.885 triangles_M 28.156004
+done after 20
+LOG REPORT placed 406 overlaps 0 
+frame 175 seconds 153.161 triangles_M 47.331454
+done after 175
