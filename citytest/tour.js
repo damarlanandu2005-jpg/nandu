@@ -3,7 +3,7 @@ import {build as city,person,driver,setCam} from './city.js';
 const ease=u=>{u=Math.min(1,Math.max(0,u));return u*u*(3-2*u)},mix=(a,b,u)=>a.map((v,i)=>v+(b[i]-v)*u);
 const bez=(K,u)=>{const v=1-u;return[0,1,2].map(i=>v*v*v*K[0][i]+3*v*v*u*K[1][i]+3*v*u*u*K[2][i]+u*u*u*K[3][i])};
 const PARTS=['01_roads','02_vehicles','03_small_things','04_houses','05_city','06_metro','07_nature','08_animals'];
-function ground(T,world,col='#7d9a55'){const m=new T.Mesh(new T.PlaneGeometry(900,900),new T.MeshStandardMaterial({color:col,roughness:.95}));m.rotation.x=-Math.PI/2;m.receiveShadow=true;world.add(m)}
+function ground(T,world,col='#7d9a55'){const m=new T.Mesh(new T.PlaneGeometry(900,900),new T.MeshStandardMaterial({color:col,roughness:.95}));m.rotation.x=-Math.PI/2;m.position.y=.035;m.receiveShadow=true;world.add(m)}
 function box(T,world,col,x,y,z,w,h,d){const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial({color:col,roughness:.85}));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;world.add(m);return m}
 function put(LIB,world,code,x,y,z,deg=0,set={},size=1){const a=LIB.make(code,set);LIB.place(a,world,x,y,z,deg,size);return a}
 function man(T,world,who,outfit,x,z,h=1.75,y=0){const p=person(T,world,who,outfit,h);p.g.position.set(x,y,z);return p}
@@ -53,7 +53,7 @@ export const scenes={
      const who=[['raju','worker'],['mani','worker'],['satish','worker'],['chintu','worker']][i%4];const p=man(T,w,who[0],who[1],cx+(i%2?1.4:-.6),1.9,1.7,.06);P.push([p,['carry','talk','point','thumbsup'][i%4]]);
      put(LIB,w,i%2?'ST-100':'ST-050',cx+(i%2?-.8:1.2),.06,2.3,i*40);x+=wd+2.6});
    scenes.garage.end=x;return t=>{C.forEach((c,i)=>open(c,ease((t-.5-i*.55)/.6)));P.forEach(([p,a],i)=>p.pose(a,t+i*.3))}},
-  camera:t=>{const e=(scenes.garage.end||40)-4,x=-20+(e+20)*ease(t/7.8),near=Math.sin(Math.PI*Math.min(1,Math.max(0,(t-3)/2.2)));return[[x-5+near*2,3.6-near*1.4,11.5-near*4.2],[x+1,1,-.6],46]}},
+  camera:t=>{const e=(scenes.garage.end||40)-17,x=-20+(e+20)*ease(t/7.8),near=Math.sin(Math.PI*Math.min(1,Math.max(0,(t-3)/2.2)));return[[x-5+near*2,3.6-near*1.4,11.5-near*4.2],[x+1,1,-.6],46]}},
  slides:{dur:5.7,vo:[29.9,35.3],shadow:{at:[0,0,0],half:5},
   async build(LIB,w){const T=LIB.T;ground(T,w,'#8fa05a');backdrop(LIB,w,-18,-18,18);const L=[['ST-013',1],['ST-014',1],['ST-015',1],['AN-001',0],['AN-007',0],['AN-004',0],['AN-003',0],['ST-016',1],['AN-002',0],['ST-003',1]];
    const t0=box(T,w,'#7a4a2a',0,.72,0,1.3,.07,.9);const G=L.map(([c,food])=>{const a=LIB.make(c),b=LIB.measure(a),g=new T.Group(),s=food?.75/Math.max(.05,b.max[0]-b.min[0],b.max[2]-b.min[2]):1;a.group.position.set(-(b.min[0]+b.max[0])/2*s,(food?.76:0)-b.min[1]*s,-(b.min[2]+b.max[2])/2*s);a.group.scale.setScalar(s);g.add(a.group);w.add(g);g.userData={food,h:(b.max[1]-b.min[1])*s,r:Math.max(b.max[0]-b.min[0],b.max[2]-b.min[2])*s};return g});scenes.slides.G=G;
