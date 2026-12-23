@@ -57,7 +57,7 @@ jobs:
           cat got/log_*.txt | grep -E "TIMING|ERR|Error|built" > citytest/out/tour/log_$GITHUB_RUN_ID.txt || true
           for d in got/frames/*/; do s=$(basename $d)
             echo "$s $(ls $d | wc -l)" >> citytest/out/tour/count_$GITHUB_RUN_ID.txt
-            ffmpeg -loglevel error -framerate 24 -pattern_type glob -i "$d*.jpg" -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p citytest/out/tour/$s.mp4
+            ffmpeg -y -loglevel error -framerate 24 -pattern_type glob -i "$d*.jpg" -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p citytest/out/tour/$s.mp4
           done
           git config user.name "github-actions" && git config user.email "actions@github.com"
           git add -A -f citytest/out && git commit -qm "tour scenes" && git pull -q --rebase && git push
