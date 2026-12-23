@@ -1,0 +1,33 @@
+# One full-quality still of the packed street and one top view. Result is committed to citytest/out on this branch.
+name: citytest
+on:
+  push:
+    branches: ["render-citytest"]
+    paths: ["citytest/*.js", ".github/workflows/citytest.yml"]
+permissions:
+  contents: write
+jobs:
+  still:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Libraries
+        working-directory: citytest
+        run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+      - name: Render
+        working-directory: citytest
+        run: |
+          mkdir -p out
+          free -g > out/memory.txt
+          for s in full_st tp; do
+            start=$(date +%s)
+            DIR=$PWD/out/$s LO=0 HI=1 node tools/film5.mjs $s.js $s.mp4 > out/$s.log 2>&1 && echo ok >> out/$s.log || echo FAILED >> out/$s.log
+            echo "seconds $(( $(date +%s) - start ))" >> out/$s.log
+          done
+      - name: Save the result
+        run: |
+          git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add -f citytest/out && git commit -qm "citytest result" && git push
