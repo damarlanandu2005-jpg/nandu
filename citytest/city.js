@@ -29,7 +29,7 @@ export async function build(LIB,world,O){const T=LIB.T,used=[],list=[],ppl=[],ca
  for(const[s,off,end]of[[-1,0,50],[1,5,84]]){let x=-58,i=off;while(x<end){const[c,set]=kinds[i++%kinds.length],lite=!(O.full&&x<O.full),q=get(c,set,lite),b=q.b,deg=s<0?0:180,w=b.max[0]-b.min[0];
    const px=s<0?x-b.min[0]:x+b.max[0],pz=s<0?-11-b.max[2]:11+b.max[2];put(c,px,pz,deg,.1,{set,lite,slide:2,gap:.05});x+=w+.6}}
  /* poles at the kerb, then stalls, trees, small things, each in its own strip */
- for(let x=-100;x<=80;x+=25.2)for(const s of[-1,1])put('PL-006',x,s*4.45,0,.2,{box:[.35,.35],gap:0,slide:0});
+ for(let x=-100;x<=80;x+=25)for(const s of[-1,1])put('PL-006',x,s*4.45,0,.2,{box:[.35,.35],gap:0,slide:0});
  for(const[c,x,z,d]of[['CT-003',-14,-9,0],['VH-058',-4,-9.6,0],['CT-003',17,9,180],['VH-040',6,9.6,180],['VH-059',31,-9.6,0],['CT-006',27,9.2,180],['CT-003',40,-9,0]])put(c,x,z,d,.2);
  const trees=['TR-001','TR-002','TR-003','TR-004','TR-005','TR-007','TR-008','TR-006'];
  let n=0;for(let x=-44;x<80;x+=8.5)for(const s of[-1,1]){const c=trees[(n*3+1)%8],q=get(c,{},false,n%2),rad=Math.max(-q.b.min[0],q.b.max[0],-q.b.min[2],q.b.max[2]),size=Math.min(1,2.55/rad);put(c,x+(s>0?4:0),s*7.95,n*47,.2,{variant:n%2,size,box:[2.55,2.55],gap:.1});n++}
@@ -37,14 +37,14 @@ export async function build(LIB,world,O){const T=LIB.T,used=[],list=[],ppl=[],ca
  for(const[c,x,z,d]of[['VH-006',-9,-9.8,0],['VH-052',1,9.8,180],['VH-009',9,-9.8,0],['VH-044',13,9.8,180],['VH-060',22,-9.8,0],['VH-012',-18,9.6,180],['VH-002',23,9.6,180],['CT-003',52,9,180],['CT-003',5,-9,0]])put(c,x,z,d,.2,{gap:.15,slide:6});
  let k=0;for(let x=-40;x<72;x+=1.7)for(const s of[-1,1]){put(small[(k*5)%small.length],x+(k%3)*.4,s*10.25,s<0?0:180,.2,{slide:1,gap:.15});k++}
  /* traffic: keeps left (+x on the -z side), each in its lane with space between */
- for(const[c,x]of[['VH-002',-17],['VH-009',-10],['VH-053',-3],['VH-003',13],['VH-010',27],['VH-052',35],['VH-013',47],['VH-038',60]])put(c,x,-1.85,0,.1,{gap:.1,slide:0});
- for(const[c,x]of[['VH-061',-9],['VH-056',-1],['VH-054',7],['VH-007',21],['VH-035',30],['VH-051',43],['VH-047',57]])put(c,x,1.85,180,.1,{gap:.1,slide:0});
+ for(const[c,x]of[['VH-002',-17],['VH-053',-3],['VH-003',13],['VH-010',27],['VH-013',47],['VH-038',60]])put(c,x,-1.7,0,.1,{gap:.1,slide:0});
+ for(const[c,x]of[['VH-061',-9],['VH-054',7],['VH-007',21],['VH-051',43],['VH-047',57]])put(c,x,1.7,180,.1,{gap:.1,slide:0});
  put('AN-001',-13,5.6,180,.2,{set:{pose:'walking'}});put('AN-004',-7,-5.5,0,.2);put('AN-003',9,-5.5,0,.2);put('AN-007',1,9.4,60,.2);
  /* people: on the footpath only, one clear spot each */
  const who=[['vijay'],['pushpa'],['amma'],['babai','tea_master'],['mani'],['sharma'],['nanna'],['satish'],['rangarao'],['bujji'],['vicky'],['pushpa','festival_f'],['vijay','worker'],['nanna','police']];
  const acts=['wave','idle','talk','carry','laugh','namaste','hips','phone','drink','clap'];
- for(let i=0;i<44;i++){const s=i%2?1:-1,x0=-19+i*1.7+(i%5);for(let d=0;d<8;d+=.5){const x=x0+d,z=s*(i%3?6.1:5.5),r=[x-.65,x+.65,z-.3,z+.3];if(free(r,.2)){const w=who[i%who.length],p=person(T,world,w[0],w[1],1.75);p.g.position.set(x,.21,z);used.push(r);list.push(['person '+w[0],r]);ppl.push([p,acts[i%acts.length],.3+i*.37]);break}}}
- {const g=get('AN-006',{},false).a.group.clone();g.position.set(20,13,0);world.add(g)}
+ for(let i=0;i<44;i++){const s=i%2?1:-1,x0=-19+i*1.7+(i%5);for(let d=0;d<8;d+=.5){const x=x0+d,z=s*(i%3?6.1:5.5),r=[x-.65,x+.65,z-.3,z+.3];if(free(r,.55)){const w=who[i%who.length],p=person(T,world,w[0],w[1],1.75);p.g.position.set(x,.21,z);used.push(r);list.push(['person '+w[0],r]);ppl.push([p,acts[i%acts.length],.3+i*.37]);break}}}
+ for(const x of[132,150,168])for(const s of[-1,1])put(x%36?'AP-002':'AP-001',x,s*16,s<0?0:180,.05,{lite:true,gap:.3,slide:8});for(const x of[128,140])put('TR-001',x,0,x,.1,{size:.8,slide:0,gap:0});
  /* the wider city behind (seen small, so the simple versions) */
  const far=['HC-001','HS-004','HC-003','PB-001','AP-001','HS-003','HC-004','CT-001','PB-005','HC-006','AP-002','PB-006','HS-005','CT-002','AP-003','PB-007'];
  let j=0;for(const z of O.top?[-52,-82,-112,52,82,112]:[-52,52]){for(let x=-140;x<=165;x+=14){const c=far[(j*5+Math.floor(j/7))%far.length];j++;put(c,x,z,z<0?0:180,.05,{lite:true,gap:.6,slide:5})}}
