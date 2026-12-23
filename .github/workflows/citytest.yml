@@ -1,4 +1,4 @@
-# Timing test: the same two frames (20 = high view, 175 = street) drawn before and after the light-version change.
+# Timing test: the same two frames (20 = high view, 175 = street) drawn before and after, both on one machine.
 name: citytest
 on:
   push:
@@ -7,13 +7,9 @@ on:
 permissions:
   contents: write
 jobs:
-  frame:
+  both:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        v: [before, after]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,27 +20,16 @@ jobs:
       - name: Render
         working-directory: citytest
         run: |
-          mkdir -p out/${{ matrix.v }}
-          shot=zoom.js; [ ${{ matrix.v }} = after ] && shot=zoom_after.js
-          for f in 20 175; do
-            start=$(date +%s)
-            DIR=$PWD/out/${{ matrix.v }} LO=$f HI=$((f+1)) node tools/film5.mjs $shot x.mp4 2>&1 | tee -a out/${{ matrix.v }}/log.txt
-            echo "frame $f whole run $(( $(date +%s) - start )) seconds" | tee -a out/${{ matrix.v }}/log.txt
+          rm -rf out && mkdir -p out/before out/after
+          for v in before after; do
+            shot=zoom.js; [ $v = after ] && shot=zoom_after.js
+            for f in 20 175; do
+              DIR=$PWD/out/$v LO=$f HI=$((f+1)) node tools/film5.mjs $shot x.mp4 2>&1 | tee -a out/log.txt
+              echo "done $v $f" | tee -a out/log.txt
+            done
           done
-          free -g | tee -a out/${{ matrix.v }}/log.txt
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: "t-${{ matrix.v }}", path: "citytest/out/${{ matrix.v }}", retention-days: 3}
-  save:
-    needs: frame
-    if: always()
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with: {pattern: "t-*", path: got}
       - name: Save
+        if: always()
         run: |
-          mkdir -p citytest/out && cp -r got/t-* citytest/out/
           git config user.name "github-actions" && git config user.email "actions@github.com"
           git add -A -f citytest/out && git commit -qm "timing test result" && git push

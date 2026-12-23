@@ -16,3 +16,7 @@ export function forest(T,world,spots,full,light,at,cell=40){const cells=new Map(
      for(const tm of trees)for(let i=0;i<n;i++){if(o.isInstancedMesh){o.getMatrixAt(i,I);M.multiplyMatrices(o.matrixWorld,I);if(o.instanceColor){o.getColorAt(i,C);m.setColorAt(j,C)}}else M.copy(o.matrixWorld);m.setMatrixAt(j++,I.multiplyMatrices(tm,M))}
      m.castShadow=m.receiveShadow=true;g.add(m)});return g};
   const L=pair(T,level(full),level(light),at);L.position.set(cx,0,cz);world.add(L)}}
+/* a building: full version casting its own shadow when close; full version with a light stand-in for its shadow a bit farther; light version when small on screen */
+export function building(T,full,light,at,shadowAt=35){const L=new T.LOD(),ghost=new T.MeshBasicMaterial({colorWrite:false,depthWrite:false});
+ const mid=new T.Group(),f=full.clone(),proxy=light.clone();f.traverse(o=>{if(o.isMesh)o.castShadow=false});proxy.traverse(o=>{if(o.isMesh){o.material=ghost;o.receiveShadow=false}});proxy.scale.multiplyScalar(.97);mid.add(f,proxy);
+ L.addLevel(full.clone(),0);L.addLevel(mid,shadowAt);L.addLevel(light,at);return L}
