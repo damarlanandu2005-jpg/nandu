@@ -8,7 +8,7 @@ permissions:
   contents: write
 jobs:
   still:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -16,7 +16,7 @@ jobs:
         with: {node-version: 22}
       - name: Libraries
         working-directory: citytest
-        run: npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+        run: npm install --no-audit --no-fund && google-chrome --version
       - name: Render
         working-directory: citytest
         run: |
