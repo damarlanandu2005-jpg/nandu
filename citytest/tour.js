@@ -12,6 +12,7 @@ function backdrop(LIB,world,z=-26,x0=-36,x1=36){const h=['HC-001','HC-003','HS-0
 function wheels(a,dist){if(!a.wheels)return;const T=a.group.constructor;for(const w of a.wheels){w.q0=w.q0||w.g.quaternion.clone();const q=w.q0.clone(),s=Math.sin(-dist/(w.r||.3)/2),c=Math.cos(-dist/(w.r||.3)/2),r=q.clone();r.set(0,0,s,c);w.g.quaternion.copy(q.premultiply(r))}}
 const open=(a,u,f=/door|bonnet|boot|hatch/i)=>{if(a.setOpen)for(const n of a.opens||[])if(f.test(n))a.setOpen(u,n)};
 
+export const CUE=[0,1.1,1.75,2.55,3.33,3.83,4.5,4.8,5.1,5.4],cue=t=>{let i=0;while(i<9&&t>=CUE[i+1])i++;return[i,Math.min(1,(t-CUE[i])/((CUE[i+1]||5.7)-CUE[i]))]};
 export const scenes={
  empty:{dur:3.6,vo:[0,3.03],shadow:{at:[0,0,0],half:14},
   async build(LIB,w){const T=LIB.T;ground(T,w);const m=man(T,w,'mani',undefined,-6,0);
@@ -53,12 +54,12 @@ export const scenes={
      put(LIB,w,i%2?'ST-100':'ST-050',cx+(i%2?-.8:1.2),.06,2.3,i*40);x+=wd+2.6});
    scenes.garage.end=x;return t=>{C.forEach((c,i)=>open(c,ease((t-.5-i*.55)/.6)));P.forEach(([p,a],i)=>p.pose(a,t+i*.3))}},
   camera:t=>{const e=(scenes.garage.end||40)-4,x=-20+(e+20)*ease(t/7.8),near=Math.sin(Math.PI*Math.min(1,Math.max(0,(t-3)/2.2)));return[[x-5+near*2,3.6-near*1.4,11.5-near*4.2],[x+1,1,-.6],46]}},
- slides:{dur:3.0,vo:[35.75,37.7],shadow:{at:[0,0,0],half:5},
-  async build(LIB,w){const T=LIB.T;ground(T,w,'#8fa05a');backdrop(LIB,w,-18,-18,18);const L=[['ST-013',1],['ST-014',1],['ST-015',1],['ST-016',1],['ST-003',1],['AN-001',0],['AN-004',0],['AN-007',0],['AN-003',0],['AN-002',0]];
+ slides:{dur:5.7,vo:[29.9,35.3],shadow:{at:[0,0,0],half:5},
+  async build(LIB,w){const T=LIB.T;ground(T,w,'#8fa05a');backdrop(LIB,w,-18,-18,18);const L=[['ST-013',1],['ST-014',1],['ST-015',1],['AN-001',0],['AN-007',0],['AN-004',0],['AN-003',0],['ST-016',1],['AN-002',0],['ST-003',1]];
    const t0=box(T,w,'#7a4a2a',0,.72,0,1.3,.07,.9);const G=L.map(([c,food])=>{const a=LIB.make(c),b=LIB.measure(a),g=new T.Group(),s=food?.75/Math.max(.05,b.max[0]-b.min[0],b.max[2]-b.min[2]):1;a.group.position.set(-(b.min[0]+b.max[0])/2*s,(food?.76:0)-b.min[1]*s,-(b.min[2]+b.max[2])/2*s);a.group.scale.setScalar(s);g.add(a.group);w.add(g);g.userData={food,h:(b.max[1]-b.min[1])*s,r:Math.max(b.max[0]-b.min[0],b.max[2]-b.min[2])*s};return g});scenes.slides.G=G;
-   return t=>{const i=Math.min(G.length-1,Math.floor(t/.3));G.forEach((g,k)=>g.visible=k===i);t0.visible=!!G[i].userData.food;scenes.slides.i=i;G[i].rotation.y=(t%.3)*1.2-.2}},
-  camera:t=>{const G=scenes.slides.G;if(!G)return[[0,2,4],[0,1,0],40];const d=G[Math.min(G.length-1,Math.floor(t/.3))].userData,f=(t%.3)/.3;if(d.food)return[[0,1.55,1.5-f*.15],[0,.85,0],40];const r=Math.max(d.r,d.h)*2.1+.6;return[[r*.6,d.h*.9+.4,r-f*.2],[0,d.h*.5,0],40]}},
- end:{dur:5.2,vo:[38.0,41.17],city:{full:999,top:true,lod:true},shadow:{at:[5,0,0],half:120,map:4096,near:.6},
+   return t=>{const[i,f]=cue(t);G.forEach((g,k)=>g.visible=k===i);t0.visible=!!G[i].userData.food;G[i].rotation.y=f*.5-.2}},
+  camera:t=>{const G=scenes.slides.G;if(!G)return[[0,2,4],[0,1,0],40];const[i,f]=cue(t),d=G[i].userData;if(d.food)return[[0,1.55,1.5-f*.15],[0,.85,0],40];const r=Math.max(d.r,d.h)*2.1+.6;return[[r*.6,d.h*.9+.4,r-f*.2],[0,d.h*.5,0],40]}},
+ end:{dur:6.2,vo:[35.3,41.17],city:{full:999,top:true,lod:true},shadow:{at:[5,0,0],half:120,map:4096,near:.6},
   camera:t=>{const u=ease(t/4.6);return[bez([[-27,4.6,0],[-60,20,4],[-110,110,90],[-120,200,190]],u),bez([[30,3.4,0],[40,4,0],[30,0,0],[20,0,0]],u),52-6*u]}},
 };
 export const parts=PARTS;
