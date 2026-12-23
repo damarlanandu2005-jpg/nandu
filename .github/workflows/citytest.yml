@@ -1,28 +1,29 @@
-# The zoom shot (180 frames) in 60 parts of 3 frames. GitHub runs 20 at a time. Result goes to citytest/out on this branch.
+# Mani's City tour: every scene in small parts, 20 at a time, then one silent mp4 per scene in citytest/out/tour. Sound is added elsewhere.
 name: citytest
 on:
   push:
     branches: ["render-citytest"]
-    paths: ["citytest/*.js", "citytest/*.mjs", ".github/workflows/citytest.yml"]
+    paths: ["citytest/*.js", "citytest/*.mjs", "citytest/tour_plan.json", ".github/workflows/citytest.yml"]
 permissions:
   contents: write
 jobs:
   plan:
     runs-on: ubuntu-24.04
     outputs:
-      n: ${{ steps.n.outputs.n }}
+      p: ${{ steps.p.outputs.p }}
     steps:
-      - id: n
-        run: echo "n=$(seq 0 59 | jq -cs .)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "p=$(cat citytest/tour_plan.json)" >> "$GITHUB_OUTPUT"
   part:
     needs: plan
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       max-parallel: 20
       matrix:
-        n: ${{ fromJSON(needs.plan.outputs.n) }}
+        include: ${{ fromJSON(needs.plan.outputs.p) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,15 +32,15 @@ jobs:
         working-directory: citytest
         run: |
           npm install --no-audit --no-fund && npm install --no-save --no-audit --no-fund esbuild playwright@1.56.1 three@0.160.0
-          npx esbuild phone_main.js --bundle --format=esm --minify --outfile=bundle.js
-          python3 pack.py
+          npx esbuild tour_main.js --bundle --format=esm --minify --outfile=tour_bundle.js --log-level=error
+          python3 pack_tour.py
       - name: Render
         working-directory: citytest
-        run: DIR=$PWD/frames LO=$(( ${{ matrix.n }} * 3 )) HI=$(( ${{ matrix.n }} * 3 + 3 )) node render.mjs | tee log_${{ matrix.n }}.txt
         shell: bash
+        run: CHROME=/usr/bin/google-chrome DIR=$PWD/frames/${{ matrix.scene }} LO=${{ matrix.lo }} HI=${{ matrix.hi }} node tour.mjs ${{ matrix.scene }} | tee log_${{ matrix.scene }}_${{ matrix.lo }}.txt
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: "part-${{ matrix.n }}", path: "citytest/frames/*.jpg\ncitytest/log_*.txt", retention-days: 3}
+        with: {name: "part-${{ matrix.scene }}-${{ matrix.lo }}", path: "citytest/frames\ncitytest/log_*.txt", retention-days: 5}
   join:
     needs: part
     if: always()
@@ -52,9 +53,11 @@ jobs:
       - name: Join and save
         run: |
           which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
-          rm -rf citytest/out && mkdir -p citytest/out
-          cat got/log_*.txt | grep TIMING > citytest/out/timing.txt || true
-          n=$(ls got/frames/*.jpg | wc -l); echo "frames: $n of 180" | tee citytest/out/count.txt
-          if [ "$n" -eq 180 ]; then ffmpeg -loglevel error -framerate 30 -i got/frames/%05d.jpg -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -movflags +faststart citytest/out/zoom.mp4; fi
+          rm -rf citytest/out && mkdir -p citytest/out/tour
+          cat got/log_*.txt | grep -E "TIMING|ERR|Error|built" > citytest/out/tour/log.txt || true
+          for d in got/frames/*/; do s=$(basename $d)
+            echo "$s $(ls $d | wc -l)" >> citytest/out/tour/count.txt
+            ffmpeg -loglevel error -framerate 24 -pattern_type glob -i "$d*.jpg" -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p citytest/out/tour/$s.mp4
+          done
           git config user.name "github-actions" && git config user.email "actions@github.com"
-          git add -A -f citytest/out && git commit -qm "60 part zoom result" && git push
+          git add -A -f citytest/out && git commit -qm "tour scenes" && git pull -q --rebase && git push
