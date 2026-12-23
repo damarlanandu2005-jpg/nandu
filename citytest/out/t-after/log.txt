@@ -1,0 +1,9 @@
+LOG REPORT placed 406 overlaps 0 
+frame 20 seconds 73.594
+frame 20 whole run 105 seconds
+LOG REPORT placed 406 overlaps 0 
+frame 175 seconds 279.811
+frame 175 whole run 297 seconds
+               total        used        free      shared  buff/cache   available
+Mem:              15           1          13           0           1          14
+Swap:              2           0           2
