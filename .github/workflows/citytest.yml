@@ -1,4 +1,4 @@
-# One full-quality still of the packed street and one top view. Result is committed to citytest/out on this branch.
+# The zoom shot (180 frames) split into 20 parallel jobs, then joined. Result is committed to citytest/out on this branch.
 name: citytest
 on:
   push:
@@ -7,9 +7,13 @@ on:
 permissions:
   contents: write
 jobs:
-  still:
+  part:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -20,14 +24,23 @@ jobs:
       - name: Render
         working-directory: citytest
         run: |
-          mkdir -p out
-          free -g > out/memory.txt
-          for s in full_st tp; do
-            start=$(date +%s)
-            DIR=$PWD/out/$s LO=0 HI=1 node tools/film5.mjs $s.js $s.mp4 > out/$s.log 2>&1 && echo ok >> out/$s.log || echo FAILED >> out/$s.log
-            echo "seconds $(( $(date +%s) - start ))" >> out/$s.log
-          done
-      - name: Save the result
+          start=$(date +%s)
+          DIR=$PWD/frames LO=$(( ${{ matrix.n }} * 9 )) HI=$(( ${{ matrix.n }} * 9 + 9 )) node tools/film5.mjs zoom.js zoom.mp4
+          echo "part ${{ matrix.n }}: $(( $(date +%s) - start )) seconds"
+      - uses: actions/upload-artifact@v4
+        with: {name: "frames-${{ matrix.n }}", path: citytest/frames, retention-days: 3}
+  join:
+    needs: part
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: "frames-*", path: frames, merge-multiple: true}
+      - name: Join and save
         run: |
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          test $(ls frames/*.jpg | wc -l) -eq 180
+          rm -rf citytest/out && mkdir -p citytest/out
+          ffmpeg -loglevel error -framerate 30 -i frames/%05d.jpg -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -movflags +faststart citytest/out/zoom.mp4
           git config user.name "github-actions" && git config user.email "actions@github.com"
-          git add -f citytest/out && git commit -qm "citytest result" && git push
+          git add -A -f citytest/out && git commit -qm "zoom shot result" && git push

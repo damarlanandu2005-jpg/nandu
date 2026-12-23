@@ -3264,4 +3264,4 @@ export function makeVehicle(name){const root=new T.Group();Wh=[];Lm=[];Rd=[];SET
   root.traverse(o=>{if(o.isMesh){o.castShadow=!o.material.transparent;o.receiveShadow=!o.material.isMeshBasicMaterial;if(o.material.transparent)o.renderOrder=3}});
   const lamps=Lm,sets=SETS,wheels=Wh;const pose=(s,t)=>{for(const{g,move:m,base}of s.list){g.rotation.set((m.rx||0)*t,(m.ry||0)*t,(m.rz||0)*t);g.position.set(base.x+(m.dx||0)*t,base.y+(m.dy||0)*t,base.z+(m.dz||0)*t);if(m.sy)g.scale.y=1+(m.sy-1)*t}};
   const night=n=>{for(const l of lamps)l.o.material=lampMat(l.kind,n?1:0)};night(false);
-  return{group:root,wheels,opens:Object.keys(sets),len:VEH[name].len,wid:VEH[name].wid,floor:VEH[name].floor||0,setOpen(t,n){for(const k in sets)if(!n||n===k)pose(sets[k],t)},setNight:night}}
+  return{group:root,riders:Rd,wheels,opens:Object.keys(sets),len:VEH[name].len,wid:VEH[name].wid,floor:VEH[name].floor||0,setOpen(t,n){for(const k in sets)if(!n||n===k)pose(sets[k],t)},setNight:night}}
