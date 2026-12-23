@@ -1,0 +1,10 @@
+bazaar 82
+clap 72
+empty 86
+end 125
+garage 187
+getin 86
+homes 91
+slides 72
+switch 120
+zoom 206
