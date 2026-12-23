@@ -1,35 +1,60 @@
-# Timing test: the same two frames (20 = high view, 175 = street) drawn before and after, both on one machine.
+# The zoom shot (180 frames) in 60 parts of 3 frames. GitHub runs 20 at a time. Result goes to citytest/out on this branch.
 name: citytest
 on:
   push:
     branches: ["render-citytest"]
-    paths: ["citytest/*.js", ".github/workflows/citytest.yml"]
+    paths: ["citytest/*.js", "citytest/*.mjs", ".github/workflows/citytest.yml"]
 permissions:
   contents: write
 jobs:
-  both:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      n: ${{ steps.n.outputs.n }}
+    steps:
+      - id: n
+        run: echo "n=$(seq 0 59 | jq -cs .)" >> "$GITHUB_OUTPUT"
+  part:
+    needs: plan
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        n: ${{ fromJSON(needs.plan.outputs.n) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: 22}
-      - name: Libraries
+      - name: Libraries and page
         working-directory: citytest
-        run: npm install --no-audit --no-fund && google-chrome --version
+        run: |
+          npm install --no-audit --no-fund && npm install --no-save --no-audit --no-fund esbuild playwright@1.56.1 three@0.160.0
+          npx esbuild phone_main.js --bundle --format=esm --minify --outfile=bundle.js
+          python3 pack.py
       - name: Render
         working-directory: citytest
-        run: |
-          rm -rf out && mkdir -p out/before out/after
-          for v in before after; do
-            shot=zoom.js; [ $v = after ] && shot=zoom_after.js
-            for f in 20 175; do
-              DIR=$PWD/out/$v LO=$f HI=$((f+1)) node tools/film5.mjs $shot x.mp4 2>&1 | tee -a out/log.txt
-              echo "done $v $f" | tee -a out/log.txt
-            done
-          done
-      - name: Save
+        run: DIR=$PWD/frames LO=$(( ${{ matrix.n }} * 3 )) HI=$(( ${{ matrix.n }} * 3 + 3 )) node render.mjs | tee log_${{ matrix.n }}.txt
+        shell: bash
+      - uses: actions/upload-artifact@v4
         if: always()
+        with: {name: "part-${{ matrix.n }}", path: "citytest/frames/*.jpg\ncitytest/log_*.txt", retention-days: 3}
+  join:
+    needs: part
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: render-citytest}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "part-*", path: got, merge-multiple: true}
+      - name: Join and save
         run: |
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          rm -rf citytest/out && mkdir -p citytest/out
+          cat got/log_*.txt | grep TIMING > citytest/out/timing.txt || true
+          n=$(ls got/frames/*.jpg | wc -l); echo "frames: $n of 180" | tee citytest/out/count.txt
+          if [ "$n" -eq 180 ]; then ffmpeg -loglevel error -framerate 30 -i got/frames/%05d.jpg -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -movflags +faststart citytest/out/zoom.mp4; fi
           git config user.name "github-actions" && git config user.email "actions@github.com"
-          git add -A -f citytest/out && git commit -qm "timing test result" && git push
+          git add -A -f citytest/out && git commit -qm "60 part zoom result" && git push
