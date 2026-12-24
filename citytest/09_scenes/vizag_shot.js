@@ -29,7 +29,8 @@ export async function build(LIB,world){
   g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.computeVertexNormals();const gm=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:.9}));gm.receiveShadow=true;world.add(gm);
   /* roads */
   const strip=(pts,off,w,lift,m)=>{const v=[],ix=[];let n=0;const s=[];for(let k=0;k<pts.length-1;k++){const a=pts[k],b=pts[k+1],c=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/3));for(let i=0;i<=c;i++)s.push([a[0]+(b[0]-a[0])*i/c,a[1]+(b[1]-a[1])*i/c,b[0]-a[0],b[1]-a[1]])}
-    for(const[x,z,dx,dz]of s){const l=Math.hypot(dx,dz)||1,nx=-dz/l,nz=dx/l;for(const e of[off-w/2,off+w/2]){const X=x+nx*e,Z=z+nz*e;v.push(X,H(x,z)+lift,Z)}if(n)ix.push(2*n-2,2*n,2*n-1,2*n-1,2*n,2*n+1);n++}
+    for(const[x,z,dx,dz]of s){const l=Math.hypot(dx,dz)||1,nx=-dz/l,nz=dx/l;/* cut across the width too, and take each point's own ground height, so the ground cannot poke through */
+      const M=Math.max(1,Math.ceil(w/1.2));for(let j=0;j<=M;j++){const e=off-w/2+w*j/M,X=x+nx*e,Z=z+nz*e;v.push(X,Math.max(.06,H(X,Z))+lift,Z)}if(n)for(let j=0;j<M;j++){const p0=(n-1)*(M+1)+j,p1=n*(M+1)+j;ix.push(p0,p1,p0+1,p0+1,p1,p1+1)}n++}
     const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(v,3));q.setIndex(ix);q.computeVertexNormals();const r=new T.Mesh(q,m);r.receiveShadow=true;m.side=T.DoubleSide;world.add(r)};
   const tar=lam('#3a3840'),path=lam('#b9aa95'),white=lam('#eee9dc'),yellow=lam('#e8b92a');
   for(const r of roads){const w=Math.max(r.width||4,r.name==='Beach Road'?7.6:4);strip(r.points,0,w+4,.14,path);strip(r.points,0,w,.2,tar);if(r.name==='Beach Road'){strip(r.points,0,.2,.23,yellow);strip(r.points,-w/2+.35,.15,.23,white);strip(r.points,w/2-.35,.15,.23,white)}}
@@ -100,5 +101,5 @@ export async function build(LIB,world){
   const soft=new T.MeshBasicMaterial({map:new T.CanvasTexture(cv),transparent:true,depthWrite:false}),movers=[];
   [['VH-002',25,6,1],['VH-004',48,9,1],['VH-009',68,11,1],['VH-003',105,7,1],['VH-010',150,8,1],['VH-007',60,9,-1],['VH-002',95,6,-1],['VH-009',125,10,-1],['VH-038',175,8,-1],['VH-004',230,9,-1]].forEach(([code,s,v,dir])=>{const A=asset(code,false),g=new T.Group(),body=A.g.clone();body.traverse(o=>{if(o.isMesh)o.castShadow=false});g.add(body);
     const sh=new T.Mesh(new T.PlaneGeometry(A.m.size[0]*1.15,A.m.size[2]*1.3),soft);sh.rotation.x=-Math.PI/2;sh.position.y=.04;g.add(sh);world.add(g);movers.push({g,s,v,dir});num.moving++});
-  const tick=t=>{for(const m of movers){const[x,z,c]=spot(m.s+m.dir*m.v*t,m.dir>0?-1.6:10.1);m.g.position.set(x,H(x,z)+.21,z);m.g.rotation.y=Math.atan2(-c.d[1]*m.dir,c.d[0]*m.dir)}};tick(0);
+  const tick=t=>{for(const m of movers){const[x,z,c]=spot(m.s+m.dir*m.v*t,m.dir>0?-1.6:10.1);m.g.position.set(x,Math.max(.06,H(x,z))+.21,z);m.g.rotation.y=Math.atan2(-c.d[1]*m.dir,c.d[0]*m.dir)}};tick(0);
   console.log('STATS',JSON.stringify({...stat,palms:spots.length,variants:cache.size,added:num}));return tick}
