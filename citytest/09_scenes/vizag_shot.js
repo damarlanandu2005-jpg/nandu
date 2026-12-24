@@ -32,7 +32,7 @@ export async function build(LIB,world){
     for(const[x,z,dx,dz]of s){const l=Math.hypot(dx,dz)||1,nx=-dz/l,nz=dx/l;for(const e of[off-w/2,off+w/2]){const X=x+nx*e,Z=z+nz*e;v.push(X,H(x,z)+lift,Z)}if(n)ix.push(2*n-2,2*n,2*n-1,2*n-1,2*n,2*n+1);n++}
     const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(v,3));q.setIndex(ix);q.computeVertexNormals();const r=new T.Mesh(q,m);r.receiveShadow=true;m.side=T.DoubleSide;world.add(r)};
   const tar=lam('#3a3840'),path=lam('#b9aa95'),white=lam('#eee9dc'),yellow=lam('#e8b92a');
-  for(const r of roads){const w=Math.max(r.width||4,r.name==='Beach Road'?10:4);strip(r.points,0,w+4,.14,path);strip(r.points,0,w,.2,tar);if(r.name==='Beach Road'){strip(r.points,0,.2,.23,yellow);strip(r.points,-w/2+.35,.15,.23,white);strip(r.points,w/2-.35,.15,.23,white)}}
+  for(const r of roads){const w=Math.max(r.width||4,r.name==='Beach Road'?7.6:4);strip(r.points,0,w+4,.14,path);strip(r.points,0,w,.2,tar);if(r.name==='Beach Road'){strip(r.points,0,.2,.23,yellow);strip(r.points,-w/2+.35,.15,.23,white);strip(r.points,w/2-.35,.15,.23,white)}}
   {const c=camera(seconds/2);shadow.at=[c[3],c[4],c[5]]}
   /* buildings */
   const beach=roads.filter(r=>r.name==='Beach Road'),near=(x,z,list)=>{let m=[1e9];for(const r of list)for(let i=0;i<r.points.length-1;i++){const q=segD(x,z,r.points[i],r.points[i+1]);if(q[0]<m[0])m=q}return m};
@@ -70,27 +70,29 @@ export async function build(LIB,world){
   /* fill the empty ground: walls and houses, trees, poles, vehicles. Nothing may touch a road, a map building or another added thing */
   const added=[],num={house:0,tree:0,pole:0,wall:0,parked:0,moving:0};
   const local=bld.filter(b=>Math.min(...path2.map(q=>Math.hypot(b.footprint[0][0]-q[0],b.footprint[0][1]-q[1])))<260);
-  const free=(x,z,r)=>!inPoly(x,z,sea)&&!roads.some(o=>o.points.slice(1).some((q,i)=>segD(x,z,o.points[i],q)[0]<Math.max(o.width||4,o.name==='Beach Road'?10:4)/2+2+r))
+  const free=(x,z,r)=>!inPoly(x,z,sea)&&!roads.some(o=>o.points.slice(1).some((q,i)=>segD(x,z,o.points[i],q)[0]<Math.max(o.width||4,o.name==='Beach Road'?7.6:4)/2+2+r))
     &&!local.some(b=>inPoly(x,z,b.footprint)||b.footprint.some((q,i)=>segD(x,z,q,b.footprint[(i+1)%b.footprint.length])[0]<r+.5))&&!added.some(a=>Math.hypot(x-a[0],z-a[1])<r+a[2]);
   const Y=(x,z)=>Math.max(.06,H(x,z)),spot=(s,off)=>{const c=at(s);return[c.x+c.n[0]*off,c.z+c.n[1]*off,c]},made=new Map();
   const asset=(code,far)=>{const k=code+far;let c=made.get(k);if(!c){const o=LIB.make(code,{},{far});c={g:o.group,m:LIB.measure(o)};made.set(k,c)}return c};
   const rnd=i=>{const v=Math.sin(i*91.7)*43758.5;return v-Math.floor(v)};
   /* electric poles with wires along the inland kerb */
-  for(let s=-10;s<270;s+=25){const[x,z,c]=spot(s,8.2);if(inPoly(x,z,sea))continue;const o=asset('PL-006',false).g.clone();o.position.set(x,Y(x,z),z);o.rotation.y=Math.atan2(-c.d[1],c.d[0]);world.add(o);added.push([x,z,.6]);num.pole++}
+  for(let s=-10;s<270;s+=25){const[x,z,c]=spot(s,14.9);if(inPoly(x,z,sea))continue;const o=asset('PL-006',false).g.clone();o.position.set(x,Y(x,z),z);o.rotation.y=Math.atan2(-c.d[1],c.d[0]);world.add(o);added.push([x,z,.6]);num.pole++}
   /* houses in rows, each facing the road */
   const HOMES=['HC-001','HC-006','HS-003','HC-003','HS-002','HC-002','HS-006'];let n=0;
-  for(const off of[20,37,55,74,94])for(let s=-20+(off%7);s<270;s+=13.5){const code=HOMES[n++%HOMES.length],far=asset(code,true),m=far.m,w=m.size[0],d=m.size[2],k=Math.min(1,12.5/w,15/d),r=Math.hypot(w,d)*k*.45;const[x,z,c]=spot(s,off+rnd(n)*3);if(!free(x,z,r))continue;
+  for(const off of[18.5,37,56,76,96])for(let s=-22+(off%5);s<272;){const code=HOMES[n++%HOMES.length],far=asset(code,true),m=far.m,w=m.size[0],d=m.size[2],k=Math.min(1,12.5/w,15/d),W=w*k,D=d*k;
+    const mid=s+W/2,c=at(mid),pts=[];for(let i=0;i<5;i++)for(let j=0;j<5;j++){const u=(i/4-.5)*W,v=off+j/4*D;pts.push([c.x+c.d[0]*u+c.n[0]*v,c.z+c.d[1]*u+c.n[1]*v])}
+    if(!pts.every(p=>free(p[0],p[1],.4))){s+=3;continue}const[x,z]=spot(mid,off+D/2);s+=W+1.5;
     const hold=g=>{const q=g.clone(),h=new T.Group();q.position.set(-(m.min[0]+w/2),0,-(m.min[2]+d/2));h.add(q);h.scale.setScalar(k);h.rotation.y=Math.atan2(-c.n[0],-c.n[1]);return h};
-    const dist=Math.min(...path2.map(q=>Math.hypot(x-q[0],z-q[1]))),lod=new T.LOD();lod.position.set(x,Y(x,z),z);if(dist<NEAR+20){lod.addLevel(hold(asset(code,false).g),0);lod.addLevel(hold(far.g),NEAR,.06)}else lod.addLevel(hold(far.g),0);world.add(lod);added.push([x,z,r]);num.house++}
+    const dist=Math.min(...path2.map(q=>Math.hypot(x-q[0],z-q[1]))),lod=new T.LOD();lod.position.set(x,Y(x,z),z);if(dist<NEAR+20){lod.addLevel(hold(asset(code,false).g),0);lod.addLevel(hold(far.g),NEAR,.06)}else lod.addLevel(hold(far.g),0);world.add(lod);for(const p of pts)added.push([p[0],p[1],1.8]);num.house++}
   /* compound walls with a coping along the front of empty plots */
   const paint=['#d9c3a5','#c7d3c0','#e2b9a8','#c4cfe0'].map(lam),cap=lam('#8d8378');
-  for(let s=-20;s<260;s+=7){const[x,z,c]=spot(s,11);if(!free(x,z,3.4)||rnd(s+3)<.2)continue;const a=Math.atan2(-c.d[1],c.d[0]),y=Y(x,z);for(const[h,t,ly,mt]of[[1.5,.22,.75,paint[num.wall%4]],[.14,.34,1.57,cap]]){const q=new T.Mesh(new T.BoxGeometry(6.4,h,t),mt);q.position.set(x,y+ly,z);q.rotation.y=a;q.castShadow=q.receiveShadow=true;world.add(q)}added.push([x,z,.4]);num.wall++}
+  for(let s=-20;s<260;s+=7){const[x,z,c]=spot(s,16.8);if(![-3,0,3].every(u=>free(x+c.d[0]*u,z+c.d[1]*u,.4))||rnd(s+3)<.1)continue;const a=Math.atan2(-c.d[1],c.d[0]),y=Y(x,z);for(const[h,t,ly,mt]of[[1.5,.22,.75,paint[num.wall%4]],[.14,.34,1.57,cap]]){const q=new T.Mesh(new T.BoxGeometry(6.4,h,t),mt);q.position.set(x,y+ly,z);q.rotation.y=a;q.castShadow=q.receiveShadow=true;world.add(q)}for(const u of[-2.5,0,2.5])added.push([x+c.d[0]*u,z+c.d[1]*u,.5]);num.wall++}
   /* vehicles standing in the open ground */
   const PARK=['VH-002','VH-004','VH-009','VH-010','VH-006','VH-044'];
-  for(let s=-5,i=0;s<230;s+=9,i++){const[x,z,c]=spot(s,14+rnd(i)*4);if(!free(x,z,2.4))continue;const o=asset(PARK[i%PARK.length],false).g.clone();o.position.set(x,Y(x,z),z);o.rotation.y=Math.atan2(-c.d[1],c.d[0])+(i%2?Math.PI:0);world.add(o);added.push([x,z,2.4]);num.parked++}
+  for(let s=-5,i=0;s<230;s+=9,i++){const[x,z,c]=spot(s,i%3?33+rnd(i)*3:52+rnd(i)*3);if(!free(x,z,2.4))continue;const o=asset(PARK[i%PARK.length],false).g.clone();o.position.set(x,Y(x,z),z);o.rotation.y=Math.atan2(-c.d[1],c.d[0])+(i%2?Math.PI:0);world.add(o);added.push([x,z,2.4]);num.parked++}
   /* trees fill what is left, with grass under them */
   const KINDS=[['TR-007',2.6],['TR-008',2.6],['TR-005',3.6],['TR-003',3.8],['TR-011',1.3],['TR-012',1.6],['TR-010',2]],trees=KINDS.map(()=>[]),grass=lam('#7e9a55');let t=0;
-  for(let off=13;off<112;off+=7.5)for(let s=-25;s<275;s+=7.5){t++;const k=(t*5+Math.floor(rnd(t)*3))%KINDS.length,[x,z]=spot(s+rnd(t)*4-2,off+rnd(t+7)*4-2),r=KINDS[k][1];if(!free(x,z,r*.8)||(off>60&&rnd(t+2)<.4))continue;
+  for(let off=17;off<112;off+=6)for(let s=-25;s<275;s+=6){t++;const k=(t*5+Math.floor(rnd(t)*3))%KINDS.length,[x,z]=spot(s+rnd(t)*4-2,off+rnd(t+7)*4-2),r=KINDS[k][1];if(!free(x,z,r*.8)||(off>60&&rnd(t+2)<.4))continue;
     trees[k].push([x,Y(x,z),z,(t*47)%360,.75+rnd(t+1)*.2]);added.push([x,z,r*.8]);num.tree++;const g=new T.Mesh(new T.CircleGeometry(r*.9,14),grass);g.rotation.x=-Math.PI/2;g.position.set(x,Y(x,z)+.08,z);g.receiveShadow=true;world.add(g)}
   trees.forEach((a,k)=>a.length&&LIB.crowd(KINDS[k][0],world,a));
   /* moving traffic, keeping left. Shadows are calculated once, so moving things carry their own soft shadow instead */
@@ -98,5 +100,5 @@ export async function build(LIB,world){
   const soft=new T.MeshBasicMaterial({map:new T.CanvasTexture(cv),transparent:true,depthWrite:false}),movers=[];
   [['VH-002',25,6,1],['VH-004',48,9,1],['VH-009',68,11,1],['VH-003',105,7,1],['VH-010',150,8,1],['VH-007',60,9,-1],['VH-002',95,6,-1],['VH-009',125,10,-1],['VH-038',175,8,-1],['VH-004',230,9,-1]].forEach(([code,s,v,dir])=>{const A=asset(code,false),g=new T.Group(),body=A.g.clone();body.traverse(o=>{if(o.isMesh)o.castShadow=false});g.add(body);
     const sh=new T.Mesh(new T.PlaneGeometry(A.m.size[0]*1.15,A.m.size[2]*1.3),soft);sh.rotation.x=-Math.PI/2;sh.position.y=.04;g.add(sh);world.add(g);movers.push({g,s,v,dir});num.moving++});
-  const tick=t=>{for(const m of movers){const[x,z,c]=spot(m.s+m.dir*m.v*t,-2.6*m.dir);m.g.position.set(x,H(x,z)+.21,z);m.g.rotation.y=Math.atan2(-c.d[1]*m.dir,c.d[0]*m.dir)}};tick(0);
+  const tick=t=>{for(const m of movers){const[x,z,c]=spot(m.s+m.dir*m.v*t,m.dir>0?-1.6:10.1);m.g.position.set(x,H(x,z)+.21,z);m.g.rotation.y=Math.atan2(-c.d[1]*m.dir,c.d[0]*m.dir)}};tick(0);
   console.log('STATS',JSON.stringify({...stat,palms:spots.length,variants:cache.size,added:num}));return tick}
