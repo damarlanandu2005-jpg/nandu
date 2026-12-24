@@ -1,0 +1,661 @@
+[p0 +16s] STATS road surface height 0.10
+[p0 +35s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p0 +35s] built. size 540x960, buildings with distance detail: 65
+[p0 +35s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p0 +72s] WARMUP done in 37.0s
+[p0 +90s] frame 0 17.9s
+[p0 +107s] frame 1 17.1s
+[p0 +124s] frame 2 17.1s
+[p0 +141s] frame 3 17.3s
+[p0 +141s] RESULT frames=4 average=17.35s contextLost=false
+[p0 +142s] PASS: game approach on, all frames drawn
+[p1 +13s] STATS road surface height 0.10
+[p1 +39s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p1 +39s] built. size 540x960, buildings with distance detail: 65
+[p1 +39s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p1 +82s] WARMUP done in 43.1s
+[p1 +103s] frame 4 20.9s
+[p1 +123s] frame 5 19.9s
+[p1 +143s] frame 6 19.9s
+[p1 +163s] frame 7 19.7s
+[p1 +163s] RESULT frames=4 average=20.10s contextLost=false
+[p1 +163s] PASS: game approach on, all frames drawn
+[p10 +11s] STATS road surface height 0.10
+[p10 +37s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p10 +37s] built. size 540x960, buildings with distance detail: 65
+[p10 +37s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p10 +80s] WARMUP done in 43.5s
+[p10 +98s] frame 40 17.8s
+[p10 +115s] frame 41 17.1s
+[p10 +132s] frame 42 17.1s
+[p10 +149s] frame 43 17.1s
+[p10 +149s] RESULT frames=4 average=17.28s contextLost=false
+[p10 +150s] PASS: game approach on, all frames drawn
+[p11 +9s] STATS road surface height 0.10
+[p11 +28s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p11 +28s] built. size 540x960, buildings with distance detail: 65
+[p11 +28s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p11 +60s] WARMUP done in 31.7s
+[p11 +90s] frame 44 30.2s
+[p11 +105s] frame 45 14.8s
+[p11 +120s] frame 46 14.7s
+[p11 +135s] frame 47 14.7s
+[p11 +135s] RESULT frames=4 average=18.60s contextLost=false
+[p11 +135s] PASS: game approach on, all frames drawn
+[p12 +20s] STATS road surface height 0.10
+[p12 +38s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p12 +38s] built. size 540x960, buildings with distance detail: 65
+[p12 +38s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p12 +69s] WARMUP done in 30.9s
+[p12 +100s] frame 48 30.2s
+[p12 +114s] frame 49 14.4s
+[p12 +128s] frame 50 14.3s
+[p12 +142s] frame 51 14.3s
+[p12 +142s] RESULT frames=4 average=18.30s contextLost=false
+[p12 +143s] PASS: game approach on, all frames drawn
+[p13 +13s] STATS road surface height 0.10
+[p13 +37s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p13 +37s] built. size 540x960, buildings with distance detail: 65
+[p13 +37s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p13 +81s] WARMUP done in 44.2s
+[p13 +126s] frame 52 44.5s
+[p13 +148s] frame 53 22.7s
+[p13 +171s] frame 54 22.6s
+[p13 +193s] frame 55 22.6s
+[p13 +193s] RESULT frames=4 average=28.10s contextLost=false
+[p13 +194s] PASS: game approach on, all frames drawn
+[p14 +10s] STATS road surface height 0.10
+[p14 +27s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p14 +27s] built. size 540x960, buildings with distance detail: 65
+[p14 +27s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p14 +63s] WARMUP done in 35.7s
+[p14 +95s] frame 56 31.6s
+[p14 +113s] frame 57 18.5s
+[p14 +131s] frame 58 17.6s
+[p14 +148s] frame 59 17.6s
+[p14 +148s] RESULT frames=4 average=21.33s contextLost=false
+[p14 +149s] PASS: game approach on, all frames drawn
+[p15 +3s] STATS road surface height 0.10
+[p15 +17s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p15 +17s] built. size 540x960, buildings with distance detail: 65
+[p15 +17s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p15 +42s] WARMUP done in 24.6s
+[p15 +66s] frame 60 24.1s
+[p15 +77s] frame 61 11.1s
+[p15 +88s] frame 62 11.4s
+[p15 +100s] frame 63 11.8s
+[p15 +100s] RESULT frames=4 average=14.60s contextLost=false
+[p15 +100s] PASS: game approach on, all frames drawn
+[p16 +15s] STATS road surface height 0.10
+[p16 +41s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p16 +41s] built. size 540x960, buildings with distance detail: 65
+[p16 +41s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p16 +84s] WARMUP done in 43.3s
+[p16 +128s] frame 64 43.3s
+[p16 +148s] frame 65 20.4s
+[p16 +168s] frame 66 20.3s
+[p16 +189s] frame 67 20.1s
+[p16 +189s] RESULT frames=4 average=26.02s contextLost=false
+[p16 +189s] PASS: game approach on, all frames drawn
+[p17 +17s] STATS road surface height 0.10
+[p17 +37s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p17 +37s] built. size 540x960, buildings with distance detail: 65
+[p17 +37s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p17 +68s] WARMUP done in 31.1s
+[p17 +97s] frame 68 29.4s
+[p17 +111s] frame 69 13.9s
+[p17 +125s] frame 70 13.8s
+[p17 +138s] frame 71 13.6s
+[p17 +138s] RESULT frames=4 average=17.67s contextLost=false
+[p17 +138s] PASS: game approach on, all frames drawn
+[p18 +13s] STATS road surface height 0.10
+[p18 +32s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p18 +33s] built. size 540x960, buildings with distance detail: 65
+[p18 +33s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p18 +70s] WARMUP done in 37.8s
+[p18 +108s] frame 72 37.8s
+[p18 +125s] frame 73 16.6s
+[p18 +141s] frame 74 16.4s
+[p18 +157s] frame 75 16.1s
+[p18 +157s] RESULT frames=4 average=21.73s contextLost=false
+[p18 +157s] PASS: game approach on, all frames drawn
+[p19 +3s] STATS road surface height 0.10
+[p19 +29s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p19 +29s] built. size 540x960, buildings with distance detail: 65
+[p19 +29s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p19 +74s] WARMUP done in 45.0s
+[p19 +114s] frame 76 40.0s
+[p19 +134s] frame 77 19.8s
+[p19 +154s] frame 78 19.6s
+[p19 +173s] frame 79 19.7s
+[p19 +173s] RESULT frames=4 average=24.78s contextLost=false
+[p19 +173s] PASS: game approach on, all frames drawn
+[p2 +12s] STATS road surface height 0.10
+[p2 +31s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p2 +31s] built. size 540x960, buildings with distance detail: 65
+[p2 +31s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p2 +63s] WARMUP done in 32.1s
+[p2 +78s] frame 8 14.8s
+[p2 +92s] frame 9 14.1s
+[p2 +106s] frame 10 13.8s
+[p2 +120s] frame 11 13.5s
+[p2 +120s] RESULT frames=4 average=14.05s contextLost=false
+[p2 +120s] PASS: game approach on, all frames drawn
+[p20 +3s] STATS road surface height 0.10
+[p20 +22s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p20 +22s] built. size 540x960, buildings with distance detail: 65
+[p20 +22s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p20 +58s] WARMUP done in 36.0s
+[p20 +88s] frame 80 29.9s
+[p20 +103s] frame 81 15.3s
+[p20 +118s] frame 82 15.3s
+[p20 +134s] frame 83 15.1s
+[p20 +134s] RESULT frames=4 average=18.90s contextLost=false
+[p20 +134s] PASS: game approach on, all frames drawn
+[p21 +13s] STATS road surface height 0.10
+[p21 +37s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p21 +37s] built. size 540x960, buildings with distance detail: 65
+[p21 +37s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p21 +82s] WARMUP done in 45.1s
+[p21 +124s] frame 84 41.7s
+[p21 +176s] frame 85 52.0s
+[p21 +202s] frame 86 25.8s
+[p21 +227s] frame 87 25.6s
+[p21 +227s] RESULT frames=4 average=36.27s contextLost=false
+[p21 +227s] PASS: game approach on, all frames drawn
+[p22 +15s] STATS road surface height 0.10
+[p22 +40s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p22 +40s] built. size 540x960, buildings with distance detail: 65
+[p22 +40s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p22 +86s] WARMUP done in 46.0s
+[p22 +137s] frame 88 51.4s
+[p22 +164s] frame 89 27.0s
+[p22 +191s] frame 90 27.1s
+[p22 +218s] frame 91 27.0s
+[p22 +218s] RESULT frames=4 average=33.13s contextLost=false
+[p22 +218s] PASS: game approach on, all frames drawn
+[p23 +10s] STATS road surface height 0.10
+[p23 +34s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p23 +34s] built. size 540x960, buildings with distance detail: 65
+[p23 +34s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p23 +80s] WARMUP done in 46.3s
+[p23 +133s] frame 92 52.8s
+[p23 +161s] frame 93 27.4s
+[p23 +188s] frame 94 27.3s
+[p23 +216s] frame 95 27.5s
+[p23 +216s] RESULT frames=4 average=33.75s contextLost=false
+[p23 +216s] PASS: game approach on, all frames drawn
+[p24 +3s] STATS road surface height 0.10
+[p24 +23s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p24 +23s] built. size 540x960, buildings with distance detail: 65
+[p24 +23s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p24 +57s] WARMUP done in 33.8s
+[p24 +91s] frame 96 33.7s
+[p24 +108s] frame 97 17.3s
+[p24 +125s] frame 98 16.6s
+[p24 +141s] frame 99 16.2s
+[p24 +141s] RESULT frames=4 average=20.95s contextLost=false
+[p24 +141s] PASS: game approach on, all frames drawn
+[p25 +10s] STATS road surface height 0.10
+[p25 +32s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p25 +32s] built. size 540x960, buildings with distance detail: 65
+[p25 +32s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p25 +74s] WARMUP done in 41.8s
+[p25 +121s] frame 100 46.8s
+[p25 +144s] frame 101 23.3s
+[p25 +168s] frame 102 23.7s
+[p25 +191s] frame 103 23.3s
+[p25 +191s] RESULT frames=4 average=29.27s contextLost=false
+[p25 +191s] PASS: game approach on, all frames drawn
+[p26 +16s] STATS road surface height 0.10
+[p26 +35s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p26 +35s] built. size 540x960, buildings with distance detail: 65
+[p26 +35s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p26 +71s] WARMUP done in 36.2s
+[p26 +114s] frame 104 43.3s
+[p26 +135s] frame 105 21.1s
+[p26 +156s] frame 106 20.7s
+[p26 +177s] frame 107 20.8s
+[p26 +177s] RESULT frames=4 average=26.48s contextLost=false
+[p26 +177s] PASS: game approach on, all frames drawn
+[p27 +11s] STATS road surface height 0.10
+[p27 +25s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p27 +25s] built. size 540x960, buildings with distance detail: 65
+[p27 +25s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p27 +51s] WARMUP done in 26.1s
+[p27 +82s] frame 108 30.7s
+[p27 +96s] frame 109 13.6s
+[p27 +109s] frame 110 13.7s
+[p27 +123s] frame 111 13.7s
+[p27 +123s] RESULT frames=4 average=17.93s contextLost=false
+[p27 +123s] PASS: game approach on, all frames drawn
+[p28 +14s] STATS road surface height 0.10
+[p28 +33s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p28 +33s] built. size 540x960, buildings with distance detail: 65
+[p28 +33s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p28 +65s] WARMUP done in 31.8s
+[p28 +99s] frame 112 34.1s
+[p28 +117s] frame 113 17.5s
+[p28 +133s] frame 114 16.7s
+[p28 +150s] frame 115 16.6s
+[p28 +150s] RESULT frames=4 average=21.23s contextLost=false
+[p28 +150s] PASS: game approach on, all frames drawn
+[p29 +11s] STATS road surface height 0.10
+[p29 +30s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p29 +30s] built. size 540x960, buildings with distance detail: 65
+[p29 +30s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p29 +66s] WARMUP done in 36.2s
+[p29 +108s] frame 116 41.7s
+[p29 +129s] frame 117 21.1s
+[p29 +150s] frame 118 20.8s
+[p29 +171s] frame 119 20.8s
+[p29 +171s] RESULT frames=4 average=26.10s contextLost=false
+[p29 +171s] PASS: game approach on, all frames drawn
+[p3 +3s] STATS road surface height 0.10
+[p3 +28s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p3 +28s] built. size 540x960, buildings with distance detail: 65
+[p3 +28s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p3 +70s] WARMUP done in 41.7s
+[p3 +90s] frame 12 19.9s
+[p3 +108s] frame 13 18.7s
+[p3 +127s] frame 14 18.5s
+[p3 +145s] frame 15 18.4s
+[p3 +145s] RESULT frames=4 average=18.88s contextLost=false
+[p3 +145s] PASS: game approach on, all frames drawn
+[p30 +3s] STATS road surface height 0.10
+[p30 +22s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p30 +22s] built. size 540x960, buildings with distance detail: 65
+[p30 +22s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p30 +52s] WARMUP done in 30.4s
+[p30 +86s] frame 120 34.2s
+[p30 +102s] frame 121 16.0s
+[p30 +118s] frame 122 15.7s
+[p30 +134s] frame 123 15.8s
+[p30 +134s] RESULT frames=4 average=20.43s contextLost=false
+[p30 +134s] PASS: game approach on, all frames drawn
+[p31 +18s] STATS road surface height 0.10
+[p31 +37s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p31 +37s] built. size 540x960, buildings with distance detail: 65
+[p31 +37s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p31 +70s] WARMUP done in 32.6s
+[p31 +104s] frame 124 34.0s
+[p31 +121s] frame 125 17.5s
+[p31 +138s] frame 126 16.6s
+[p31 +154s] frame 127 16.5s
+[p31 +154s] RESULT frames=4 average=21.15s contextLost=false
+[p31 +155s] PASS: game approach on, all frames drawn
+[p32 +2s] STATS road surface height 0.10
+[p32 +16s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p32 +16s] built. size 540x960, buildings with distance detail: 65
+[p32 +16s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p32 +40s] WARMUP done in 23.8s
+[p32 +67s] frame 128 26.6s
+[p32 +79s] frame 129 12.1s
+[p32 +91s] frame 130 11.9s
+[p32 +103s] frame 131 11.7s
+[p32 +103s] RESULT frames=4 average=15.57s contextLost=false
+[p32 +103s] PASS: game approach on, all frames drawn
+[p33 +3s] STATS road surface height 0.10
+[p33 +24s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p33 +25s] built. size 540x960, buildings with distance detail: 65
+[p33 +25s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p33 +65s] WARMUP done in 40.6s
+[p33 +111s] frame 132 45.7s
+[p33 +161s] frame 133 49.9s
+[p33 +186s] frame 134 25.0s
+[p33 +211s] frame 135 25.0s
+[p33 +211s] RESULT frames=4 average=36.40s contextLost=false
+[p33 +211s] PASS: game approach on, all frames drawn
+[p34 +9s] STATS road surface height 0.10
+[p34 +33s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p34 +33s] built. size 540x960, buildings with distance detail: 65
+[p34 +33s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p34 +74s] WARMUP done in 40.5s
+[p34 +122s] frame 136 48.3s
+[p34 +145s] frame 137 23.4s
+[p34 +168s] frame 138 23.2s
+[p34 +192s] frame 139 23.1s
+[p34 +192s] RESULT frames=4 average=29.50s contextLost=false
+[p34 +192s] PASS: game approach on, all frames drawn
+[p35 +6s] STATS road surface height 0.10
+[p35 +25s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p35 +25s] built. size 540x960, buildings with distance detail: 65
+[p35 +25s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p35 +57s] WARMUP done in 31.5s
+[p35 +93s] frame 140 36.3s
+[p35 +111s] frame 141 17.6s
+[p35 +128s] frame 142 16.9s
+[p35 +145s] frame 143 16.8s
+[p35 +145s] RESULT frames=4 average=21.90s contextLost=false
+[p35 +145s] PASS: game approach on, all frames drawn
+[p36 +4s] STATS road surface height 0.10
+[p36 +28s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p36 +28s] built. size 540x960, buildings with distance detail: 65
+[p36 +28s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p36 +74s] WARMUP done in 45.9s
+[p36 +128s] frame 144 53.3s
+[p36 +155s] frame 145 27.8s
+[p36 +183s] frame 146 27.8s
+[p36 +211s] frame 147 27.7s
+[p36 +211s] RESULT frames=4 average=34.15s contextLost=false
+[p36 +211s] PASS: game approach on, all frames drawn
+[p37 +3s] STATS road surface height 0.10
+[p37 +22s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p37 +22s] built. size 540x960, buildings with distance detail: 65
+[p37 +22s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p37 +58s] WARMUP done in 35.8s
+[p37 +97s] frame 148 39.1s
+[p37 +117s] frame 149 20.7s
+[p37 +138s] frame 150 20.3s
+[p37 +158s] frame 151 20.1s
+[p37 +158s] RESULT frames=4 average=25.05s contextLost=false
+[p37 +158s] PASS: game approach on, all frames drawn
+[p38 +11s] STATS road surface height 0.10
+[p38 +25s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p38 +25s] built. size 540x960, buildings with distance detail: 65
+[p38 +25s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p38 +52s] WARMUP done in 27.2s
+[p38 +83s] frame 152 30.9s
+[p38 +96s] frame 153 12.7s
+[p38 +108s] frame 154 12.2s
+[p38 +120s] frame 155 12.1s
+[p38 +120s] RESULT frames=4 average=16.97s contextLost=false
+[p38 +121s] PASS: game approach on, all frames drawn
+[p39 +3s] STATS road surface height 0.10
+[p39 +22s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p39 +22s] built. size 540x960, buildings with distance detail: 65
+[p39 +22s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p39 +57s] WARMUP done in 35.6s
+[p39 +94s] frame 156 36.8s
+[p39 +114s] frame 157 19.9s
+[p39 +133s] frame 158 19.2s
+[p39 +152s] frame 159 19.1s
+[p39 +153s] RESULT frames=4 average=23.75s contextLost=false
+[p39 +153s] PASS: game approach on, all frames drawn
+[p4 +10s] STATS road surface height 0.10
+[p4 +29s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p4 +29s] built. size 540x960, buildings with distance detail: 65
+[p4 +29s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p4 +60s] WARMUP done in 31.5s
+[p4 +75s] frame 16 14.0s
+[p4 +87s] frame 17 13.0s
+[p4 +100s] frame 18 12.8s
+[p4 +113s] frame 19 12.8s
+[p4 +113s] RESULT frames=4 average=13.15s contextLost=false
+[p4 +113s] PASS: game approach on, all frames drawn
+[p40 +18s] STATS road surface height 0.10
+[p40 +38s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p40 +38s] built. size 540x960, buildings with distance detail: 65
+[p40 +38s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p40 +70s] WARMUP done in 32.5s
+[p40 +104s] frame 160 33.8s
+[p40 +121s] frame 161 16.5s
+[p40 +136s] frame 162 15.5s
+[p40 +152s] frame 163 15.4s
+[p40 +152s] RESULT frames=4 average=20.30s contextLost=false
+[p40 +152s] PASS: game approach on, all frames drawn
+[p41 +10s] STATS road surface height 0.10
+[p41 +34s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p41 +34s] built. size 540x960, buildings with distance detail: 65
+[p41 +34s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p41 +80s] WARMUP done in 45.3s
+[p41 +126s] frame 164 46.4s
+[p41 +150s] frame 165 24.0s
+[p41 +174s] frame 166 23.6s
+[p41 +197s] frame 167 23.4s
+[p41 +197s] RESULT frames=4 average=29.35s contextLost=false
+[p41 +198s] PASS: game approach on, all frames drawn
+[p42 +11s] STATS road surface height 0.10
+[p42 +36s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p42 +37s] built. size 540x960, buildings with distance detail: 65
+[p42 +37s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p42 +85s] WARMUP done in 48.0s
+[p42 +135s] frame 168 50.7s
+[p42 +159s] frame 169 24.2s
+[p42 +183s] frame 170 23.7s
+[p42 +207s] frame 171 23.6s
+[p42 +207s] RESULT frames=4 average=30.55s contextLost=false
+[p42 +207s] PASS: game approach on, all frames drawn
+[p43 +40s] STATS road surface height 0.10
+[p43 +57s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p43 +57s] built. size 540x960, buildings with distance detail: 65
+[p43 +57s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p43 +95s] WARMUP done in 37.3s
+[p43 +133s] frame 172 38.0s
+[p43 +150s] frame 173 17.4s
+[p43 +167s] frame 174 17.2s
+[p43 +184s] frame 175 17.1s
+[p43 +184s] RESULT frames=4 average=22.42s contextLost=false
+[p43 +185s] PASS: game approach on, all frames drawn
+[p44 +3s] STATS road surface height 0.10
+[p44 +26s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p44 +26s] built. size 540x960, buildings with distance detail: 65
+[p44 +26s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p44 +66s] WARMUP done in 39.3s
+[p44 +105s] frame 176 39.2s
+[p44 +147s] frame 177 42.4s
+[p44 +167s] frame 178 19.8s
+[p44 +187s] frame 179 20.3s
+[p44 +187s] RESULT frames=4 average=30.42s contextLost=false
+[p44 +187s] PASS: game approach on, all frames drawn
+[p45 +10s] STATS road surface height 0.10
+[p45 +34s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p45 +34s] built. size 540x960, buildings with distance detail: 65
+[p45 +34s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p45 +75s] WARMUP done in 40.6s
+[p45 +119s] frame 180 44.3s
+[p45 +140s] frame 181 20.8s
+[p45 +161s] frame 182 20.6s
+[p45 +181s] frame 183 20.1s
+[p45 +181s] RESULT frames=4 average=26.45s contextLost=false
+[p45 +181s] PASS: game approach on, all frames drawn
+[p46 +12s] STATS road surface height 0.10
+[p46 +27s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p46 +28s] built. size 540x960, buildings with distance detail: 65
+[p46 +28s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p46 +57s] WARMUP done in 29.0s
+[p46 +90s] frame 184 33.8s
+[p46 +104s] frame 185 14.0s
+[p46 +138s] frame 186 33.8s
+[p46 +151s] frame 187 12.9s
+[p46 +151s] RESULT frames=4 average=23.63s contextLost=false
+[p46 +151s] PASS: game approach on, all frames drawn
+[p47 +13s] STATS road surface height 0.10
+[p47 +32s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p47 +32s] built. size 540x960, buildings with distance detail: 65
+[p47 +32s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p47 +67s] WARMUP done in 35.4s
+[p47 +102s] frame 188 34.9s
+[p47 +121s] frame 189 19.0s
+[p47 +140s] frame 190 18.8s
+[p47 +158s] frame 191 18.8s
+[p47 +158s] RESULT frames=4 average=22.88s contextLost=false
+[p47 +159s] PASS: game approach on, all frames drawn
+[p48 +11s] STATS road surface height 0.10
+[p48 +29s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p48 +29s] built. size 540x960, buildings with distance detail: 65
+[p48 +29s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p48 +65s] WARMUP done in 35.4s
+[p48 +100s] frame 192 35.1s
+[p48 +120s] frame 193 20.5s
+[p48 +162s] frame 194 41.9s
+[p48 +184s] frame 195 21.5s
+[p48 +184s] RESULT frames=4 average=29.75s contextLost=false
+[p48 +184s] PASS: game approach on, all frames drawn
+[p49 +7s] STATS road surface height 0.10
+[p49 +26s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p49 +26s] built. size 540x960, buildings with distance detail: 65
+[p49 +26s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p49 +58s] WARMUP done in 31.1s
+[p49 +94s] frame 196 36.0s
+[p49 +132s] frame 197 38.2s
+[p49 +150s] frame 198 18.5s
+[p49 +169s] frame 199 18.6s
+[p49 +169s] RESULT frames=4 average=27.83s contextLost=false
+[p49 +169s] PASS: game approach on, all frames drawn
+[p5 +10s] STATS road surface height 0.10
+[p5 +29s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p5 +29s] built. size 540x960, buildings with distance detail: 65
+[p5 +29s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p5 +60s] WARMUP done in 30.9s
+[p5 +73s] frame 20 13.5s
+[p5 +86s] frame 21 12.6s
+[p5 +98s] frame 22 12.5s
+[p5 +111s] frame 23 12.4s
+[p5 +111s] RESULT frames=4 average=12.75s contextLost=false
+[p5 +111s] PASS: game approach on, all frames drawn
+[p50 +10s] STATS road surface height 0.10
+[p50 +34s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p50 +34s] built. size 540x960, buildings with distance detail: 65
+[p50 +34s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p50 +78s] WARMUP done in 44.5s
+[p50 +135s] frame 200 56.5s
+[p50 +164s] frame 201 29.3s
+[p50 +193s] frame 202 29.0s
+[p50 +222s] frame 203 28.7s
+[p50 +222s] RESULT frames=4 average=35.88s contextLost=false
+[p50 +222s] PASS: game approach on, all frames drawn
+[p51 +5s] STATS road surface height 0.10
+[p51 +23s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p51 +23s] built. size 540x960, buildings with distance detail: 65
+[p51 +23s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p51 +59s] WARMUP done in 35.9s
+[p51 +99s] frame 204 40.0s
+[p51 +122s] frame 205 22.9s
+[p51 +144s] frame 206 22.3s
+[p51 +166s] frame 207 22.2s
+[p51 +166s] RESULT frames=4 average=26.85s contextLost=false
+[p51 +167s] PASS: game approach on, all frames drawn
+[p52 +11s] STATS road surface height 0.10
+[p52 +35s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p52 +35s] built. size 540x960, buildings with distance detail: 65
+[p52 +35s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p52 +76s] WARMUP done in 40.4s
+[p52 +124s] frame 208 48.4s
+[p52 +148s] frame 209 24.3s
+[p52 +172s] frame 210 23.5s
+[p52 +195s] frame 211 23.4s
+[p52 +195s] RESULT frames=4 average=29.90s contextLost=false
+[p52 +195s] PASS: game approach on, all frames drawn
+[p53 +3s] STATS road surface height 0.10
+[p53 +29s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p53 +29s] built. size 540x960, buildings with distance detail: 65
+[p53 +29s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p53 +74s] WARMUP done in 44.7s
+[p53 +127s] frame 212 52.9s
+[p53 +153s] frame 213 25.8s
+[p53 +178s] frame 214 25.7s
+[p53 +204s] frame 215 25.6s
+[p53 +204s] RESULT frames=4 average=32.50s contextLost=false
+[p53 +204s] PASS: game approach on, all frames drawn
+[p54 +12s] STATS road surface height 0.10
+[p54 +38s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p54 +38s] built. size 540x960, buildings with distance detail: 65
+[p54 +38s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p54 +80s] WARMUP done in 42.3s
+[p54 +130s] frame 216 49.9s
+[p54 +155s] frame 217 25.0s
+[p54 +179s] frame 218 24.6s
+[p54 +232s] frame 219 53.0s
+[p54 +232s] RESULT frames=4 average=38.13s contextLost=false
+[p54 +233s] PASS: game approach on, all frames drawn
+[p55 +14s] STATS road surface height 0.10
+[p55 +33s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p55 +33s] built. size 540x960, buildings with distance detail: 65
+[p55 +33s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p55 +65s] WARMUP done in 31.8s
+[p55 +103s] frame 220 37.8s
+[p55 +123s] frame 221 19.7s
+[p55 +141s] frame 222 18.5s
+[p55 +159s] frame 223 18.2s
+[p55 +159s] RESULT frames=4 average=23.55s contextLost=false
+[p55 +160s] PASS: game approach on, all frames drawn
+[p56 +14s] STATS road surface height 0.10
+[p56 +39s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p56 +39s] built. size 540x960, buildings with distance detail: 65
+[p56 +39s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p56 +82s] WARMUP done in 42.8s
+[p56 +134s] frame 224 52.3s
+[p56 +160s] frame 225 26.0s
+[p56 +186s] frame 226 25.5s
+[p56 +211s] frame 227 25.4s
+[p56 +211s] RESULT frames=4 average=32.30s contextLost=false
+[p56 +212s] PASS: game approach on, all frames drawn
+[p57 +4s] STATS road surface height 0.10
+[p57 +29s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p57 +29s] built. size 540x960, buildings with distance detail: 65
+[p57 +29s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p57 +72s] WARMUP done in 42.7s
+[p57 +124s] frame 228 52.2s
+[p57 +149s] frame 229 25.4s
+[p57 +174s] frame 230 25.0s
+[p57 +199s] frame 231 24.6s
+[p57 +199s] RESULT frames=4 average=31.80s contextLost=false
+[p57 +199s] PASS: game approach on, all frames drawn
+[p58 +5s] STATS road surface height 0.10
+[p58 +24s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p58 +24s] built. size 540x960, buildings with distance detail: 65
+[p58 +24s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p58 +55s] WARMUP done in 31.0s
+[p58 +91s] frame 232 35.9s
+[p58 +108s] frame 233 17.2s
+[p58 +125s] frame 234 16.8s
+[p58 +160s] frame 235 34.9s
+[p58 +160s] RESULT frames=4 average=26.20s contextLost=false
+[p58 +160s] PASS: game approach on, all frames drawn
+[p59 +17s] STATS road surface height 0.10
+[p59 +36s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p59 +36s] built. size 540x960, buildings with distance detail: 65
+[p59 +36s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p59 +68s] WARMUP done in 31.3s
+[p59 +102s] frame 236 34.7s
+[p59 +119s] frame 237 16.5s
+[p59 +135s] frame 238 16.3s
+[p59 +151s] frame 239 16.2s
+[p59 +151s] RESULT frames=4 average=20.93s contextLost=false
+[p59 +151s] PASS: game approach on, all frames drawn
+[p6 +5s] STATS road surface height 0.10
+[p6 +23s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p6 +23s] built. size 540x960, buildings with distance detail: 65
+[p6 +23s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p6 +59s] WARMUP done in 35.5s
+[p6 +75s] frame 24 16.1s
+[p6 +90s] frame 25 14.9s
+[p6 +105s] frame 26 14.7s
+[p6 +119s] frame 27 14.7s
+[p6 +119s] RESULT frames=4 average=15.10s contextLost=false
+[p6 +119s] PASS: game approach on, all frames drawn
+[p7 +8s] STATS road surface height 0.10
+[p7 +23s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p7 +23s] built. size 540x960, buildings with distance detail: 65
+[p7 +23s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p7 +49s] WARMUP done in 26.1s
+[p7 +59s] frame 28 10.2s
+[p7 +69s] frame 29 10.0s
+[p7 +79s] frame 30 9.8s
+[p7 +89s] frame 31 9.9s
+[p7 +89s] RESULT frames=4 average=9.97s contextLost=false
+[p7 +89s] PASS: game approach on, all frames drawn
+[p8 +10s] STATS road surface height 0.10
+[p8 +29s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p8 +29s] built. size 540x960, buildings with distance detail: 65
+[p8 +29s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p8 +64s] WARMUP done in 35.0s
+[p8 +80s] frame 32 15.7s
+[p8 +94s] frame 33 14.5s
+[p8 +109s] frame 34 14.4s
+[p8 +123s] frame 35 14.4s
+[p8 +123s] RESULT frames=4 average=14.75s contextLost=false
+[p8 +123s] PASS: game approach on, all frames drawn
+[p9 +4s] STATS road surface height 0.10
+[p9 +23s] STATS {"full":12,"simple":42,"plain":309,"skipped":2950,"unfit":20,"onRoad":1,"palms":25,"variants":61,"added":{"house":11,"tree":109,"pole":12,"wall":24,"parked":5,"moving":10}}
+[p9 +23s] built. size 540x960, buildings with distance detail: 65
+[p9 +23s] RENDERER ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[p9 +58s] WARMUP done in 35.2s
+[p9 +74s] frame 36 15.5s
+[p9 +89s] frame 37 14.5s
+[p9 +103s] frame 38 14.7s
+[p9 +118s] frame 39 14.6s
+[p9 +118s] RESULT frames=4 average=14.83s contextLost=false
+[p9 +118s] PASS: game approach on, all frames drawn
+frames 240 of 240
