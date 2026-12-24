@@ -1,0 +1,3 @@
+bazaar 82
+clap 72
+zoom 206
