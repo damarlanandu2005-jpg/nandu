@@ -1,0 +1,7 @@
+empty 86
+end 149
+garage 187
+getin 86
+homes 91
+slides 137
+switch 120
