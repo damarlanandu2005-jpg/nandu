@@ -1,0 +1,54 @@
+# Same shot with the savings OFF (no far-block merging or mid-distance blocks on map buildings, shadows drawn every frame), for a fair comparison. Vizag RK Beach test: 240 frames in 60 parts, 20 at a time, then one mp4 in citytest/out/vizag.
+name: vizag-old
+on:
+  push:
+    branches: ["render-citytest"]
+    paths: [".github/workflows/vizag_old.yml"]
+permissions:
+  contents: write
+jobs:
+  part:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Libraries
+        working-directory: citytest
+        run: npm install --no-audit --no-fund
+      - name: Render
+        working-directory: citytest
+        shell: bash
+        run: |
+          sed -i 's/GAME=true;/GAME=false;/' 09_scenes/vizag_shot.js && grep -q 'GAME=false;' 09_scenes/vizag_shot.js
+          export REUSE_SHADOWS=0
+          s=$(( ${{ matrix.part }} * 4 ))
+          node tools/worker.mjs p${{ matrix.part }} $PWD/frames "$s,$((s+1)),$((s+2)),$((s+3))" | tee log_${{ matrix.part }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "vzo-${{ matrix.part }}", path: "citytest/frames\ncitytest/log_*.txt", retention-days: 5}
+  join:
+    needs: part
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: render-citytest}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "vzo-*", path: got, merge-multiple: true}
+      - name: Join and save
+        run: |
+          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          o=citytest/out/vizag_old; mkdir -p $o
+          cat got/log_*.txt | grep -E "STATS|RENDERER|built|WARMUP|frame |RESULT|FAIL|PASS|ERR|Error" > $o/log_$GITHUB_RUN_ID.txt || true
+          n=$(ls got/frames | wc -l); echo "frames $n of 240" | tee -a $o/log_$GITHUB_RUN_ID.txt
+          # a gap would make the video jump, so join only a full set
+          [ "$n" = 240 ] && ffmpeg -y -loglevel error -framerate 24 -i got/frames/%05d.jpg -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p $o/vizag.mp4
+          git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add -A -f $o && git commit -qm "vizag old-method shot" && git pull -q --rebase && git push
