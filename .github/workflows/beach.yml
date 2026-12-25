@@ -54,4 +54,4 @@ jobs:
             want=$(ls got/frames | tail -1 | sed 's/.jpg//'); [ "$n" = "$((10#$want+1))" ] && [ "$n" -ge 1872 ] && ffmpeg -y -loglevel error -framerate 24 -i got/frames/%05d.jpg -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p $o/beach.mp4
           fi
           git config user.name "github-actions" && git config user.email "actions@github.com"
-          git add -A $o && git commit -qm "beach $mode" && git pull -q --rebase && git push
+          git add -A -f $o && git commit -qm "beach $mode" && git pull -q --rebase && git push
