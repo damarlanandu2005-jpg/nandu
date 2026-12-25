@@ -162,7 +162,7 @@ export async function build(){
  note('seafront',took());
 
  /* ---------- landmarks ---------- */
- const boat=kursura(LIB,{stage:st,doorsOpen:true,nearAt:135});boat.group.position.set(sub[0],LAND,sub[1]);world.add(boat.group);
+ const boat=kursura(LIB,{stage:st,doorsOpen:true,nearAt:135});boat.group.position.set(sub[0],LAND,sub[1]);st.S.add(boat.group);
  const plane=tu142(LIB,{nearAt:140});plane.group.position.set(28,LAND,-41.5);world.add(plane.group);
  await big('LM-013',264,-21.5);
  await big('LM-016',300,30,{y:SAND});
@@ -215,6 +215,6 @@ export async function build(){
   Object.assign(st.sun.shadow.camera,{left:-half,right:half,top:half,bottom:-half,near:1,far:520});st.sun.shadow.camera.updateProjectionMatrix();st.sun.shadow.normalBias=Math.max(.02,half/2048*2.3);
   st.sun.target.position.copy(focus);st.sun.position.copy(focus).addScaledVector(sunDir,260);st.sun.target.updateMatrixWorld();
   st.sync();st.S.fog.near=260;st.S.fog.far=1100;
-  const inside=boat.update(cam)==='interior';for(const c of world.children)if(c!==boat.group){c.userData.was??=c.visible;c.visible=!inside&&c.userData.was}
+  const inside=boat.update(cam)==='interior';world.visible=!inside;
   st.sun.castShadow=!inside;if(!inside){plane.update(cam);for(const k of smart)k(cam)}
   st.render();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);if(gl.isContextLost())throw Error('graphics context lost');return R.domElement.toDataURL('image/jpeg',.92)}}
