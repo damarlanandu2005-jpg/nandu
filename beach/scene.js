@@ -9,6 +9,7 @@ import {kursura} from './05_city/kursura_lod.js';
 import {tu142} from './05_city/tu142_lod.js';
 import {drawMani,wear,act} from './mani/nandu/index.js';
 window.LIB=LIB;
+export const dbg={};
 
 export const W=960,H=540,FPS=24;
 const LAND=1.35,SAND=.75,SEA=.13;
@@ -25,22 +26,22 @@ const SHOTS=[
  ['houses and footpath',6,55,[[[-140,Y(2.3),-4],[-126,Y(3),-18]],[[-92,Y(2.4),-4],[-78,Y(3),-18]],[[-45,Y(2.8),-3],[-30,Y(3.5),-18]]]],
  ['TU-142 museum',5,50,[[[-22,Y(26),12],[28,Y(3),-42]],[[28,Y(30),22],[28,Y(3),-44]],[[78,Y(24),8],[28,Y(3),-42]]]],
  ['war memorial',4,50,[[[232,Y(9),14],[264,Y(7),-21]],[[264,Y(13),18],[264,Y(7),-21]],[[298,Y(9),10],[264,Y(7),-21]]]],
- ['beach walk',6,55,[[[55,3.4,54],[80,1.6,30]],[[125,3.0,52],[150,1.8,30]],[[205,3.6,55],[232,1.6,32]]]],
+ ['beach walk',6,55,[[[52,4.6,66],[82,1.2,47]],[[122,4.2,65],[152,1.2,46]],[[200,4.8,67],[232,1.2,44]]]],
  ['submarine outside',6,50,[[[72,Y(17),74],[5,Y(4),28]],[[4,Y(13),80],[0,Y(4),28]],[[-52,Y(8),52],[-30,Y(4),29]]]],
- ['submarine inside',16,68,null],
+ ['submarine door',2,50,[[[-44,Y(7.5),50],[-33,Y(3.8),30]],[[-35,Y(5.4),37],[-33,Y(3.6),29]]]],
+ ['submarine inside',14,68,null],
  ['from above',4,50,[[[-190,150,42],[-188,0,0]],[[10,150,42],[12,0,0]],[[200,150,42],[202,0,0]]]],
  ['closing',6,54,[[[20,9,100],[0,6,20]],[[60,55,175],[-10,3,0]],[[150,120,285],[-60,0,-20]]]],
 ];
 /* walk through the boat: in by the stern door, along every compartment, out by the bow door (positions relative to the submarine) */
-const IN=[[-35.5,5.2,8.5],[-33,4.95,3.6],[-33,4.75,1.2],[-30.5,4.62,0],[-23,4.62,0],[-11,4.62,0],[0,4.62,0],[11,4.62,0],[22,4.62,0],[25.5,4.65,.1],[26.9,4.85,1.3],[27,5,3.8],[30,5.6,9]];
+const IN=[[-31.5,4.62,0],[-27,4.62,0],[-23,4.62,0],[-11,4.62,0],[0,4.62,0],[11,4.62,0],[22,4.62,0],[25,4.62,0]];
 export const shots=[];{let f=0;for(const[name,s,fov,keys]of SHOTS){const n=Math.round(s*FPS);shots.push({name,from:f,n,fov,keys});f+=n}}
 export const FRAMES=shots.reduce((a,s)=>a+s.n,0);
 const curve=pts=>new T.CatmullRomCurve3(pts.map(p=>V3(...p)),false,'centripetal');
 const inCurve=curve(IN.map(([x,y,z])=>[x+sub[0],y+LAND,z+sub[1]]));
 export function view(frame){const s=shots.find(q=>frame<q.from+q.n)||shots.at(-1),t=(frame-s.from)/Math.max(1,s.n-1);
- if(!s.keys){const u=Math.max(0,Math.min(1,t)),eye=inCurve.getPointAt(u),look=inCurve.getPointAt(Math.min(1,u+.055));if(u>.93)look.lerp(V3(sub[0]+10,Y(4),sub[1]),(u-.93)/.07);
-   /* look left and right a little on the way */
-   const sway=Math.sin(u*Math.PI*9)*1.6*Math.min(1,Math.max(0,(u-.2)*8))*Math.min(1,Math.max(0,(.78-u)*8));look.z+=sway;return{s,eye,look}}
+ if(!s.keys){const u=Math.max(0,Math.min(1,t)),eye=inCurve.getPointAt(u),look=inCurve.getPointAt(Math.min(1,u+.055));   /* look left and right a little on the way */
+   look.z+=Math.sin(u*Math.PI*9)*1.6*Math.min(1,Math.max(0,(u-.05)*8))*Math.min(1,Math.max(0,(.9-u)*8));return{s,eye,look}}
  const e=t*t*(3-2*t)*.5+t*.5;return{s,eye:curve(s.keys.map(k=>k[0])).getPoint(e),look:curve(s.keys.map(k=>k[1])).getPoint(e)}}
 
 /* ---------- people: flat drawn family, turned to the camera ---------- */
@@ -82,9 +83,15 @@ export async function build(){
  for(const[u0,u1,v0]of[[-200,440,117],[-1400,-200,56],[440,1400,45],[-200,440,700]]){const m=new T.Mesh(new T.PlaneGeometry(u1-u0,1400),deep);m.rotation.x=-Math.PI/2;m.position.set((u0+u1)/2,SEA-.03,v0+700);world.add(m)}
 
  /* ---------- assets: repeated ones have a near and a far form; single big ones use smooth detail and hidden-part skipping ---------- */
- const made=new Map,form=(code,set,far)=>{const k=code+JSON.stringify(set)+far;let c=made.get(k);if(!c){const o=LIB.make(code,set,{far});o.group.traverse(m=>{if(m.isMesh){m.castShadow=!far;m.receiveShadow=true}});c={o,g:o.group,m:LIB.measure(o)};made.set(k,c)}return c};
- const put=(code,u,v,{y=LAND,deg=0,set={},near=75,farOnly=false,scale=1}={})=>{const far=form(code,set,true),lod=new T.LOD();lod.position.set(u,y,v);lod.rotation.y=deg*Math.PI/180;lod.scale.setScalar(scale);
-   if(farOnly)lod.addLevel(far.g.clone(),0);else{lod.addLevel(form(code,set,false).g.clone(),0);lod.addLevel(far.g.clone(),near*Math.max(1,far.m.size[1]/12))}world.add(lod);return lod};
+ const{mergeGeometries}=await import('three/addons/utils/BufferGeometryUtils.js');
+ /* one draw for each paint instead of one for each part: the picture stays the same, the computer asks the graphics far fewer times */
+ const compact=root=>{root.updateMatrixWorld(true);const inv=root.matrixWorld.clone().invert(),groups=new Map;root.traverse(m=>{if(!m.isMesh||m.isInstancedMesh||m.isSkinnedMesh||!m.visible||Array.isArray(m.material)||m.material.transparent||m.geometry.groups.length||m.children.length)return;let p=m.parent,shown=true;while(p&&p!==root){shown&&=p.visible;p=p.parent}if(!shown)return;
+   const key=m.material.uuid+Object.keys(m.geometry.attributes).sort().join()+m.castShadow+m.receiveShadow;let a=groups.get(key);if(!a)groups.set(key,a=[]);a.push(m)});
+  for(const list of groups.values()){if(list.length<2)continue;const geos=list.map(m=>{const g=m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone();return g.applyMatrix4(new T.Matrix4().multiplyMatrices(inv,m.matrixWorld))});const g=mergeGeometries(geos);if(!g)continue;const x=new T.Mesh(g,list[0].material);x.castShadow=list[0].castShadow;x.receiveShadow=list[0].receiveShadow;for(const m of list)m.removeFromParent();root.add(x);geos.forEach(q=>q.dispose())}return root};
+ const made=new Map,form=(code,set,far)=>{const k=code+JSON.stringify(set)+far;let c=made.get(k);if(!c){const o=LIB.make(code,set,{far});o.group.traverse(m=>{if(m.isMesh){m.castShadow=!far;m.receiveShadow=true}});o.group.userData.tag=code;const m=LIB.measure(o);compact(o.group);c={o,g:o.group,m};made.set(k,c)}return c};
+ const put=(code,u,v,{y=LAND,deg=0,set={},near=75,farOnly=false,scale=1}={})=>{const far=form(code,set,true),lod=new T.LOD();lod.userData.tag=code;lod.position.set(u,y,v);lod.rotation.y=deg*Math.PI/180;lod.scale.setScalar(scale);
+   if(farOnly){const g=far.g.clone();g.position.set(u,y,v);g.rotation.y=deg*Math.PI/180;g.scale.setScalar(scale);joinList.push(g);return g}else{lod.addLevel(form(code,set,false).g.clone(),0);lod.addLevel(far.g.clone(),near*Math.max(1,far.m.size[1]/12))}world.add(lod);return lod};
+ const joinList=[];
  const big=async(code,u,v,{y=LAND,deg=0,set={}}={})=>{let data;try{data=(await import('./seen/'+code.split('-')[0]+'.js')).default[code]}catch{}
    reseed(7);LIB.make(code,set);reseed(7);const a=LIB.make(code,set),holder=new T.Group();holder.add(a.group);a.group.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});
    const lod=await smooth(a);let seen=null;if(data&&!data.off){seen=makeSeen(a,R,{data:{...data,m:await unpack(data.m)}});if(seen.bad){bad++;seen=null}}
@@ -95,7 +102,11 @@ export async function build(){
  /* ---------- the road: the library's divided city road, end to end ---------- */
  const road=LIB.make('RD-002'),RL=24;road.group.updateMatrixWorld(true);
  const top=z=>{const h=new T.Raycaster(V3(2,9,z),V3(0,-1,0)).intersectObject(road.group,true)[0];return h?h.point.y:.1},ROADY=LAND+top(4.5),WALKY=LAND+top(9.4);
- for(let u=-432;u<=384;u+=RL){const g=road.group.clone();g.position.set(u,LAND,0);g.traverse(o=>{if(o.isMesh)o.receiveShadow=true});world.add(g)}
+ const paint=(()=>{const c=document.createElement('canvas');c.width=512;c.height=436;const q=c.getContext('2d'),px=436/20.6,band=(z0,z1,col)=>{q.fillStyle=col;q.fillRect(0,(z0+10.3)*px,512,(z1-z0)*px)};
+   band(-10.3,10.3,'#a9705c');band(-8.4,8.4,'#3d3b44');band(-1.25,1.25,'#5d8a35');for(const z of[-8.45,8.3,-1.35,1.2])band(z,z+.15,'#d9b52c');q.fillStyle='#e8e4da';for(let x=0;x<512;x+=128)for(const z of[-4.7,4.55])q.fillRect(x,(z+10.3)*px,64,.15*px);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t})();
+ const flat=new T.PlaneGeometry(RL,20.6);flat.rotateX(-Math.PI/2);flat.translate(0,top(4.5),0);const flatM=new T.MeshStandardMaterial({map:paint,roughness:.95});
+ for(const q of[road])q.group.traverse(o=>{if(o.isMesh){o.receiveShadow=true;o.castShadow=false}});
+ for(let u=-432;u<=384;u+=RL){const l=new T.LOD();l.userData.tag='road';l.position.set(u,LAND,0);l.addLevel(road.group.clone(),0);const f=new T.Mesh(flat,flatM);f.receiveShadow=true;l.addLevel(f,85);world.add(l)}
  note('road',ROADY.toFixed(2),WALKY.toFixed(2),took());
 
  /* ---------- inland front row: footpath, poles, wall, then the building, with no gap ---------- */
@@ -104,7 +115,7 @@ export async function build(){
  const wall=(u0,u1,col)=>{const L=u1-u0;if(L<.3)return;slab(u0,u1,FRONT-.22,FRONT,LAND+1.55,col,1.6).castShadow=true;slab(u0,u1,FRONT-.28,FRONT+.06,LAND+1.7,'#8d8378',.15)};
  let n=0;for(let u=-226;u<372;){const code=ROW[n%ROW.length],shop=/^CT-/.test(code),set=/^CT-/.test(code)?{}:{colour:COL[n%COL.length]},f=form(code,set,true).m,w=f.size[0];
   const hit=taken.find(([a,b])=>u<b&&u+w>a);if(hit){wall(u,hit[0],wallPaint[n%4]);u=hit[1];continue}
-  put(code,u-f.min[0],FRONT-.3-(f.min[2]+f.size[2]),{set,near:80});
+  put(code,u-f.min[0],FRONT-.3-(f.min[2]+f.size[2]),{set,near:code==='AP-001'?35:55});
   if(!shop){wall(u,u+w*.34,wallPaint[n%4]);wall(u+w*.66,u+w,wallPaint[n%4])}
   u+=w+.05;n++}
  note('front row',n,took());
@@ -120,13 +131,20 @@ export async function build(){
  /* the far hills of the town: rows again, farther away, so that the horizon is never bare */
  for(const v of[-90,-125,-165,-210])for(let u=-420,i=-v|0;u<400;u+=19,i+=3){if(cell.has(Math.round(u/15)+','+Math.round(v/15))||(u>-12&&u<68&&v>-100))continue;const code=BACK[i%BACK.length],set={colour:COL[i%COL.length]};put(code,u,v+((i*7)%9)-4,{set,farOnly:true,scale:.9})}
  note('skyline',took());
+ {const{mergeGeometries}=await import('three/addons/utils/BufferGeometryUtils.js'),groups=new Map;let kept=0;
+  for(const g of joinList){g.updateMatrixWorld(true);const cell=Math.floor(g.position.x/110)+','+Math.floor(g.position.z/90);
+   g.traverse(m=>{if(!m.isMesh)return;if(m.isInstancedMesh||Array.isArray(m.material)||m.geometry.groups.length){const c=m.clone();m.matrixWorld.decompose(c.position,c.quaternion,c.scale);c.children=[];world.add(c);kept++;return}
+    let q=m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone();q.applyMatrix4(m.matrixWorld);const key=cell+'|'+m.material.uuid+'|'+Object.keys(q.attributes).sort().join();let a=groups.get(key);if(!a)groups.set(key,a={mat:m.material,list:[]});a.list.push(q)})}
+  for(const{mat,list}of groups.values()){const geo=mergeGeometries(list);if(!geo)throw Error('could not join far buildings');const m=new T.Mesh(geo,mat);m.receiveShadow=true;m.userData.tag='joined';world.add(m);list.forEach(q=>q.dispose())}
+  note('far buildings',joinList.length,'joined into',groups.size,'meshes, kept apart',kept,took())}
 
  /* ---------- poles, lamps, trees, bushes ---------- */
+ const leaf=[lam('#4f7a35'),lam('#5f8a3c')],ball=new T.IcosahedronGeometry(1,1),blob=i=>{const g=new T.Group();for(const[x,y,z,r]of[[0,5.2,0,2.6],[1.3,4.3,.6,1.7],[-1.2,4.5,-.7,1.8]]){const m=new T.Mesh(ball,leaf[i%2]);m.position.set(x,y,z);m.scale.setScalar(r);g.add(m)}const t=new T.Mesh(new T.CylinderGeometry(.18,.25,4,6),lam('#6b4a32'));t.position.y=2;g.add(t);return g};
  const pole=form('PL-006',{},false);for(let u=-425;u<=375;u+=25){const g=pole.g.clone();g.position.set(u,LAND+.1,-11.2);world.add(g)}
  for(let u=-418;u<=372;u+=24)put('PL-013',u,10.9,{y:LAND+.1,near:60});
  for(let u=-196;u<=372;u+=12)if((u+425)%24>3)put('TR-008',u+6,11.9,{y:LAND+.1,deg:u*37%360,near:65,scale:.82+(u%5+5)%5*.03});
- for(let u=-416,i=0;u<=372;u+=12.5,i++)if(Math.abs(((u+425)%25+25)%25)>3)put(i%2?'TR-011':'TR-012',u,-11.5,{y:LAND+.1,deg:i*71%360,near:50,scale:.75});
- for(let u=-210,i=0;u<=370;u+=11.5,i++){if(u>-10&&u<66)continue;put(['TR-005','TR-007','TR-003'][i%3],u,-30.5-(i%3),{deg:i*83%360,near:55,scale:.85})}
+ for(let u=-416,i=0;u<=372;u+=12.5,i++)if(Math.abs(((u+425)%25+25)%25)>3){const l=put(i%2?'TR-011':'TR-012',u,-11.5,{y:LAND+.1,deg:i*71%360,near:35,scale:.75});l.addLevel(new T.Group(),60)}
+ for(let u=-210,i=0;u<=370;u+=11.5,i++){if(u>-10&&u<66)continue;const l=put(['TR-005','TR-007','TR-003'][i%3],u,-30.5-(i%3),{deg:i*83%360,near:40,scale:.85});l.addLevel(blob(i),105)}
  note('planting',took());
 
  /* ---------- seafront ---------- */
@@ -139,7 +157,7 @@ export async function build(){
  put('CT-015',112,44,{y:SAND});put('CT-015',-135,44,{y:SAND});
  for(const[u,v]of[[178,39],[198,43],[222,40]])put('CT-016',u,v,{y:SAND,near:80});
  for(const[u,v]of[[190,27],[214,29],[240,27]])put('CT-017',u,v,{y:SAND,near:55});
- for(let i=0;i<22;i++)put('NT-022',292+(i*13.7)%72,23+(i*7.3)%20,{y:SAND,deg:i*53,near:60,scale:.8+(i%4)*.07});
+ for(let i=0;i<22;i++)put('NT-022',292+(i*13.7)%72,23+(i*7.3)%20,{y:SAND,deg:i*53,near:170,scale:.8+(i%4)*.07});
  for(let i=0,u=-184;u<=280;u+=16,i++){if(u>-58&&u<58)continue;put('NT-023',u,25+(i%3)*1.4,{y:SAND,deg:(i%2)*180,near:45,scale:.8})}
  note('seafront',took());
 
@@ -151,7 +169,7 @@ export async function build(){
 
  /* ---------- port ---------- */
  for(const u of[-252,-318]){const g=form('PT-002',{},false).g.clone();g.position.set(u,LAND,47);world.add(g)}
- {const g=form('PT-003',{},false).g.clone();g.position.set(-285,SEA,69);world.add(g);const h=form('PT-003',{},true).g.clone();h.position.set(90,SEA,230);h.rotation.y=-.35;world.add(h)}
+ {const g=form('PT-003',{},false).g.clone();g.position.set(-285,SEA,69);world.add(g);const h=form('PT-003',{},true).g.clone();h.position.set(-40,SEA,160);h.rotation.y=-.35;world.add(h)}
  for(const[u,v]of[[-232,27],[-272,27],[-312,27],[-252,36],[-296,36],[-410,45]])put('PT-001',u,v,{near:110});
  await big('PT-006',-362,27);
  await big('PT-004',-318,-34);
@@ -166,9 +184,9 @@ export async function build(){
  const KINDS=['VH-002','VH-004','VH-053','VH-010','VH-003','VH-009','VH-007','VH-038','VH-002','VH-047','VH-052','VH-054','VH-051','VH-035'];
  const LANES=[[-3.3,1,9],[-6.3,1,6.5],[3.3,-1,9.5],[6.3,-1,6]],movers=[],SPAN=800;
  let k=0;for(const[v,dir,speed]of LANES)for(let i=0;i<13;i++,k++){const code=KINDS[(k*5+i)%KINDS.length],near=form(code,{},false),farF=form(code,{},true);
-  const lod=new T.LOD(),body=near.g.clone(),seat=(near.o.riders||[]).find(r=>r.sit)||(near.o.riders||[])[0];
+  const lod=new T.LOD();lod.userData.tag='traffic';const body=near.g.clone(),seat=(near.o.riders||[]).find(r=>r.sit)||(near.o.riders||[])[0];
   if(seat){const d=driver(WHO[k%WHO.length]);d.position.set(seat.x,seat.y,seat.z);body.add(d)}
-  lod.addLevel(body,0);lod.addLevel(farF.g.clone(),70);world.add(lod);movers.push({lod,v,dir,speed,s:i*SPAN/13+(k*13)%23})}
+  lod.addLevel(body,0);lod.addLevel(farF.g.clone(),55);{const b=new T.Group(),n=near.m,col=['#c9403a','#e8e4da','#e8b92a','#2f5f8a','#4a4a52'][k%5];for(const[w,h,y,c]of[[1,.55,.33,col],[.62,.4,.78,'#3a4652']]){const q=new T.Mesh(new T.BoxGeometry(n.size[0]*w,n.size[1]*h,n.size[2]*.92),lam(c));q.position.y=n.size[1]*y;b.add(q)}lod.addLevel(b,150)}world.add(lod);movers.push({lod,v,dir,speed,s:i*SPAN/13+(k*13)%23})}
  ticks.push(t=>{for(const m of movers){const u=-420+(((m.s+m.dir*m.speed*t)%SPAN)+SPAN)%SPAN;m.lod.position.set(u,ROADY+.01,m.v);m.lod.rotation.y=m.dir>0?0:Math.PI;m.lod.visible=u<388}});
  note('traffic',k,took());
 
@@ -189,6 +207,7 @@ export async function build(){
  const sunDir=st.sun.position.clone().sub(st.c).normalize(),gl=R.getContext(),px=new Uint8Array(4);
  note('built',took(),'hidden-part data mismatched:',bad);
 
+ Object.assign(dbg,{world,cam,R,st,ticks,smart,plane,boat,CAM});
  return f=>{const{s,eye,look}=view(f),t=f/FPS;cam.fov=s.fov;cam.position.copy(eye);cam.lookAt(look);cam.updateProjectionMatrix();cam.updateMatrixWorld(true);CAM.copy(eye);
   for(const k of ticks)k(t);
   /* shadows follow the view: tight near the ground, wide from the air */
@@ -196,5 +215,6 @@ export async function build(){
   Object.assign(st.sun.shadow.camera,{left:-half,right:half,top:half,bottom:-half,near:1,far:520});st.sun.shadow.camera.updateProjectionMatrix();st.sun.shadow.normalBias=Math.max(.02,half/2048*2.3);
   st.sun.target.position.copy(focus);st.sun.position.copy(focus).addScaledVector(sunDir,260);st.sun.target.updateMatrixWorld();
   st.sync();st.S.fog.near=260;st.S.fog.far=1100;
-  plane.update(cam);boat.update(cam);for(const k of smart)k(cam);
+  const inside=boat.update(cam)==='interior';for(const c of world.children)if(c!==boat.group){c.userData.was??=c.visible;c.visible=!inside&&c.userData.was}
+  st.sun.castShadow=!inside;if(!inside){plane.update(cam);for(const k of smart)k(cam)}
   st.render();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);if(gl.isContextLost())throw Error('graphics context lost');return R.domElement.toDataURL('image/jpeg',.92)}}
