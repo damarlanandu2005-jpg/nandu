@@ -1,0 +1,2233 @@
+[p0 +18s] STATS library loaded 0s
+[p0 +19s] STATS road 1.45 1.59 1s
+[p0 +26s] STATS front row 35 8s
+[p0 +28s] STATS map buildings 93 10s
+[p0 +28s] STATS skyline 10s
+[p0 +28s] STATS far buildings 243 joined into 764 meshes, kept apart 0 11s
+[p0 +42s] STATS planting 24s
+[p0 +42s] STATS seafront 24s
+[p0 +44s] STATS big LM-013 skips hidden parts 26s
+[p0 +44s] STATS big LM-016 skips hidden parts 26s
+[p0 +45s] STATS big PT-006 skips hidden parts 28s
+[p0 +46s] STATS big PT-004 skips hidden parts 28s
+[p0 +46s] STATS big PT-005 skips hidden parts 29s
+[p0 +47s] STATS port 29s
+[p0 +49s] STATS traffic 52 31s
+[p0 +49s] STATS people 169 31s
+[p0 +49s] STATS built 31s hidden-part data mismatched: 0
+[p0 +82s] frame 0 33.0s
+[p0 +95s] frame 20 13.2s
+[p0 +104s] frame 40 8.2s
+[p0 +111s] frame 60 7.3s
+[p0 +117s] frame 80 5.9s
+[p0 +122s] frame 100 4.8s
+[p0 +127s] frame 120 5.4s
+[p0 +132s] frame 140 5.4s
+[p0 +140s] frame 160 7.4s
+[p0 +148s] frame 180 8.1s
+[p0 +157s] frame 200 8.8s
+[p0 +166s] frame 220 8.8s
+[p0 +175s] frame 240 9.8s
+[p0 +196s] frame 260 20.9s
+[p0 +289s] frame 280 93.0s
+[p0 +407s] frame 300 117.7s
+[p0 +528s] frame 320 121.6s
+[p0 +649s] frame 340 120.3s
+[p0 +756s] frame 360 107.2s
+[p0 +811s] frame 380 55.4s
+[p0 +938s] frame 400 126.9s
+[p0 +986s] frame 420 47.8s
+[p0 +1026s] frame 440 40.1s
+[p0 +1066s] frame 460 39.4s
+[p0 +1113s] frame 480 47.3s
+[p0 +1162s] frame 500 48.7s
+[p0 +1211s] frame 520 49.2s
+[p0 +1267s] frame 540 56.0s
+[p0 +1327s] frame 560 60.5s
+[p0 +1389s] frame 580 62.2s
+[p0 +1484s] frame 600 94.8s
+[p0 +1542s] frame 620 58.0s
+[p0 +1612s] frame 640 69.3s
+[p0 +1739s] frame 660 127.4s
+[p0 +1904s] frame 680 164.9s
+[p0 +2001s] frame 700 97.5s
+[p0 +2069s] frame 720 68.1s
+[p0 +2146s] frame 740 76.9s
+[p0 +2193s] frame 760 46.8s
+[p0 +2219s] frame 780 25.9s
+[p0 +2231s] frame 800 12.0s
+[p0 +2257s] frame 820 25.9s
+[p0 +2301s] frame 840 44.1s
+[p0 +2370s] frame 860 68.5s
+[p0 +2460s] frame 880 90.3s
+[p0 +2535s] frame 900 74.9s
+[p0 +2592s] frame 920 57.5s
+[p0 +2645s] frame 940 52.4s
+[p0 +2670s] frame 960 25.2s
+[p0 +2693s] frame 980 23.3s
+[p0 +2737s] frame 1000 43.9s
+[p0 +2768s] frame 1020 31.0s
+[p0 +2793s] frame 1040 24.4s
+[p0 +2812s] frame 1060 19.3s
+[p0 +2831s] frame 1080 18.8s
+[p0 +2851s] frame 1100 20.2s
+[p0 +2873s] frame 1120 22.3s
+[p0 +2891s] frame 1140 17.7s
+[p0 +2923s] frame 1160 31.7s
+[p0 +2943s] frame 1180 20.9s
+[p0 +2959s] frame 1200 15.6s
+[p0 +2975s] frame 1220 15.8s
+[p0 +2994s] frame 1240 19.4s
+[p0 +3010s] frame 1260 15.4s
+[p0 +3024s] frame 1280 14.6s
+[p0 +3029s] frame 1300 4.7s
+[p0 +3035s] frame 1320 5.9s
+[p0 +3041s] frame 1340 5.9s
+[p0 +3047s] frame 1360 6.2s
+[p0 +3053s] frame 1380 6.2s
+[p0 +3060s] frame 1400 6.4s
+[p0 +3066s] frame 1420 6.5s
+[p0 +3073s] frame 1440 6.7s
+[p0 +3079s] frame 1460 6.4s
+[p0 +3085s] frame 1480 6.2s
+[p0 +3092s] frame 1500 6.3s
+[p0 +3098s] frame 1520 6.3s
+[p0 +3104s] frame 1540 6.3s
+[p0 +3111s] frame 1560 6.3s
+[p0 +3117s] frame 1580 6.5s
+[p0 +3123s] frame 1600 6.4s
+[p0 +3130s] frame 1620 6.7s
+[p0 +3143s] frame 1640 13.2s
+[p0 +3153s] frame 1660 9.2s
+[p0 +3157s] frame 1680 4.5s
+[p0 +3162s] frame 1700 4.4s
+[p0 +3169s] frame 1720 7.9s
+[p0 +3179s] frame 1740 9.6s
+[p0 +3190s] frame 1760 11.0s
+[p0 +3198s] frame 1780 8.2s
+[p0 +3207s] frame 1800 8.7s
+[p0 +3218s] frame 1820 11.5s
+[p0 +3229s] frame 1840 11.1s
+[p0 +3241s] frame 1860 11.3s
+[p0 +3241s] PASS
+[p1 +12s] STATS library loaded 0s
+[p1 +14s] STATS road 1.45 1.59 1s
+[p1 +23s] STATS front row 35 11s
+[p1 +27s] STATS map buildings 93 15s
+[p1 +27s] STATS skyline 15s
+[p1 +27s] STATS far buildings 243 joined into 764 meshes, kept apart 0 15s
+[p1 +44s] STATS planting 32s
+[p1 +44s] STATS seafront 32s
+[p1 +47s] STATS big LM-013 skips hidden parts 34s
+[p1 +47s] STATS big LM-016 skips hidden parts 34s
+[p1 +49s] STATS big PT-006 skips hidden parts 36s
+[p1 +49s] STATS big PT-004 skips hidden parts 36s
+[p1 +50s] STATS big PT-005 skips hidden parts 38s
+[p1 +51s] STATS port 38s
+[p1 +54s] STATS traffic 52 42s
+[p1 +54s] STATS people 169 42s
+[p1 +54s] STATS built 42s hidden-part data mismatched: 0
+[p1 +102s] frame 1 47.8s
+[p1 +123s] frame 21 21.2s
+[p1 +137s] frame 41 14.2s
+[p1 +150s] frame 61 12.8s
+[p1 +160s] frame 81 10.0s
+[p1 +169s] frame 101 8.4s
+[p1 +178s] frame 121 9.4s
+[p1 +187s] frame 141 9.1s
+[p1 +200s] frame 161 12.5s
+[p1 +214s] frame 181 14.5s
+[p1 +230s] frame 201 15.8s
+[p1 +245s] frame 221 15.2s
+[p1 +262s] frame 241 17.2s
+[p1 +297s] frame 261 34.8s
+[p1 +448s] frame 281 150.4s
+[p1 +625s] frame 301 177.8s
+[p1 +828s] frame 321 203.0s
+[p1 +1008s] frame 341 179.6s
+[p1 +1089s] frame 361 80.9s
+[p1 +1185s] frame 381 95.6s
+[p1 +1387s] frame 401 202.6s
+[p1 +1476s] frame 421 89.0s
+[p1 +1551s] frame 441 74.6s
+[p1 +1610s] frame 461 58.9s
+[p1 +1678s] frame 481 68.8s
+[p1 +1750s] frame 501 71.7s
+[p1 +1824s] frame 521 74.0s
+[p1 +1872s] frame 541 47.4s
+[p1 +1965s] frame 561 93.6s
+[p1 +2061s] frame 581 95.4s
+[p1 +2266s] frame 601 205.4s
+[p1 +2375s] frame 621 109.0s
+[p1 +2503s] frame 641 128.2s
+[p1 +2724s] frame 661 220.8s
+[p1 +2985s] frame 681 261.0s
+[p1 +3149s] frame 701 164.4s
+[p1 +3308s] frame 721 158.8s
+[p1 +3483s] frame 741 174.9s
+[p1 +3524s] frame 761 40.7s
+[p1 +3559s] frame 781 35.4s
+[p1 +3578s] frame 801 18.4s
+[p1 +3629s] frame 821 51.4s
+[p1 +3689s] frame 841 60.0s
+[p1 +3784s] frame 861 95.5s
+[p1 +3911s] frame 881 126.1s
+[p1 +4024s] frame 901 113.5s
+[p1 +4112s] frame 921 88.0s
+[p1 +4197s] frame 941 85.0s
+[p1 +4236s] frame 961 39.1s
+[p1 +4273s] frame 981 36.6s
+[p1 +4332s] frame 1001 59.7s
+[p1 +4395s] frame 1021 62.5s
+[p1 +4433s] frame 1041 37.7s
+[p1 +4464s] frame 1061 31.3s
+[p1 +4494s] frame 1081 29.6s
+[p1 +4525s] frame 1101 31.9s
+[p1 +4560s] frame 1121 34.5s
+[p1 +4585s] frame 1141 25.6s
+[p1 +4617s] frame 1161 31.7s
+[p1 +4637s] frame 1181 19.4s
+[p1 +4681s] frame 1201 44.3s
+[p1 +4705s] frame 1221 24.3s
+[p1 +4733s] frame 1241 27.5s
+[p1 +4756s] frame 1261 23.5s
+[p1 +4779s] frame 1281 23.0s
+[p1 +4785s] frame 1301 6.4s
+[p1 +4793s] frame 1321 7.7s
+[p1 +4801s] frame 1341 7.6s
+[p1 +4809s] frame 1361 7.9s
+[p1 +4816s] frame 1381 7.7s
+[p1 +4825s] frame 1401 8.2s
+[p1 +4833s] frame 1421 8.3s
+[p1 +4841s] frame 1441 8.4s
+[p1 +4850s] frame 1461 8.1s
+[p1 +4857s] frame 1481 7.7s
+[p1 +4865s] frame 1501 8.2s
+[p1 +4873s] frame 1521 7.9s
+[p1 +4881s] frame 1541 8.0s
+[p1 +4889s] frame 1561 7.9s
+[p1 +4897s] frame 1581 8.1s
+[p1 +4905s] frame 1601 8.0s
+[p1 +4913s] frame 1621 8.0s
+[p1 +4931s] frame 1641 17.6s
+[p1 +4944s] frame 1661 13.1s
+[p1 +4952s] frame 1681 7.9s
+[p1 +4960s] frame 1701 8.0s
+[p1 +4973s] frame 1721 13.1s
+[p1 +4988s] frame 1741 14.9s
+[p1 +5005s] frame 1761 17.3s
+[p1 +5018s] frame 1781 12.8s
+[p1 +5033s] frame 1801 15.1s
+[p1 +5053s] frame 1821 19.9s
+[p1 +5073s] frame 1841 19.7s
+[p1 +5093s] frame 1861 20.1s
+[p1 +5094s] PASS
+[p10 +1s] STATS library loaded 0s
+[p10 +2s] STATS road 1.45 1.59 1s
+[p10 +8s] STATS front row 35 7s
+[p10 +11s] STATS map buildings 93 10s
+[p10 +11s] STATS skyline 10s
+[p10 +11s] STATS far buildings 243 joined into 764 meshes, kept apart 0 10s
+[p10 +21s] STATS planting 20s
+[p10 +21s] STATS seafront 20s
+[p10 +23s] STATS big LM-013 skips hidden parts 22s
+[p10 +23s] STATS big LM-016 skips hidden parts 22s
+[p10 +24s] STATS big PT-006 skips hidden parts 23s
+[p10 +24s] STATS big PT-004 skips hidden parts 23s
+[p10 +25s] STATS big PT-005 skips hidden parts 24s
+[p10 +25s] STATS port 24s
+[p10 +27s] STATS traffic 52 26s
+[p10 +27s] STATS people 169 26s
+[p10 +27s] STATS built 26s hidden-part data mismatched: 0
+[p10 +56s] frame 10 28.6s
+[p10 +67s] frame 30 10.6s
+[p10 +72s] frame 50 5.8s
+[p10 +78s] frame 70 5.5s
+[p10 +82s] frame 90 4.2s
+[p10 +87s] frame 110 4.5s
+[p10 +91s] frame 130 4.2s
+[p10 +97s] frame 150 5.9s
+[p10 +103s] frame 170 6.1s
+[p10 +109s] frame 190 6.4s
+[p10 +117s] frame 210 7.6s
+[p10 +124s] frame 230 7.1s
+[p10 +140s] frame 250 15.8s
+[p10 +226s] frame 270 86.5s
+[p10 +343s] frame 290 116.8s
+[p10 +456s] frame 310 112.9s
+[p10 +595s] frame 330 139.0s
+[p10 +632s] frame 350 37.2s
+[p10 +761s] frame 370 128.8s
+[p10 +878s] frame 390 116.6s
+[p10 +1009s] frame 410 131.7s
+[p10 +1046s] frame 430 36.5s
+[p10 +1150s] frame 450 104.3s
+[p10 +1201s] frame 470 50.5s
+[p10 +1254s] frame 490 53.2s
+[p10 +1313s] frame 510 59.0s
+[p10 +1372s] frame 530 58.9s
+[p10 +1428s] frame 550 56.2s
+[p10 +1451s] frame 570 22.8s
+[p10 +1472s] frame 590 21.8s
+[p10 +1522s] frame 610 49.9s
+[p10 +1658s] frame 630 135.6s
+[p10 +1803s] frame 650 145.6s
+[p10 +1894s] frame 670 90.8s
+[p10 +1952s] frame 690 57.8s
+[p10 +2037s] frame 710 84.5s
+[p10 +2112s] frame 730 75.8s
+[p10 +2166s] frame 750 54.0s
+[p10 +2197s] frame 770 31.0s
+[p10 +2222s] frame 790 24.3s
+[p10 +2246s] frame 810 24.6s
+[p10 +2285s] frame 830 38.5s
+[p10 +2328s] frame 850 43.5s
+[p10 +2383s] frame 870 54.4s
+[p10 +2461s] frame 890 78.8s
+[p10 +2559s] frame 910 97.8s
+[p10 +2637s] frame 930 77.4s
+[p10 +2721s] frame 950 84.8s
+[p10 +2742s] frame 970 20.9s
+[p10 +2757s] frame 990 15.1s
+[p10 +2795s] frame 1010 38.1s
+[p10 +2815s] frame 1030 20.0s
+[p10 +2830s] frame 1050 15.0s
+[p10 +2845s] frame 1070 14.9s
+[p10 +2886s] frame 1090 41.2s
+[p10 +2904s] frame 1110 17.2s
+[p10 +2925s] frame 1130 21.5s
+[p10 +2944s] frame 1150 19.0s
+[p10 +2962s] frame 1170 17.6s
+[p10 +2972s] frame 1190 10.5s
+[p10 +2985s] frame 1210 12.7s
+[p10 +2998s] frame 1230 13.1s
+[p10 +3010s] frame 1250 11.6s
+[p10 +3021s] frame 1270 11.9s
+[p10 +3032s] frame 1290 10.9s
+[p10 +3037s] frame 1310 4.4s
+[p10 +3041s] frame 1330 4.5s
+[p10 +3046s] frame 1350 4.6s
+[p10 +3051s] frame 1370 4.9s
+[p10 +3056s] frame 1390 4.9s
+[p10 +3061s] frame 1410 4.9s
+[p10 +3066s] frame 1430 5.0s
+[p10 +3071s] frame 1450 4.9s
+[p10 +3075s] frame 1470 4.8s
+[p10 +3080s] frame 1490 4.7s
+[p10 +3085s] frame 1510 5.0s
+[p10 +3090s] frame 1530 4.6s
+[p10 +3094s] frame 1550 4.6s
+[p10 +3099s] frame 1570 5.0s
+[p10 +3104s] frame 1590 4.9s
+[p10 +3109s] frame 1610 5.2s
+[p10 +3114s] frame 1630 4.9s
+[p10 +3125s] frame 1650 10.7s
+[p10 +3131s] frame 1670 6.5s
+[p10 +3135s] frame 1690 3.8s
+[p10 +3142s] frame 1710 6.4s
+[p10 +3149s] frame 1730 7.4s
+[p10 +3158s] frame 1750 9.5s
+[p10 +3167s] frame 1770 8.1s
+[p10 +3172s] frame 1790 5.7s
+[p10 +3181s] frame 1810 8.8s
+[p10 +3189s] frame 1830 8.5s
+[p10 +3198s] frame 1850 8.7s
+[p10 +3207s] frame 1870 8.6s
+[p10 +3208s] PASS
+[p11 +13s] STATS library loaded 0s
+[p11 +13s] STATS road 1.45 1.59 1s
+[p11 +20s] STATS front row 35 7s
+[p11 +23s] STATS map buildings 93 10s
+[p11 +23s] STATS skyline 10s
+[p11 +23s] STATS far buildings 243 joined into 764 meshes, kept apart 0 10s
+[p11 +37s] STATS planting 24s
+[p11 +37s] STATS seafront 24s
+[p11 +39s] STATS big LM-013 skips hidden parts 26s
+[p11 +39s] STATS big LM-016 skips hidden parts 26s
+[p11 +40s] STATS big PT-006 skips hidden parts 27s
+[p11 +40s] STATS big PT-004 skips hidden parts 27s
+[p11 +41s] STATS big PT-005 skips hidden parts 28s
+[p11 +41s] STATS port 29s
+[p11 +44s] STATS traffic 52 31s
+[p11 +44s] STATS people 169 31s
+[p11 +44s] STATS built 31s hidden-part data mismatched: 0
+[p11 +76s] frame 11 32.3s
+[p11 +89s] frame 31 12.7s
+[p11 +96s] frame 51 7.2s
+[p11 +102s] frame 71 6.5s
+[p11 +107s] frame 91 5.1s
+[p11 +113s] frame 111 5.4s
+[p11 +118s] frame 131 5.2s
+[p11 +125s] frame 151 7.0s
+[p11 +132s] frame 171 7.3s
+[p11 +140s] frame 191 8.0s
+[p11 +150s] frame 211 9.1s
+[p11 +158s] frame 231 8.6s
+[p11 +177s] frame 251 18.4s
+[p11 +272s] frame 271 95.8s
+[p11 +389s] frame 291 117.1s
+[p11 +502s] frame 311 112.4s
+[p11 +633s] frame 331 131.6s
+[p11 +678s] frame 351 44.2s
+[p11 +793s] frame 371 115.6s
+[p11 +904s] frame 391 110.9s
+[p11 +1032s] frame 411 127.7s
+[p11 +1075s] frame 431 43.7s
+[p11 +1166s] frame 451 90.9s
+[p11 +1206s] frame 471 40.0s
+[p11 +1250s] frame 491 43.5s
+[p11 +1283s] frame 511 33.4s
+[p11 +1334s] frame 531 50.3s
+[p11 +1391s] frame 551 57.7s
+[p11 +1419s] frame 571 27.1s
+[p11 +1445s] frame 591 26.6s
+[p11 +1505s] frame 611 60.1s
+[p11 +1574s] frame 631 68.8s
+[p11 +1723s] frame 651 149.2s
+[p11 +1827s] frame 671 103.6s
+[p11 +1896s] frame 691 69.2s
+[p11 +1958s] frame 711 62.6s
+[p11 +2035s] frame 731 76.5s
+[p11 +2090s] frame 751 54.8s
+[p11 +2124s] frame 771 34.5s
+[p11 +2150s] frame 791 25.9s
+[p11 +2177s] frame 811 26.7s
+[p11 +2218s] frame 831 40.9s
+[p11 +2287s] frame 851 69.0s
+[p11 +2380s] frame 871 93.6s
+[p11 +2445s] frame 891 64.5s
+[p11 +2543s] frame 911 98.2s
+[p11 +2579s] frame 931 36.2s
+[p11 +2668s] frame 951 88.4s
+[p11 +2692s] frame 971 24.1s
+[p11 +2710s] frame 991 18.5s
+[p11 +2752s] frame 1011 41.7s
+[p11 +2795s] frame 1031 43.0s
+[p11 +2813s] frame 1051 18.3s
+[p11 +2832s] frame 1071 18.5s
+[p11 +2856s] frame 1091 23.8s
+[p11 +2877s] frame 1111 21.1s
+[p11 +2901s] frame 1131 24.2s
+[p11 +2917s] frame 1151 15.6s
+[p11 +2935s] frame 1171 18.8s
+[p11 +2948s] frame 1191 12.7s
+[p11 +2964s] frame 1211 15.5s
+[p11 +2980s] frame 1231 16.6s
+[p11 +2995s] frame 1251 15.1s
+[p11 +3010s] frame 1271 14.9s
+[p11 +3024s] frame 1291 13.7s
+[p11 +3029s] frame 1311 5.2s
+[p11 +3035s] frame 1331 6.0s
+[p11 +3041s] frame 1351 6.0s
+[p11 +3047s] frame 1371 6.2s
+[p11 +3054s] frame 1391 6.3s
+[p11 +3060s] frame 1411 6.4s
+[p11 +3067s] frame 1431 6.5s
+[p11 +3073s] frame 1451 6.5s
+[p11 +3079s] frame 1471 6.4s
+[p11 +3086s] frame 1491 6.3s
+[p11 +3092s] frame 1511 6.5s
+[p11 +3098s] frame 1531 6.1s
+[p11 +3105s] frame 1551 6.2s
+[p11 +3111s] frame 1571 6.4s
+[p11 +3117s] frame 1591 6.3s
+[p11 +3124s] frame 1611 6.4s
+[p11 +3130s] frame 1631 5.8s
+[p11 +3143s] frame 1651 13.4s
+[p11 +3151s] frame 1671 8.1s
+[p11 +3156s] frame 1691 4.9s
+[p11 +3163s] frame 1711 7.2s
+[p11 +3172s] frame 1731 9.1s
+[p11 +3183s] frame 1751 10.7s
+[p11 +3193s] frame 1771 9.7s
+[p11 +3200s] frame 1791 7.0s
+[p11 +3210s] frame 1811 10.4s
+[p11 +3220s] frame 1831 10.5s
+[p11 +3231s] frame 1851 10.9s
+[p11 +3242s] frame 1871 11.1s
+[p11 +3243s] PASS
+[p12 +9s] STATS library loaded 0s
+[p12 +10s] STATS road 1.45 1.59 1s
+[p12 +19s] STATS front row 35 11s
+[p12 +24s] STATS map buildings 93 15s
+[p12 +24s] STATS skyline 15s
+[p12 +24s] STATS far buildings 243 joined into 764 meshes, kept apart 0 15s
+[p12 +40s] STATS planting 31s
+[p12 +40s] STATS seafront 31s
+[p12 +42s] STATS big LM-013 skips hidden parts 33s
+[p12 +42s] STATS big LM-016 skips hidden parts 34s
+[p12 +44s] STATS big PT-006 skips hidden parts 35s
+[p12 +44s] STATS big PT-004 skips hidden parts 36s
+[p12 +46s] STATS big PT-005 skips hidden parts 37s
+[p12 +46s] STATS port 38s
+[p12 +49s] STATS traffic 52 41s
+[p12 +49s] STATS people 169 41s
+[p12 +50s] STATS built 41s hidden-part data mismatched: 0
+[p12 +97s] frame 12 47.5s
+[p12 +118s] frame 32 20.3s
+[p12 +130s] frame 52 12.9s
+[p12 +142s] frame 72 11.4s
+[p12 +151s] frame 92 8.9s
+[p12 +160s] frame 112 9.4s
+[p12 +169s] frame 132 9.4s
+[p12 +182s] frame 152 12.1s
+[p12 +195s] frame 172 13.0s
+[p12 +209s] frame 192 14.9s
+[p12 +226s] frame 212 16.0s
+[p12 +241s] frame 232 15.5s
+[p12 +272s] frame 252 31.4s
+[p12 +432s] frame 272 159.6s
+[p12 +621s] frame 292 189.0s
+[p12 +821s] frame 312 199.8s
+[p12 +1026s] frame 332 205.4s
+[p12 +1109s] frame 352 82.7s
+[p12 +1290s] frame 372 180.8s
+[p12 +1464s] frame 392 174.2s
+[p12 +1666s] frame 412 202.2s
+[p12 +1833s] frame 432 167.0s
+[p12 +1898s] frame 452 64.7s
+[p12 +1959s] frame 472 61.0s
+[p12 +2028s] frame 492 68.8s
+[p12 +2082s] frame 512 54.0s
+[p12 +2128s] frame 532 46.3s
+[p12 +2221s] frame 552 92.8s
+[p12 +2269s] frame 572 48.0s
+[p12 +2319s] frame 592 49.6s
+[p12 +2525s] frame 612 207.0s
+[p12 +2652s] frame 632 126.1s
+[p12 +2904s] frame 652 252.8s
+[p12 +3103s] frame 672 199.1s
+[p12 +3245s] frame 692 141.3s
+[p12 +3369s] frame 712 124.6s
+[p12 +3505s] frame 732 135.9s
+[p12 +3547s] frame 752 41.7s
+[p12 +3592s] frame 772 45.1s
+[p12 +3626s] frame 792 33.7s
+[p12 +3662s] frame 812 36.0s
+[p12 +3714s] frame 832 52.1s
+[p12 +3804s] frame 852 90.2s
+[p12 +3935s] frame 872 130.8s
+[p12 +4040s] frame 892 105.5s
+[p12 +4183s] frame 912 142.7s
+[p12 +4278s] frame 932 95.2s
+[p12 +4373s] frame 952 94.6s
+[p12 +4412s] frame 972 38.7s
+[p12 +4440s] frame 992 28.2s
+[p12 +4500s] frame 1012 60.0s
+[p12 +4563s] frame 1032 63.3s
+[p12 +4593s] frame 1052 29.6s
+[p12 +4623s] frame 1072 30.1s
+[p12 +4670s] frame 1092 47.6s
+[p12 +4704s] frame 1112 33.6s
+[p12 +4741s] frame 1132 37.2s
+[p12 +4772s] frame 1152 31.3s
+[p12 +4802s] frame 1172 29.3s
+[p12 +4821s] frame 1192 19.7s
+[p12 +4847s] frame 1212 25.2s
+[p12 +4873s] frame 1232 25.9s
+[p12 +4896s] frame 1252 23.6s
+[p12 +4920s] frame 1272 23.7s
+[p12 +4941s] frame 1292 21.6s
+[p12 +4948s] frame 1312 6.7s
+[p12 +4956s] frame 1332 7.8s
+[p12 +4964s] frame 1352 7.7s
+[p12 +4972s] frame 1372 8.2s
+[p12 +4980s] frame 1392 8.2s
+[p12 +4988s] frame 1412 8.2s
+[p12 +4997s] frame 1432 8.3s
+[p12 +5005s] frame 1452 8.1s
+[p12 +5013s] frame 1472 8.0s
+[p12 +5021s] frame 1492 8.0s
+[p12 +5029s] frame 1512 8.3s
+[p12 +5037s] frame 1532 7.8s
+[p12 +5045s] frame 1552 7.9s
+[p12 +5053s] frame 1572 8.2s
+[p12 +5061s] frame 1592 8.0s
+[p12 +5069s] frame 1612 8.1s
+[p12 +5087s] frame 1632 18.5s
+[p12 +5101s] frame 1652 14.1s
+[p12 +5109s] frame 1672 8.0s
+[p12 +5117s] frame 1692 7.6s
+[p12 +5129s] frame 1712 12.2s
+[p12 +5145s] frame 1732 15.3s
+[p12 +5162s] frame 1752 17.4s
+[p12 +5177s] frame 1772 15.3s
+[p12 +5190s] frame 1792 12.2s
+[p12 +5209s] frame 1812 19.5s
+[p12 +5228s] frame 1832 19.4s
+[p12 +5248s] frame 1852 19.7s
+[p12 +5249s] PASS
+[p13 +10s] STATS library loaded 0s
+[p13 +11s] STATS road 1.45 1.59 1s
+[p13 +18s] STATS front row 35 8s
+[p13 +21s] STATS map buildings 93 11s
+[p13 +21s] STATS skyline 11s
+[p13 +21s] STATS far buildings 243 joined into 764 meshes, kept apart 0 12s
+[p13 +34s] STATS planting 24s
+[p13 +34s] STATS seafront 24s
+[p13 +35s] STATS big LM-013 skips hidden parts 26s
+[p13 +35s] STATS big LM-016 skips hidden parts 26s
+[p13 +37s] STATS big PT-006 skips hidden parts 27s
+[p13 +37s] STATS big PT-004 skips hidden parts 27s
+[p13 +38s] STATS big PT-005 skips hidden parts 28s
+[p13 +38s] STATS port 29s
+[p13 +41s] STATS traffic 52 31s
+[p13 +41s] STATS people 169 31s
+[p13 +41s] STATS built 31s hidden-part data mismatched: 0
+[p13 +76s] frame 13 34.9s
+[p13 +88s] frame 33 12.1s
+[p13 +95s] frame 53 7.0s
+[p13 +101s] frame 73 6.0s
+[p13 +106s] frame 93 4.9s
+[p13 +111s] frame 113 5.4s
+[p13 +116s] frame 133 5.2s
+[p13 +123s] frame 153 7.1s
+[p13 +131s] frame 173 7.4s
+[p13 +139s] frame 193 8.1s
+[p13 +147s] frame 213 8.6s
+[p13 +156s] frame 233 8.7s
+[p13 +176s] frame 253 19.6s
+[p13 +282s] frame 273 105.7s
+[p13 +421s] frame 293 139.5s
+[p13 +581s] frame 313 159.6s
+[p13 +754s] frame 333 173.1s
+[p13 +795s] frame 353 41.3s
+[p13 +954s] frame 373 159.2s
+[p13 +1002s] frame 393 47.4s
+[p13 +1174s] frame 413 172.4s
+[p13 +1319s] frame 433 145.0s
+[p13 +1444s] frame 453 125.2s
+[p13 +1504s] frame 473 60.3s
+[p13 +1568s] frame 493 63.8s
+[p13 +1608s] frame 513 40.2s
+[p13 +1635s] frame 533 26.3s
+[p13 +1712s] frame 553 77.6s
+[p13 +1791s] frame 573 78.6s
+[p13 +1819s] frame 593 27.9s
+[p13 +1990s] frame 613 171.5s
+[p13 +2177s] frame 633 187.0s
+[p13 +2261s] frame 653 83.4s
+[p13 +2411s] frame 673 150.2s
+[p13 +2484s] frame 693 72.6s
+[p13 +2547s] frame 713 63.7s
+[p13 +2634s] frame 733 86.6s
+[p13 +2669s] frame 753 35.0s
+[p13 +2710s] frame 773 40.7s
+[p13 +2741s] frame 793 31.2s
+[p13 +2773s] frame 813 32.2s
+[p13 +2826s] frame 833 52.8s
+[p13 +2907s] frame 853 80.9s
+[p13 +3009s] frame 873 102.3s
+[p13 +3081s] frame 893 72.5s
+[p13 +3198s] frame 913 116.3s
+[p13 +3271s] frame 933 72.8s
+[p13 +3337s] frame 953 66.3s
+[p13 +3362s] frame 973 25.5s
+[p13 +3379s] frame 993 16.8s
+[p13 +3431s] frame 1013 51.3s
+[p13 +3483s] frame 1033 52.8s
+[p13 +3517s] frame 1053 34.2s
+[p13 +3536s] frame 1073 18.5s
+[p13 +3554s] frame 1093 17.7s
+[p13 +3575s] frame 1113 21.0s
+[p13 +3600s] frame 1133 25.0s
+[p13 +3622s] frame 1153 22.3s
+[p13 +3643s] frame 1173 20.7s
+[p13 +3654s] frame 1193 11.8s
+[p13 +3669s] frame 1213 14.6s
+[p13 +3686s] frame 1233 16.5s
+[p13 +3700s] frame 1253 14.3s
+[p13 +3714s] frame 1273 14.3s
+[p13 +3727s] frame 1293 12.6s
+[p13 +3732s] frame 1313 5.1s
+[p13 +3737s] frame 1333 5.3s
+[p13 +3743s] frame 1353 5.5s
+[p13 +3748s] frame 1373 5.8s
+[p13 +3755s] frame 1393 6.1s
+[p13 +3761s] frame 1413 5.9s
+[p13 +3766s] frame 1433 5.9s
+[p13 +3772s] frame 1453 5.8s
+[p13 +3778s] frame 1473 5.7s
+[p13 +3784s] frame 1493 5.8s
+[p13 +3790s] frame 1513 5.9s
+[p13 +3795s] frame 1533 5.6s
+[p13 +3801s] frame 1553 5.8s
+[p13 +3807s] frame 1573 6.1s
+[p13 +3813s] frame 1593 5.9s
+[p13 +3819s] frame 1613 5.8s
+[p13 +3831s] frame 1633 12.1s
+[p13 +3840s] frame 1653 9.2s
+[p13 +3844s] frame 1673 4.4s
+[p13 +3849s] frame 1693 4.3s
+[p13 +3856s] frame 1713 7.6s
+[p13 +3865s] frame 1733 8.6s
+[p13 +3875s] frame 1753 10.3s
+[p13 +3883s] frame 1773 8.3s
+[p13 +3890s] frame 1793 6.8s
+[p13 +3902s] frame 1813 11.3s
+[p13 +3912s] frame 1833 10.3s
+[p13 +3922s] frame 1853 10.5s
+[p13 +3924s] PASS
+[p14 +13s] STATS library loaded 0s
+[p14 +14s] STATS road 1.45 1.59 1s
+[p14 +22s] STATS front row 35 9s
+[p14 +25s] STATS map buildings 93 13s
+[p14 +25s] STATS skyline 13s
+[p14 +25s] STATS far buildings 243 joined into 764 meshes, kept apart 0 13s
+[p14 +38s] STATS planting 25s
+[p14 +38s] STATS seafront 25s
+[p14 +40s] STATS big LM-013 skips hidden parts 27s
+[p14 +40s] STATS big LM-016 skips hidden parts 27s
+[p14 +41s] STATS big PT-006 skips hidden parts 29s
+[p14 +41s] STATS big PT-004 skips hidden parts 29s
+[p14 +42s] STATS big PT-005 skips hidden parts 30s
+[p14 +43s] STATS port 30s
+[p14 +46s] STATS traffic 52 33s
+[p14 +46s] STATS people 169 33s
+[p14 +46s] STATS built 33s hidden-part data mismatched: 0
+[p14 +85s] frame 14 39.2s
+[p14 +100s] frame 34 15.2s
+[p14 +110s] frame 54 9.8s
+[p14 +119s] frame 74 8.5s
+[p14 +125s] frame 94 6.9s
+[p14 +133s] frame 114 7.2s
+[p14 +140s] frame 134 7.0s
+[p14 +149s] frame 154 9.4s
+[p14 +159s] frame 174 10.4s
+[p14 +171s] frame 194 11.8s
+[p14 +183s] frame 214 11.9s
+[p14 +196s] frame 234 12.5s
+[p14 +221s] frame 254 25.4s
+[p14 +345s] frame 274 123.7s
+[p14 +503s] frame 294 158.1s
+[p14 +680s] frame 314 177.4s
+[p14 +849s] frame 334 169.2s
+[p14 +905s] frame 354 55.3s
+[p14 +1056s] frame 374 151.1s
+[p14 +1209s] frame 394 152.8s
+[p14 +1368s] frame 414 159.2s
+[p14 +1506s] frame 434 137.9s
+[p14 +1625s] frame 454 119.2s
+[p14 +1679s] frame 474 53.6s
+[p14 +1737s] frame 494 58.2s
+[p14 +1781s] frame 514 43.9s
+[p14 +1814s] frame 534 33.1s
+[p14 +1887s] frame 554 73.5s
+[p14 +1967s] frame 574 79.9s
+[p14 +2004s] frame 594 37.1s
+[p14 +2089s] frame 614 84.4s
+[p14 +2184s] frame 634 94.6s
+[p14 +2295s] frame 654 111.0s
+[p14 +2500s] frame 674 205.7s
+[p14 +2598s] frame 694 97.4s
+[p14 +2685s] frame 714 87.4s
+[p14 +2762s] frame 734 77.4s
+[p14 +2798s] frame 754 35.7s
+[p14 +2838s] frame 774 40.3s
+[p14 +2870s] frame 794 31.8s
+[p14 +2903s] frame 814 33.0s
+[p14 +2925s] frame 834 21.8s
+[p14 +3011s] frame 854 85.6s
+[p14 +3127s] frame 874 116.4s
+[p14 +3211s] frame 894 83.9s
+[p14 +3337s] frame 914 125.8s
+[p14 +3381s] frame 934 44.3s
+[p14 +3460s] frame 954 78.7s
+[p14 +3516s] frame 974 56.3s
+[p14 +3543s] frame 994 27.2s
+[p14 +3565s] frame 1014 21.6s
+[p14 +3619s] frame 1034 53.7s
+[p14 +3675s] frame 1054 56.8s
+[p14 +3698s] frame 1074 22.8s
+[p14 +3721s] frame 1094 22.9s
+[p14 +3748s] frame 1114 26.7s
+[p14 +3776s] frame 1134 28.0s
+[p14 +3795s] frame 1154 19.1s
+[p14 +3819s] frame 1174 24.1s
+[p14 +3834s] frame 1194 15.1s
+[p14 +3853s] frame 1214 18.5s
+[p14 +3873s] frame 1234 20.5s
+[p14 +3892s] frame 1254 18.5s
+[p14 +3910s] frame 1274 18.6s
+[p14 +3927s] frame 1294 16.7s
+[p14 +3932s] frame 1314 5.1s
+[p14 +3938s] frame 1334 6.0s
+[p14 +3944s] frame 1354 6.0s
+[p14 +3950s] frame 1374 6.3s
+[p14 +3957s] frame 1394 6.4s
+[p14 +3963s] frame 1414 6.6s
+[p14 +3970s] frame 1434 6.5s
+[p14 +3976s] frame 1454 6.4s
+[p14 +3982s] frame 1474 6.1s
+[p14 +3989s] frame 1494 6.2s
+[p14 +3995s] frame 1514 6.3s
+[p14 +4001s] frame 1534 6.0s
+[p14 +4007s] frame 1554 6.2s
+[p14 +4013s] frame 1574 6.4s
+[p14 +4020s] frame 1594 6.2s
+[p14 +4026s] frame 1614 6.3s
+[p14 +4040s] frame 1634 14.3s
+[p14 +4050s] frame 1654 10.3s
+[p14 +4057s] frame 1674 6.2s
+[p14 +4063s] frame 1694 5.9s
+[p14 +4072s] frame 1714 9.2s
+[p14 +4083s] frame 1734 11.2s
+[p14 +4096s] frame 1754 12.9s
+[p14 +4107s] frame 1774 11.0s
+[p14 +4117s] frame 1794 9.6s
+[p14 +4132s] frame 1814 14.9s
+[p14 +4145s] frame 1834 13.9s
+[p14 +4159s] frame 1854 13.8s
+[p14 +4160s] PASS
+[p15 +1s] STATS library loaded 0s
+[p15 +2s] STATS road 1.45 1.59 1s
+[p15 +12s] STATS front row 35 10s
+[p15 +16s] STATS map buildings 93 15s
+[p15 +16s] STATS skyline 15s
+[p15 +16s] STATS far buildings 243 joined into 764 meshes, kept apart 0 15s
+[p15 +31s] STATS planting 30s
+[p15 +31s] STATS seafront 30s
+[p15 +34s] STATS big LM-013 skips hidden parts 32s
+[p15 +34s] STATS big LM-016 skips hidden parts 32s
+[p15 +35s] STATS big PT-006 skips hidden parts 34s
+[p15 +36s] STATS big PT-004 skips hidden parts 34s
+[p15 +37s] STATS big PT-005 skips hidden parts 36s
+[p15 +38s] STATS port 36s
+[p15 +41s] STATS traffic 52 40s
+[p15 +41s] STATS people 169 40s
+[p15 +41s] STATS built 40s hidden-part data mismatched: 0
+[p15 +88s] frame 15 46.3s
+[p15 +107s] frame 35 19.2s
+[p15 +119s] frame 55 12.2s
+[p15 +129s] frame 75 10.3s
+[p15 +138s] frame 95 8.8s
+[p15 +148s] frame 115 9.6s
+[p15 +157s] frame 135 8.9s
+[p15 +169s] frame 155 12.1s
+[p15 +182s] frame 175 13.0s
+[p15 +197s] frame 195 15.0s
+[p15 +212s] frame 215 15.1s
+[p15 +227s] frame 235 15.7s
+[p15 +260s] frame 255 32.2s
+[p15 +404s] frame 275 144.4s
+[p15 +580s] frame 295 175.7s
+[p15 +779s] frame 315 199.7s
+[p15 +963s] frame 335 183.3s
+[p15 +1034s] frame 355 71.0s
+[p15 +1204s] frame 375 170.2s
+[p15 +1378s] frame 395 174.3s
+[p15 +1557s] frame 415 178.8s
+[p15 +1630s] frame 435 73.1s
+[p15 +1764s] frame 455 133.5s
+[p15 +1825s] frame 475 61.6s
+[p15 +1892s] frame 495 66.9s
+[p15 +1944s] frame 515 51.8s
+[p15 +1985s] frame 535 40.7s
+[p15 +2069s] frame 555 84.1s
+[p15 +2155s] frame 575 86.4s
+[p15 +2203s] frame 595 47.9s
+[p15 +2308s] frame 615 105.3s
+[p15 +2427s] frame 635 118.9s
+[p15 +2564s] frame 655 136.9s
+[p15 +2796s] frame 675 232.3s
+[p15 +3017s] frame 695 220.8s
+[p15 +3136s] frame 715 118.3s
+[p15 +3311s] frame 735 175.9s
+[p15 +3351s] frame 755 39.6s
+[p15 +3395s] frame 775 44.4s
+[p15 +3432s] frame 795 36.2s
+[p15 +3470s] frame 815 38.0s
+[p15 +3498s] frame 835 28.5s
+[p15 +3594s] frame 855 95.9s
+[p15 +3725s] frame 875 131.3s
+[p15 +3827s] frame 895 101.5s
+[p15 +3971s] frame 915 143.8s
+[p15 +4028s] frame 935 57.1s
+[p15 +4166s] frame 955 138.6s
+[p15 +4229s] frame 975 62.7s
+[p15 +4262s] frame 995 33.6s
+[p15 +4324s] frame 1015 61.1s
+[p15 +4389s] frame 1035 65.5s
+[p15 +4418s] frame 1055 28.8s
+[p15 +4447s] frame 1075 28.8s
+[p15 +4476s] frame 1095 29.6s
+[p15 +4509s] frame 1115 32.3s
+[p15 +4543s] frame 1135 34.7s
+[p15 +4567s] frame 1155 23.3s
+[p15 +4596s] frame 1175 29.5s
+[p15 +4616s] frame 1195 20.1s
+[p15 +4640s] frame 1215 23.5s
+[p15 +4666s] frame 1235 26.6s
+[p15 +4689s] frame 1255 23.0s
+[p15 +4712s] frame 1275 22.9s
+[p15 +4733s] frame 1295 21.1s
+[p15 +4740s] frame 1315 6.8s
+[p15 +4748s] frame 1335 7.5s
+[p15 +4755s] frame 1355 7.6s
+[p15 +4763s] frame 1375 7.8s
+[p15 +4771s] frame 1395 8.1s
+[p15 +4779s] frame 1415 7.9s
+[p15 +4787s] frame 1435 8.3s
+[p15 +4795s] frame 1455 8.0s
+[p15 +4803s] frame 1475 7.7s
+[p15 +4811s] frame 1495 7.9s
+[p15 +4819s] frame 1515 7.8s
+[p15 +4826s] frame 1535 7.6s
+[p15 +4834s] frame 1555 7.8s
+[p15 +4842s] frame 1575 8.1s
+[p15 +4850s] frame 1595 7.9s
+[p15 +4858s] frame 1615 8.0s
+[p15 +4877s] frame 1635 18.5s
+[p15 +4890s] frame 1655 13.0s
+[p15 +4897s] frame 1675 7.7s
+[p15 +4905s] frame 1695 7.5s
+[p15 +4917s] frame 1715 12.3s
+[p15 +4932s] frame 1735 14.3s
+[p15 +4948s] frame 1755 16.8s
+[p15 +4962s] frame 1775 13.7s
+[p15 +4974s] frame 1795 12.0s
+[p15 +4993s] frame 1815 18.5s
+[p15 +5010s] frame 1835 17.6s
+[p15 +5028s] frame 1855 17.7s
+[p15 +5029s] PASS
+[p16 +2s] STATS library loaded 0s
+[p16 +3s] STATS road 1.45 1.59 1s
+[p16 +13s] STATS front row 35 11s
+[p16 +17s] STATS map buildings 93 16s
+[p16 +17s] STATS skyline 16s
+[p16 +18s] STATS far buildings 243 joined into 764 meshes, kept apart 0 16s
+[p16 +34s] STATS planting 33s
+[p16 +34s] STATS seafront 33s
+[p16 +37s] STATS big LM-013 skips hidden parts 35s
+[p16 +37s] STATS big LM-016 skips hidden parts 35s
+[p16 +39s] STATS big PT-006 skips hidden parts 37s
+[p16 +39s] STATS big PT-004 skips hidden parts 37s
+[p16 +40s] STATS big PT-005 skips hidden parts 38s
+[p16 +41s] STATS port 39s
+[p16 +44s] STATS traffic 52 42s
+[p16 +44s] STATS people 169 42s
+[p16 +44s] STATS built 43s hidden-part data mismatched: 0
+[p16 +94s] frame 16 49.6s
+[p16 +115s] frame 36 20.5s
+[p16 +127s] frame 56 12.9s
+[p16 +138s] frame 76 10.5s
+[p16 +147s] frame 96 8.8s
+[p16 +156s] frame 116 9.7s
+[p16 +166s] frame 136 9.2s
+[p16 +179s] frame 156 13.2s
+[p16 +192s] frame 176 13.7s
+[p16 +208s] frame 196 15.6s
+[p16 +224s] frame 216 15.7s
+[p16 +240s] frame 236 16.3s
+[p16 +275s] frame 256 34.8s
+[p16 +432s] frame 276 157.0s
+[p16 +617s] frame 296 185.6s
+[p16 +823s] frame 316 205.8s
+[p16 +1017s] frame 336 194.3s
+[p16 +1179s] frame 356 161.2s
+[p16 +1363s] frame 376 184.2s
+[p16 +1553s] frame 396 190.2s
+[p16 +1652s] frame 416 99.0s
+[p16 +1738s] frame 436 86.4s
+[p16 +1794s] frame 456 55.3s
+[p16 +1860s] frame 476 66.0s
+[p16 +1928s] frame 496 68.0s
+[p16 +2002s] frame 516 74.1s
+[p16 +2049s] frame 536 47.4s
+[p16 +2139s] frame 556 90.3s
+[p16 +2229s] frame 576 89.8s
+[p16 +2285s] frame 596 56.3s
+[p16 +2402s] frame 616 116.2s
+[p16 +2535s] frame 636 133.0s
+[p16 +2801s] frame 656 266.7s
+[p16 +3034s] frame 676 233.1s
+[p16 +3281s] frame 696 246.9s
+[p16 +3416s] frame 716 134.8s
+[p16 +3600s] frame 736 183.7s
+[p16 +3669s] frame 756 69.2s
+[p16 +3713s] frame 776 44.2s
+[p16 +3749s] frame 796 35.7s
+[p16 +3786s] frame 816 36.6s
+[p16 +3827s] frame 836 41.5s
+[p16 +3926s] frame 856 98.9s
+[p16 +4060s] frame 876 134.0s
+[p16 +4165s] frame 896 105.4s
+[p16 +4309s] frame 916 143.2s
+[p16 +4443s] frame 936 134.8s
+[p16 +4583s] frame 956 139.8s
+[p16 +4646s] frame 976 63.1s
+[p16 +4682s] frame 996 35.2s
+[p16 +4719s] frame 1016 37.2s
+[p16 +4783s] frame 1036 64.0s
+[p16 +4814s] frame 1056 31.4s
+[p16 +4845s] frame 1076 30.4s
+[p16 +4875s] frame 1096 29.9s
+[p16 +4909s] frame 1116 34.6s
+[p16 +4949s] frame 1136 40.1s
+[p16 +4980s] frame 1156 30.7s
+[p16 +5010s] frame 1176 29.8s
+[p16 +5029s] frame 1196 19.9s
+[p16 +5054s] frame 1216 24.4s
+[p16 +5081s] frame 1236 27.6s
+[p16 +5105s] frame 1256 23.8s
+[p16 +5128s] frame 1276 23.1s
+[p16 +5135s] frame 1296 6.8s
+[p16 +5143s] frame 1316 7.7s
+[p16 +5151s] frame 1336 7.7s
+[p16 +5159s] frame 1356 7.8s
+[p16 +5167s] frame 1376 8.1s
+[p16 +5175s] frame 1396 8.3s
+[p16 +5183s] frame 1416 8.2s
+[p16 +5192s] frame 1436 8.5s
+[p16 +5200s] frame 1456 8.3s
+[p16 +5208s] frame 1476 8.0s
+[p16 +5216s] frame 1496 8.2s
+[p16 +5224s] frame 1516 8.0s
+[p16 +5232s] frame 1536 8.1s
+[p16 +5240s] frame 1556 7.8s
+[p16 +5248s] frame 1576 8.5s
+[p16 +5256s] frame 1596 8.2s
+[p16 +5265s] frame 1616 8.2s
+[p16 +5285s] frame 1636 20.0s
+[p16 +5298s] frame 1656 13.3s
+[p16 +5305s] frame 1676 7.5s
+[p16 +5313s] frame 1696 7.4s
+[p16 +5325s] frame 1716 12.6s
+[p16 +5341s] frame 1736 15.7s
+[p16 +5359s] frame 1756 17.4s
+[p16 +5373s] frame 1776 14.3s
+[p16 +5386s] frame 1796 13.2s
+[p16 +5407s] frame 1816 20.8s
+[p16 +5426s] frame 1836 19.5s
+[p16 +5446s] frame 1856 20.0s
+[p16 +5447s] PASS
+[p17 +11s] STATS library loaded 0s
+[p17 +12s] STATS road 1.45 1.59 1s
+[p17 +21s] STATS front row 35 10s
+[p17 +25s] STATS map buildings 93 14s
+[p17 +25s] STATS skyline 14s
+[p17 +25s] STATS far buildings 243 joined into 764 meshes, kept apart 0 14s
+[p17 +42s] STATS planting 31s
+[p17 +42s] STATS seafront 31s
+[p17 +45s] STATS big LM-013 skips hidden parts 34s
+[p17 +45s] STATS big LM-016 skips hidden parts 34s
+[p17 +46s] STATS big PT-006 skips hidden parts 35s
+[p17 +47s] STATS big PT-004 skips hidden parts 36s
+[p17 +48s] STATS big PT-005 skips hidden parts 37s
+[p17 +48s] STATS port 37s
+[p17 +51s] STATS traffic 52 40s
+[p17 +51s] STATS people 169 40s
+[p17 +51s] STATS built 40s hidden-part data mismatched: 0
+[p17 +93s] frame 17 41.8s
+[p17 +110s] frame 37 16.7s
+[p17 +120s] frame 57 10.0s
+[p17 +128s] frame 77 8.3s
+[p17 +135s] frame 97 6.7s
+[p17 +142s] frame 117 7.6s
+[p17 +150s] frame 137 7.2s
+[p17 +160s] frame 157 10.3s
+[p17 +171s] frame 177 10.8s
+[p17 +183s] frame 197 12.1s
+[p17 +195s] frame 217 12.1s
+[p17 +208s] frame 237 12.8s
+[p17 +236s] frame 257 27.8s
+[p17 +355s] frame 277 119.9s
+[p17 +500s] frame 297 144.5s
+[p17 +658s] frame 317 158.4s
+[p17 +814s] frame 337 155.7s
+[p17 +877s] frame 357 63.1s
+[p17 +1023s] frame 377 146.2s
+[p17 +1186s] frame 397 162.4s
+[p17 +1249s] frame 417 63.3s
+[p17 +1382s] frame 437 132.9s
+[p17 +1429s] frame 457 47.1s
+[p17 +1487s] frame 477 57.7s
+[p17 +1543s] frame 497 56.6s
+[p17 +1605s] frame 517 61.6s
+[p17 +1641s] frame 537 36.0s
+[p17 +1716s] frame 557 74.6s
+[p17 +1752s] frame 577 36.0s
+[p17 +1792s] frame 597 40.2s
+[p17 +1949s] frame 617 156.8s
+[p17 +2046s] frame 637 97.2s
+[p17 +2239s] frame 657 193.4s
+[p17 +2365s] frame 677 125.9s
+[p17 +2459s] frame 697 94.1s
+[p17 +2553s] frame 717 93.7s
+[p17 +2651s] frame 737 98.0s
+[p17 +2709s] frame 757 57.6s
+[p17 +2745s] frame 777 36.5s
+[p17 +2777s] frame 797 31.6s
+[p17 +2793s] frame 817 16.3s
+[p17 +2827s] frame 837 34.3s
+[p17 +2908s] frame 857 80.4s
+[p17 +3016s] frame 877 108.5s
+[p17 +3097s] frame 897 80.8s
+[p17 +3151s] frame 917 53.6s
+[p17 +3240s] frame 937 89.7s
+[p17 +3355s] frame 957 115.1s
+[p17 +3409s] frame 977 53.9s
+[p17 +3438s] frame 997 28.7s
+[p17 +3468s] frame 1017 30.5s
+[p17 +3522s] frame 1037 53.8s
+[p17 +3549s] frame 1057 26.8s
+[p17 +3574s] frame 1077 25.2s
+[p17 +3599s] frame 1097 24.9s
+[p17 +3628s] frame 1117 28.7s
+[p17 +3658s] frame 1137 30.0s
+[p17 +3693s] frame 1157 35.0s
+[p17 +3718s] frame 1177 25.3s
+[p17 +3736s] frame 1197 17.4s
+[p17 +3757s] frame 1217 21.0s
+[p17 +3781s] frame 1237 23.9s
+[p17 +3801s] frame 1257 19.9s
+[p17 +3820s] frame 1277 19.5s
+[p17 +3826s] frame 1297 6.0s
+[p17 +3834s] frame 1317 7.7s
+[p17 +3842s] frame 1337 7.8s
+[p17 +3850s] frame 1357 8.0s
+[p17 +3857s] frame 1377 7.9s
+[p17 +3866s] frame 1397 8.3s
+[p17 +3874s] frame 1417 8.3s
+[p17 +3883s] frame 1437 8.5s
+[p17 +3891s] frame 1457 8.3s
+[p17 +3899s] frame 1477 8.1s
+[p17 +3907s] frame 1497 8.2s
+[p17 +3915s] frame 1517 8.1s
+[p17 +3923s] frame 1537 8.1s
+[p17 +3931s] frame 1557 7.9s
+[p17 +3940s] frame 1577 8.5s
+[p17 +3948s] frame 1597 8.2s
+[p17 +3956s] frame 1617 8.3s
+[p17 +3973s] frame 1637 16.9s
+[p17 +3985s] frame 1657 11.8s
+[p17 +3991s] frame 1677 6.4s
+[p17 +3997s] frame 1697 5.8s
+[p17 +4007s] frame 1717 9.9s
+[p17 +4020s] frame 1737 12.5s
+[p17 +4034s] frame 1757 14.6s
+[p17 +4046s] frame 1777 11.8s
+[p17 +4057s] frame 1797 11.5s
+[p17 +4072s] frame 1817 14.6s
+[p17 +4087s] frame 1837 15.0s
+[p17 +4103s] frame 1857 15.4s
+[p17 +4103s] PASS
+[p18 +11s] STATS library loaded 0s
+[p18 +12s] STATS road 1.45 1.59 1s
+[p18 +19s] STATS front row 35 8s
+[p18 +22s] STATS map buildings 93 11s
+[p18 +22s] STATS skyline 11s
+[p18 +22s] STATS far buildings 243 joined into 764 meshes, kept apart 0 11s
+[p18 +36s] STATS planting 24s
+[p18 +36s] STATS seafront 24s
+[p18 +38s] STATS big LM-013 skips hidden parts 26s
+[p18 +38s] STATS big LM-016 skips hidden parts 26s
+[p18 +39s] STATS big PT-006 skips hidden parts 28s
+[p18 +39s] STATS big PT-004 skips hidden parts 28s
+[p18 +40s] STATS big PT-005 skips hidden parts 29s
+[p18 +41s] STATS port 29s
+[p18 +43s] STATS traffic 52 31s
+[p18 +43s] STATS people 169 31s
+[p18 +43s] STATS built 31s hidden-part data mismatched: 0
+[p18 +76s] frame 18 33.4s
+[p18 +89s] frame 38 12.5s
+[p18 +96s] frame 58 7.2s
+[p18 +102s] frame 78 6.0s
+[p18 +107s] frame 98 4.8s
+[p18 +113s] frame 118 5.7s
+[p18 +118s] frame 138 5.3s
+[p18 +125s] frame 158 7.6s
+[p18 +133s] frame 178 7.9s
+[p18 +142s] frame 198 8.7s
+[p18 +151s] frame 218 8.7s
+[p18 +160s] frame 238 9.2s
+[p18 +180s] frame 258 20.6s
+[p18 +272s] frame 278 91.4s
+[p18 +384s] frame 298 111.7s
+[p18 +505s] frame 318 121.5s
+[p18 +626s] frame 338 121.2s
+[p18 +737s] frame 358 110.8s
+[p18 +794s] frame 378 56.5s
+[p18 +916s] frame 398 122.7s
+[p18 +1025s] frame 418 108.7s
+[p18 +1065s] frame 438 40.0s
+[p18 +1103s] frame 458 37.5s
+[p18 +1148s] frame 478 45.2s
+[p18 +1193s] frame 498 45.2s
+[p18 +1241s] frame 518 48.0s
+[p18 +1267s] frame 538 25.5s
+[p18 +1323s] frame 558 56.7s
+[p18 +1350s] frame 578 26.5s
+[p18 +1379s] frame 598 29.1s
+[p18 +1498s] frame 618 119.3s
+[p18 +1571s] frame 638 72.6s
+[p18 +1692s] frame 658 121.7s
+[p18 +1852s] frame 678 159.6s
+[p18 +1987s] frame 698 135.3s
+[p18 +2077s] frame 718 89.8s
+[p18 +2152s] frame 738 75.3s
+[p18 +2199s] frame 758 46.7s
+[p18 +2228s] frame 778 29.3s
+[p18 +2254s] frame 798 25.4s
+[p18 +2266s] frame 818 12.2s
+[p18 +2307s] frame 838 41.2s
+[p18 +2372s] frame 858 65.2s
+[p18 +2463s] frame 878 91.0s
+[p18 +2505s] frame 898 41.2s
+[p18 +2545s] frame 918 40.4s
+[p18 +2620s] frame 938 75.4s
+[p18 +2721s] frame 958 100.5s
+[p18 +2767s] frame 978 45.6s
+[p18 +2789s] frame 998 22.3s
+[p18 +2820s] frame 1018 30.7s
+[p18 +2843s] frame 1038 23.2s
+[p18 +2862s] frame 1058 19.2s
+[p18 +2881s] frame 1078 18.5s
+[p18 +2900s] frame 1098 19.9s
+[p18 +2924s] frame 1118 24.1s
+[p18 +2942s] frame 1138 17.9s
+[p18 +2971s] frame 1158 28.2s
+[p18 +2991s] frame 1178 20.4s
+[p18 +3007s] frame 1198 15.9s
+[p18 +3023s] frame 1218 15.7s
+[p18 +3042s] frame 1238 19.2s
+[p18 +3057s] frame 1258 15.3s
+[p18 +3072s] frame 1278 14.4s
+[p18 +3076s] frame 1298 4.6s
+[p18 +3082s] frame 1318 5.9s
+[p18 +3088s] frame 1338 6.0s
+[p18 +3094s] frame 1358 6.1s
+[p18 +3100s] frame 1378 6.1s
+[p18 +3107s] frame 1398 6.4s
+[p18 +3113s] frame 1418 6.4s
+[p18 +3120s] frame 1438 6.6s
+[p18 +3126s] frame 1458 6.3s
+[p18 +3132s] frame 1478 6.2s
+[p18 +3138s] frame 1498 6.2s
+[p18 +3145s] frame 1518 6.2s
+[p18 +3151s] frame 1538 6.2s
+[p18 +3157s] frame 1558 6.1s
+[p18 +3163s] frame 1578 6.4s
+[p18 +3170s] frame 1598 6.3s
+[p18 +3176s] frame 1618 6.3s
+[p18 +3189s] frame 1638 12.9s
+[p18 +3198s] frame 1658 9.0s
+[p18 +3202s] frame 1678 4.6s
+[p18 +3207s] frame 1698 4.5s
+[p18 +3214s] frame 1718 7.5s
+[p18 +3224s] frame 1738 9.5s
+[p18 +3235s] frame 1758 11.0s
+[p18 +3243s] frame 1778 8.5s
+[p18 +3252s] frame 1798 8.2s
+[p18 +3262s] frame 1818 10.9s
+[p18 +3273s] frame 1838 10.8s
+[p18 +3284s] frame 1858 10.9s
+[p18 +3285s] PASS
+[p19 +8s] STATS library loaded 0s
+[p19 +8s] STATS road 1.45 1.59 1s
+[p19 +15s] STATS front row 35 8s
+[p19 +18s] STATS map buildings 93 10s
+[p19 +18s] STATS skyline 11s
+[p19 +18s] STATS far buildings 243 joined into 764 meshes, kept apart 0 11s
+[p19 +32s] STATS planting 25s
+[p19 +32s] STATS seafront 25s
+[p19 +34s] STATS big LM-013 skips hidden parts 27s
+[p19 +34s] STATS big LM-016 skips hidden parts 27s
+[p19 +35s] STATS big PT-006 skips hidden parts 28s
+[p19 +36s] STATS big PT-004 skips hidden parts 28s
+[p19 +37s] STATS big PT-005 skips hidden parts 29s
+[p19 +37s] STATS port 29s
+[p19 +39s] STATS traffic 52 32s
+[p19 +39s] STATS people 169 32s
+[p19 +39s] STATS built 32s hidden-part data mismatched: 0
+[p19 +72s] frame 19 32.5s
+[p19 +85s] frame 39 12.7s
+[p19 +92s] frame 59 7.3s
+[p19 +98s] frame 79 5.9s
+[p19 +103s] frame 99 5.0s
+[p19 +108s] frame 119 5.6s
+[p19 +114s] frame 139 5.6s
+[p19 +122s] frame 159 8.0s
+[p19 +130s] frame 179 8.2s
+[p19 +139s] frame 199 8.8s
+[p19 +148s] frame 219 9.0s
+[p19 +157s] frame 239 9.6s
+[p19 +179s] frame 259 21.1s
+[p19 +276s] frame 279 97.4s
+[p19 +393s] frame 299 116.6s
+[p19 +513s] frame 319 120.5s
+[p19 +635s] frame 339 121.6s
+[p19 +742s] frame 359 107.3s
+[p19 +797s] frame 379 54.5s
+[p19 +918s] frame 399 121.4s
+[p19 +967s] frame 419 48.8s
+[p19 +1007s] frame 439 40.4s
+[p19 +1046s] frame 459 38.6s
+[p19 +1091s] frame 479 44.8s
+[p19 +1138s] frame 499 47.2s
+[p19 +1186s] frame 519 47.9s
+[p19 +1240s] frame 539 53.9s
+[p19 +1296s] frame 559 56.7s
+[p19 +1323s] frame 579 26.6s
+[p19 +1352s] frame 599 29.2s
+[p19 +1438s] frame 619 86.2s
+[p19 +1509s] frame 639 70.5s
+[p19 +1626s] frame 659 117.3s
+[p19 +1781s] frame 679 154.9s
+[p19 +1919s] frame 699 138.1s
+[p19 +1988s] frame 719 68.7s
+[p19 +2103s] frame 739 114.7s
+[p19 +2150s] frame 759 47.1s
+[p19 +2179s] frame 779 29.4s
+[p19 +2205s] frame 799 25.5s
+[p19 +2217s] frame 819 12.1s
+[p19 +2259s] frame 839 42.1s
+[p19 +2324s] frame 859 65.0s
+[p19 +2387s] frame 879 63.3s
+[p19 +2427s] frame 899 40.4s
+[p19 +2481s] frame 919 53.9s
+[p19 +2550s] frame 939 68.9s
+[p19 +2642s] frame 959 91.9s
+[p19 +2684s] frame 979 42.3s
+[p19 +2705s] frame 999 20.6s
+[p19 +2733s] frame 1019 28.3s
+[p19 +2757s] frame 1039 23.3s
+[p19 +2775s] frame 1059 18.6s
+[p19 +2794s] frame 1079 18.2s
+[p19 +2813s] frame 1099 19.2s
+[p19 +2836s] frame 1119 23.4s
+[p19 +2854s] frame 1139 17.5s
+[p19 +2881s] frame 1159 27.8s
+[p19 +2901s] frame 1179 19.3s
+[p19 +2916s] frame 1199 15.0s
+[p19 +2931s] frame 1219 15.2s
+[p19 +2950s] frame 1239 18.6s
+[p19 +2965s] frame 1259 15.1s
+[p19 +2979s] frame 1279 14.0s
+[p19 +2984s] frame 1299 4.9s
+[p19 +2989s] frame 1319 5.8s
+[p19 +2995s] frame 1339 6.0s
+[p19 +3001s] frame 1359 6.1s
+[p19 +3008s] frame 1379 6.2s
+[p19 +3014s] frame 1399 6.4s
+[p19 +3020s] frame 1419 6.4s
+[p19 +3027s] frame 1439 6.6s
+[p19 +3033s] frame 1459 6.3s
+[p19 +3039s] frame 1479 6.1s
+[p19 +3046s] frame 1499 6.2s
+[p19 +3052s] frame 1519 6.1s
+[p19 +3058s] frame 1539 6.1s
+[p19 +3064s] frame 1559 6.1s
+[p19 +3070s] frame 1579 6.4s
+[p19 +3077s] frame 1599 6.2s
+[p19 +3083s] frame 1619 6.3s
+[p19 +3096s] frame 1639 12.7s
+[p19 +3104s] frame 1659 8.9s
+[p19 +3109s] frame 1679 4.3s
+[p19 +3113s] frame 1699 4.4s
+[p19 +3121s] frame 1719 8.1s
+[p19 +3131s] frame 1739 9.5s
+[p19 +3141s] frame 1759 10.8s
+[p19 +3150s] frame 1779 8.5s
+[p19 +3158s] frame 1799 8.3s
+[p19 +3169s] frame 1819 11.1s
+[p19 +3180s] frame 1839 10.9s
+[p19 +3192s] frame 1859 11.4s
+[p19 +3192s] PASS
+[p2 +16s] STATS library loaded 0s
+[p2 +17s] STATS road 1.45 1.59 1s
+[p2 +23s] STATS front row 35 8s
+[p2 +26s] STATS map buildings 93 11s
+[p2 +26s] STATS skyline 11s
+[p2 +26s] STATS far buildings 243 joined into 764 meshes, kept apart 0 11s
+[p2 +40s] STATS planting 24s
+[p2 +40s] STATS seafront 24s
+[p2 +42s] STATS big LM-013 skips hidden parts 26s
+[p2 +42s] STATS big LM-016 skips hidden parts 26s
+[p2 +43s] STATS big PT-006 skips hidden parts 27s
+[p2 +43s] STATS big PT-004 skips hidden parts 28s
+[p2 +44s] STATS big PT-005 skips hidden parts 28s
+[p2 +45s] STATS port 29s
+[p2 +47s] STATS traffic 52 31s
+[p2 +47s] STATS people 169 31s
+[p2 +47s] STATS built 31s hidden-part data mismatched: 0
+[p2 +79s] frame 2 32.4s
+[p2 +92s] frame 22 12.9s
+[p2 +100s] frame 42 7.8s
+[p2 +107s] frame 62 7.0s
+[p2 +113s] frame 82 5.7s
+[p2 +117s] frame 102 4.6s
+[p2 +123s] frame 122 5.4s
+[p2 +128s] frame 142 5.5s
+[p2 +136s] frame 162 7.4s
+[p2 +144s] frame 182 8.3s
+[p2 +153s] frame 202 8.8s
+[p2 +161s] frame 222 8.3s
+[p2 +171s] frame 242 9.8s
+[p2 +191s] frame 262 20.3s
+[p2 +281s] frame 282 89.9s
+[p2 +387s] frame 302 105.6s
+[p2 +509s] frame 322 122.4s
+[p2 +561s] frame 342 52.0s
+[p2 +658s] frame 362 97.4s
+[p2 +710s] frame 382 52.1s
+[p2 +826s] frame 402 115.2s
+[p2 +871s] frame 422 45.3s
+[p2 +909s] frame 442 37.8s
+[p2 +948s] frame 462 39.6s
+[p2 +991s] frame 482 42.4s
+[p2 +1034s] frame 502 43.7s
+[p2 +1080s] frame 522 45.6s
+[p2 +1107s] frame 542 27.0s
+[p2 +1167s] frame 562 59.9s
+[p2 +1228s] frame 582 61.1s
+[p2 +1362s] frame 602 134.1s
+[p2 +1420s] frame 622 58.3s
+[p2 +1485s] frame 642 64.9s
+[p2 +1610s] frame 662 124.9s
+[p2 +1764s] frame 682 154.0s
+[p2 +1902s] frame 702 137.7s
+[p2 +1990s] frame 722 88.0s
+[p2 +2096s] frame 742 106.4s
+[p2 +2139s] frame 762 42.7s
+[p2 +2164s] frame 782 25.1s
+[p2 +2176s] frame 802 12.2s
+[p2 +2214s] frame 822 37.9s
+[p2 +2258s] frame 842 44.1s
+[p2 +2324s] frame 862 65.9s
+[p2 +2410s] frame 882 85.8s
+[p2 +2450s] frame 902 39.9s
+[p2 +2507s] frame 922 56.9s
+[p2 +2557s] frame 942 50.3s
+[p2 +2583s] frame 962 25.9s
+[p2 +2606s] frame 982 23.1s
+[p2 +2648s] frame 1002 41.6s
+[p2 +2669s] frame 1022 21.7s
+[p2 +2713s] frame 1042 44.1s
+[p2 +2733s] frame 1062 19.1s
+[p2 +2752s] frame 1082 19.1s
+[p2 +2771s] frame 1102 19.3s
+[p2 +2792s] frame 1122 21.0s
+[p2 +2827s] frame 1142 34.5s
+[p2 +2848s] frame 1162 21.4s
+[p2 +2860s] frame 1182 12.6s
+[p2 +2875s] frame 1202 15.0s
+[p2 +2891s] frame 1222 15.7s
+[p2 +2910s] frame 1242 18.9s
+[p2 +2925s] frame 1262 15.0s
+[p2 +2940s] frame 1282 14.7s
+[p2 +2944s] frame 1302 4.6s
+[p2 +2950s] frame 1322 5.8s
+[p2 +2956s] frame 1342 5.9s
+[p2 +2962s] frame 1362 6.2s
+[p2 +2969s] frame 1382 6.3s
+[p2 +2975s] frame 1402 6.3s
+[p2 +2981s] frame 1422 6.4s
+[p2 +2988s] frame 1442 6.6s
+[p2 +2994s] frame 1462 6.3s
+[p2 +3000s] frame 1482 6.1s
+[p2 +3006s] frame 1502 6.3s
+[p2 +3013s] frame 1522 6.1s
+[p2 +3019s] frame 1542 6.3s
+[p2 +3025s] frame 1562 6.2s
+[p2 +3031s] frame 1582 6.3s
+[p2 +3038s] frame 1602 6.2s
+[p2 +3044s] frame 1622 6.3s
+[p2 +3056s] frame 1642 12.4s
+[p2 +3065s] frame 1662 8.8s
+[p2 +3070s] frame 1682 4.5s
+[p2 +3075s] frame 1702 5.0s
+[p2 +3082s] frame 1722 7.3s
+[p2 +3091s] frame 1742 9.0s
+[p2 +3101s] frame 1762 10.3s
+[p2 +3109s] frame 1782 7.7s
+[p2 +3118s] frame 1802 8.6s
+[p2 +3129s] frame 1822 11.0s
+[p2 +3139s] frame 1842 10.9s
+[p2 +3151s] frame 1862 11.2s
+[p2 +3155s] PASS
+[p3 +9s] STATS library loaded 0s
+[p3 +10s] STATS road 1.45 1.59 1s
+[p3 +17s] STATS front row 35 8s
+[p3 +20s] STATS map buildings 93 11s
+[p3 +20s] STATS skyline 11s
+[p3 +20s] STATS far buildings 243 joined into 764 meshes, kept apart 0 11s
+[p3 +33s] STATS planting 24s
+[p3 +33s] STATS seafront 24s
+[p3 +35s] STATS big LM-013 skips hidden parts 26s
+[p3 +35s] STATS big LM-016 skips hidden parts 26s
+[p3 +37s] STATS big PT-006 skips hidden parts 27s
+[p3 +37s] STATS big PT-004 skips hidden parts 28s
+[p3 +38s] STATS big PT-005 skips hidden parts 29s
+[p3 +38s] STATS port 29s
+[p3 +40s] STATS traffic 52 31s
+[p3 +40s] STATS people 169 31s
+[p3 +40s] STATS built 31s hidden-part data mismatched: 0
+[p3 +74s] frame 3 33.7s
+[p3 +87s] frame 23 13.4s
+[p3 +95s] frame 43 7.9s
+[p3 +103s] frame 63 7.4s
+[p3 +108s] frame 83 5.7s
+[p3 +113s] frame 103 4.7s
+[p3 +119s] frame 123 5.6s
+[p3 +124s] frame 143 5.5s
+[p3 +132s] frame 163 7.4s
+[p3 +140s] frame 183 8.5s
+[p3 +149s] frame 203 9.0s
+[p3 +158s] frame 223 8.4s
+[p3 +168s] frame 243 10.3s
+[p3 +189s] frame 263 21.2s
+[p3 +285s] frame 283 96.1s
+[p3 +405s] frame 303 120.0s
+[p3 +544s] frame 323 139.2s
+[p3 +596s] frame 343 52.1s
+[p3 +698s] frame 363 102.1s
+[p3 +752s] frame 383 53.9s
+[p3 +874s] frame 403 121.6s
+[p3 +998s] frame 423 123.9s
+[p3 +1038s] frame 443 39.8s
+[p3 +1079s] frame 463 41.3s
+[p3 +1124s] frame 483 44.7s
+[p3 +1149s] frame 503 25.1s
+[p3 +1197s] frame 523 48.2s
+[p3 +1255s] frame 543 57.5s
+[p3 +1313s] frame 563 58.3s
+[p3 +1375s] frame 583 61.7s
+[p3 +1441s] frame 603 66.4s
+[p3 +1497s] frame 623 56.3s
+[p3 +1563s] frame 643 65.5s
+[p3 +1725s] frame 663 162.2s
+[p3 +1803s] frame 683 78.3s
+[p3 +1895s] frame 703 92.0s
+[p3 +1958s] frame 723 62.7s
+[p3 +2071s] frame 743 113.4s
+[p3 +2115s] frame 763 43.6s
+[p3 +2141s] frame 783 25.7s
+[p3 +2153s] frame 803 12.0s
+[p3 +2191s] frame 823 38.0s
+[p3 +2235s] frame 843 44.1s
+[p3 +2303s] frame 863 68.7s
+[p3 +2391s] frame 883 87.9s
+[p3 +2489s] frame 903 97.9s
+[p3 +2546s] frame 923 57.0s
+[p3 +2599s] frame 943 52.4s
+[p3 +2624s] frame 963 25.5s
+[p3 +2647s] frame 983 23.3s
+[p3 +2690s] frame 1003 42.9s
+[p3 +2714s] frame 1023 23.6s
+[p3 +2758s] frame 1043 44.5s
+[p3 +2779s] frame 1063 20.2s
+[p3 +2797s] frame 1083 18.6s
+[p3 +2817s] frame 1103 19.9s
+[p3 +2838s] frame 1123 20.9s
+[p3 +2873s] frame 1143 34.7s
+[p3 +2894s] frame 1163 20.8s
+[p3 +2906s] frame 1183 12.5s
+[p3 +2921s] frame 1203 14.8s
+[p3 +2936s] frame 1223 15.5s
+[p3 +2955s] frame 1243 18.9s
+[p3 +2970s] frame 1263 14.8s
+[p3 +2984s] frame 1283 14.0s
+[p3 +2989s] frame 1303 4.9s
+[p3 +2995s] frame 1323 5.9s
+[p3 +3001s] frame 1343 5.9s
+[p3 +3007s] frame 1363 6.2s
+[p3 +3013s] frame 1383 6.3s
+[p3 +3019s] frame 1403 6.3s
+[p3 +3026s] frame 1423 6.4s
+[p3 +3032s] frame 1443 6.6s
+[p3 +3039s] frame 1463 6.3s
+[p3 +3045s] frame 1483 6.1s
+[p3 +3051s] frame 1503 6.3s
+[p3 +3057s] frame 1523 6.1s
+[p3 +3063s] frame 1543 6.2s
+[p3 +3070s] frame 1563 6.2s
+[p3 +3076s] frame 1583 6.3s
+[p3 +3082s] frame 1603 6.3s
+[p3 +3088s] frame 1623 6.3s
+[p3 +3101s] frame 1643 12.2s
+[p3 +3109s] frame 1663 8.7s
+[p3 +3114s] frame 1683 4.7s
+[p3 +3120s] frame 1703 6.2s
+[p3 +3127s] frame 1723 6.9s
+[p3 +3136s] frame 1743 8.6s
+[p3 +3146s] frame 1763 9.8s
+[p3 +3153s] frame 1783 7.8s
+[p3 +3162s] frame 1803 8.7s
+[p3 +3173s] frame 1823 11.2s
+[p3 +3184s] frame 1843 10.7s
+[p3 +3195s] frame 1863 11.3s
+[p3 +3199s] PASS
+[p4 +2s] STATS library loaded 0s
+[p4 +3s] STATS road 1.45 1.59 1s
+[p4 +13s] STATS front row 35 11s
+[p4 +17s] STATS map buildings 93 15s
+[p4 +17s] STATS skyline 15s
+[p4 +17s] STATS far buildings 243 joined into 764 meshes, kept apart 0 16s
+[p4 +32s] STATS planting 30s
+[p4 +32s] STATS seafront 31s
+[p4 +34s] STATS big LM-013 skips hidden parts 33s
+[p4 +35s] STATS big LM-016 skips hidden parts 33s
+[p4 +36s] STATS big PT-006 skips hidden parts 35s
+[p4 +37s] STATS big PT-004 skips hidden parts 35s
+[p4 +38s] STATS big PT-005 skips hidden parts 36s
+[p4 +39s] STATS port 37s
+[p4 +42s] STATS traffic 52 40s
+[p4 +42s] STATS people 169 40s
+[p4 +42s] STATS built 40s hidden-part data mismatched: 0
+[p4 +90s] frame 4 48.4s
+[p4 +112s] frame 24 21.2s
+[p4 +126s] frame 44 14.2s
+[p4 +138s] frame 64 12.5s
+[p4 +148s] frame 84 9.9s
+[p4 +156s] frame 104 8.4s
+[p4 +166s] frame 124 9.6s
+[p4 +178s] frame 144 12.2s
+[p4 +190s] frame 164 11.9s
+[p4 +204s] frame 184 13.8s
+[p4 +220s] frame 204 16.0s
+[p4 +235s] frame 224 14.7s
+[p4 +254s] frame 244 19.6s
+[p4 +410s] frame 264 155.7s
+[p4 +578s] frame 284 168.2s
+[p4 +768s] frame 304 189.4s
+[p4 +969s] frame 324 201.5s
+[p4 +1149s] frame 344 180.0s
+[p4 +1291s] frame 364 141.6s
+[p4 +1471s] frame 384 180.3s
+[p4 +1656s] frame 404 185.0s
+[p4 +1759s] frame 424 103.1s
+[p4 +1830s] frame 444 71.1s
+[p4 +1886s] frame 464 55.7s
+[p4 +1951s] frame 484 64.7s
+[p4 +1992s] frame 504 41.1s
+[p4 +2061s] frame 524 69.5s
+[p4 +2145s] frame 544 84.1s
+[p4 +2191s] frame 564 46.2s
+[p4 +2284s] frame 584 92.1s
+[p4 +2404s] frame 604 120.6s
+[p4 +2581s] frame 624 177.1s
+[p4 +2704s] frame 644 122.7s
+[p4 +2962s] frame 664 258.0s
+[p4 +3112s] frame 684 149.8s
+[p4 +3275s] frame 704 163.1s
+[p4 +3392s] frame 724 117.0s
+[p4 +3471s] frame 744 78.9s
+[p4 +3526s] frame 764 55.3s
+[p4 +3562s] frame 784 35.5s
+[p4 +3579s] frame 804 17.6s
+[p4 +3631s] frame 824 51.8s
+[p4 +3689s] frame 844 58.4s
+[p4 +3835s] frame 864 145.6s
+[p4 +3939s] frame 884 104.3s
+[p4 +4038s] frame 904 98.9s
+[p4 +4126s] frame 924 87.4s
+[p4 +4182s] frame 944 56.2s
+[p4 +4221s] frame 964 39.0s
+[p4 +4250s] frame 984 29.7s
+[p4 +4311s] frame 1004 60.6s
+[p4 +4346s] frame 1024 35.4s
+[p4 +4412s] frame 1044 65.5s
+[p4 +4444s] frame 1064 32.5s
+[p4 +4474s] frame 1084 29.8s
+[p4 +4508s] frame 1104 34.1s
+[p4 +4547s] frame 1124 38.6s
+[p4 +4593s] frame 1144 46.2s
+[p4 +4625s] frame 1164 31.7s
+[p4 +4644s] frame 1184 19.5s
+[p4 +4668s] frame 1204 24.0s
+[p4 +4693s] frame 1224 25.0s
+[p4 +4725s] frame 1244 31.1s
+[p4 +4748s] frame 1264 23.7s
+[p4 +4771s] frame 1284 22.2s
+[p4 +4777s] frame 1304 6.5s
+[p4 +4785s] frame 1324 7.6s
+[p4 +4792s] frame 1344 7.7s
+[p4 +4800s] frame 1364 7.9s
+[p4 +4808s] frame 1384 8.2s
+[p4 +4817s] frame 1404 8.3s
+[p4 +4825s] frame 1424 8.3s
+[p4 +4834s] frame 1444 8.6s
+[p4 +4842s] frame 1464 8.1s
+[p4 +4849s] frame 1484 7.9s
+[p4 +4858s] frame 1504 8.1s
+[p4 +4865s] frame 1524 7.8s
+[p4 +4873s] frame 1544 8.1s
+[p4 +4881s] frame 1564 8.0s
+[p4 +4890s] frame 1584 8.2s
+[p4 +4898s] frame 1604 8.1s
+[p4 +4906s] frame 1624 8.0s
+[p4 +4923s] frame 1644 17.3s
+[p4 +4936s] frame 1664 12.6s
+[p4 +4944s] frame 1684 8.1s
+[p4 +4957s] frame 1704 13.0s
+[p4 +4967s] frame 1724 10.5s
+[p4 +4981s] frame 1744 14.2s
+[p4 +4998s] frame 1764 16.0s
+[p4 +5010s] frame 1784 12.0s
+[p4 +5025s] frame 1804 15.3s
+[p4 +5045s] frame 1824 19.8s
+[p4 +5064s] frame 1844 19.6s
+[p4 +5084s] frame 1864 19.9s
+[p4 +5085s] PASS
+[p5 +7s] STATS library loaded 0s
+[p5 +8s] STATS road 1.45 1.59 1s
+[p5 +18s] STATS front row 35 11s
+[p5 +22s] STATS map buildings 93 16s
+[p5 +22s] STATS skyline 16s
+[p5 +23s] STATS far buildings 243 joined into 764 meshes, kept apart 0 16s
+[p5 +41s] STATS planting 35s
+[p5 +42s] STATS seafront 35s
+[p5 +44s] STATS big LM-013 skips hidden parts 38s
+[p5 +44s] STATS big LM-016 skips hidden parts 38s
+[p5 +46s] STATS big PT-006 skips hidden parts 40s
+[p5 +47s] STATS big PT-004 skips hidden parts 40s
+[p5 +48s] STATS big PT-005 skips hidden parts 41s
+[p5 +49s] STATS port 42s
+[p5 +51s] STATS traffic 52 45s
+[p5 +51s] STATS people 169 45s
+[p5 +52s] STATS built 45s hidden-part data mismatched: 0
+[p5 +102s] frame 5 50.0s
+[p5 +122s] frame 25 20.9s
+[p5 +136s] frame 45 13.0s
+[p5 +147s] frame 65 11.4s
+[p5 +156s] frame 85 9.1s
+[p5 +164s] frame 105 7.9s
+[p5 +173s] frame 125 9.2s
+[p5 +185s] frame 145 11.7s
+[p5 +196s] frame 165 11.5s
+[p5 +209s] frame 185 13.0s
+[p5 +224s] frame 205 15.1s
+[p5 +239s] frame 225 14.1s
+[p5 +259s] frame 245 20.4s
+[p5 +407s] frame 265 148.3s
+[p5 +583s] frame 285 175.8s
+[p5 +762s] frame 305 179.0s
+[p5 +958s] frame 325 196.0s
+[p5 +1124s] frame 345 166.3s
+[p5 +1274s] frame 365 150.1s
+[p5 +1357s] frame 385 83.2s
+[p5 +1530s] frame 405 172.8s
+[p5 +1706s] frame 425 176.1s
+[p5 +1768s] frame 445 61.4s
+[p5 +1826s] frame 465 58.4s
+[p5 +1893s] frame 485 67.0s
+[p5 +1963s] frame 505 70.3s
+[p5 +2034s] frame 525 70.4s
+[p5 +2119s] frame 545 85.0s
+[p5 +2161s] frame 565 42.4s
+[p5 +2252s] frame 585 91.0s
+[p5 +2358s] frame 605 105.8s
+[p5 +2519s] frame 625 161.2s
+[p5 +2625s] frame 645 105.9s
+[p5 +2878s] frame 665 252.4s
+[p5 +3110s] frame 685 232.6s
+[p5 +3257s] frame 705 146.4s
+[p5 +3357s] frame 725 100.4s
+[p5 +3438s] frame 745 80.7s
+[p5 +3494s] frame 765 56.5s
+[p5 +3531s] frame 785 37.3s
+[p5 +3550s] frame 805 18.5s
+[p5 +3605s] frame 825 55.0s
+[p5 +3668s] frame 845 63.1s
+[p5 +3774s] frame 865 106.0s
+[p5 +3883s] frame 885 108.5s
+[p5 +4020s] frame 905 137.0s
+[p5 +4105s] frame 925 85.5s
+[p5 +4157s] frame 945 52.2s
+[p5 +4195s] frame 965 38.2s
+[p5 +4225s] frame 985 29.4s
+[p5 +4286s] frame 1005 61.4s
+[p5 +4323s] frame 1025 37.0s
+[p5 +4389s] frame 1045 65.4s
+[p5 +4421s] frame 1065 32.0s
+[p5 +4450s] frame 1085 29.4s
+[p5 +4484s] frame 1105 33.9s
+[p5 +4522s] frame 1125 38.3s
+[p5 +4569s] frame 1145 46.6s
+[p5 +4601s] frame 1165 31.9s
+[p5 +4620s] frame 1185 19.1s
+[p5 +4644s] frame 1205 24.2s
+[p5 +4668s] frame 1225 24.0s
+[p5 +4698s] frame 1245 30.2s
+[p5 +4722s] frame 1265 23.5s
+[p5 +4744s] frame 1285 22.2s
+[p5 +4751s] frame 1305 7.3s
+[p5 +4760s] frame 1325 8.7s
+[p5 +4769s] frame 1345 8.9s
+[p5 +4778s] frame 1365 9.1s
+[p5 +4787s] frame 1385 9.4s
+[p5 +4797s] frame 1405 9.3s
+[p5 +4806s] frame 1425 9.5s
+[p5 +4816s] frame 1445 9.9s
+[p5 +4825s] frame 1465 9.3s
+[p5 +4835s] frame 1485 9.1s
+[p5 +4844s] frame 1505 9.5s
+[p5 +4853s] frame 1525 9.0s
+[p5 +4862s] frame 1545 9.2s
+[p5 +4871s] frame 1565 9.2s
+[p5 +4881s] frame 1585 9.4s
+[p5 +4890s] frame 1605 9.3s
+[p5 +4899s] frame 1625 9.3s
+[p5 +4918s] frame 1645 19.0s
+[p5 +4932s] frame 1665 13.1s
+[p5 +4939s] frame 1685 7.4s
+[p5 +4951s] frame 1705 12.4s
+[p5 +4962s] frame 1725 10.3s
+[p5 +4975s] frame 1745 13.9s
+[p5 +4991s] frame 1765 15.8s
+[p5 +5003s] frame 1785 11.9s
+[p5 +5019s] frame 1805 15.8s
+[p5 +5037s] frame 1825 17.9s
+[p5 +5055s] frame 1845 17.9s
+[p5 +5073s] frame 1865 18.5s
+[p5 +5074s] PASS
+[p6 +9s] STATS library loaded 0s
+[p6 +10s] STATS road 1.45 1.59 1s
+[p6 +20s] STATS front row 35 12s
+[p6 +24s] STATS map buildings 93 16s
+[p6 +24s] STATS skyline 16s
+[p6 +24s] STATS far buildings 243 joined into 764 meshes, kept apart 0 16s
+[p6 +38s] STATS planting 30s
+[p6 +38s] STATS seafront 30s
+[p6 +41s] STATS big LM-013 skips hidden parts 32s
+[p6 +41s] STATS big LM-016 skips hidden parts 32s
+[p6 +43s] STATS big PT-006 skips hidden parts 34s
+[p6 +43s] STATS big PT-004 skips hidden parts 34s
+[p6 +44s] STATS big PT-005 skips hidden parts 36s
+[p6 +45s] STATS port 36s
+[p6 +48s] STATS traffic 52 39s
+[p6 +48s] STATS people 169 39s
+[p6 +48s] STATS built 40s hidden-part data mismatched: 0
+[p6 +95s] frame 6 46.7s
+[p6 +115s] frame 26 20.6s
+[p6 +129s] frame 46 13.6s
+[p6 +141s] frame 66 12.3s
+[p6 +151s] frame 86 9.5s
+[p6 +159s] frame 106 8.3s
+[p6 +169s] frame 126 9.8s
+[p6 +181s] frame 146 12.3s
+[p6 +194s] frame 166 12.6s
+[p6 +208s] frame 186 13.9s
+[p6 +224s] frame 206 16.2s
+[p6 +239s] frame 226 15.4s
+[p6 +262s] frame 246 22.5s
+[p6 +412s] frame 266 149.8s
+[p6 +596s] frame 286 184.8s
+[p6 +774s] frame 306 177.6s
+[p6 +983s] frame 326 208.7s
+[p6 +1076s] frame 346 93.2s
+[p6 +1222s] frame 366 145.7s
+[p6 +1316s] frame 386 94.1s
+[p6 +1488s] frame 406 172.0s
+[p6 +1578s] frame 426 90.5s
+[p6 +1718s] frame 446 140.2s
+[p6 +1774s] frame 466 55.2s
+[p6 +1837s] frame 486 63.2s
+[p6 +1906s] frame 506 69.1s
+[p6 +1973s] frame 526 67.6s
+[p6 +2059s] frame 546 85.6s
+[p6 +2104s] frame 566 45.4s
+[p6 +2194s] frame 586 89.9s
+[p6 +2308s] frame 606 113.9s
+[p6 +2521s] frame 626 212.5s
+[p6 +2653s] frame 646 132.4s
+[p6 +2870s] frame 666 217.3s
+[p6 +3112s] frame 686 241.7s
+[p6 +3314s] frame 706 201.8s
+[p6 +3425s] frame 726 111.3s
+[p6 +3499s] frame 746 73.9s
+[p6 +3551s] frame 766 51.8s
+[p6 +3586s] frame 786 35.1s
+[p6 +3604s] frame 806 17.9s
+[p6 +3656s] frame 826 52.0s
+[p6 +3720s] frame 846 64.1s
+[p6 +3822s] frame 866 101.7s
+[p6 +3966s] frame 886 144.6s
+[p6 +4102s] frame 906 136.1s
+[p6 +4161s] frame 926 58.4s
+[p6 +4217s] frame 946 56.0s
+[p6 +4255s] frame 966 38.3s
+[p6 +4285s] frame 986 30.3s
+[p6 +4345s] frame 1006 59.8s
+[p6 +4381s] frame 1026 36.4s
+[p6 +4445s] frame 1046 63.4s
+[p6 +4477s] frame 1066 32.1s
+[p6 +4508s] frame 1086 31.3s
+[p6 +4542s] frame 1106 33.3s
+[p6 +4580s] frame 1126 38.4s
+[p6 +4624s] frame 1146 43.8s
+[p6 +4654s] frame 1166 30.6s
+[p6 +4674s] frame 1186 19.3s
+[p6 +4697s] frame 1206 23.5s
+[p6 +4721s] frame 1226 23.8s
+[p6 +4753s] frame 1246 31.6s
+[p6 +4776s] frame 1266 23.9s
+[p6 +4799s] frame 1286 22.2s
+[p6 +4806s] frame 1306 7.2s
+[p6 +4813s] frame 1326 7.5s
+[p6 +4821s] frame 1346 7.7s
+[p6 +4829s] frame 1366 7.9s
+[p6 +4837s] frame 1386 8.1s
+[p6 +4845s] frame 1406 8.1s
+[p6 +4853s] frame 1426 8.3s
+[p6 +4862s] frame 1446 8.7s
+[p6 +4870s] frame 1466 8.2s
+[p6 +4878s] frame 1486 7.8s
+[p6 +4886s] frame 1506 8.1s
+[p6 +4894s] frame 1526 7.7s
+[p6 +4902s] frame 1546 7.7s
+[p6 +4910s] frame 1566 8.0s
+[p6 +4918s] frame 1586 8.0s
+[p6 +4926s] frame 1606 8.1s
+[p6 +4934s] frame 1626 7.9s
+[p6 +4951s] frame 1646 17.7s
+[p6 +4964s] frame 1666 12.3s
+[p6 +4971s] frame 1686 7.4s
+[p6 +4983s] frame 1706 12.3s
+[p6 +4994s] frame 1726 10.6s
+[p6 +5009s] frame 1746 14.6s
+[p6 +5025s] frame 1766 16.4s
+[p6 +5037s] frame 1786 11.9s
+[p6 +5054s] frame 1806 17.3s
+[p6 +5073s] frame 1826 18.9s
+[p6 +5093s] frame 1846 19.6s
+[p6 +5113s] frame 1866 20.5s
+[p6 +5114s] PASS
+[p7 +1s] STATS library loaded 0s
+[p7 +2s] STATS road 1.45 1.59 1s
+[p7 +10s] STATS front row 35 8s
+[p7 +13s] STATS map buildings 93 12s
+[p7 +13s] STATS skyline 12s
+[p7 +13s] STATS far buildings 243 joined into 764 meshes, kept apart 0 12s
+[p7 +26s] STATS planting 24s
+[p7 +26s] STATS seafront 24s
+[p7 +27s] STATS big LM-013 skips hidden parts 26s
+[p7 +27s] STATS big LM-016 skips hidden parts 26s
+[p7 +29s] STATS big PT-006 skips hidden parts 28s
+[p7 +29s] STATS big PT-004 skips hidden parts 28s
+[p7 +30s] STATS big PT-005 skips hidden parts 29s
+[p7 +31s] STATS port 29s
+[p7 +33s] STATS traffic 52 32s
+[p7 +33s] STATS people 169 32s
+[p7 +33s] STATS built 32s hidden-part data mismatched: 0
+[p7 +70s] frame 7 37.0s
+[p7 +86s] frame 27 15.7s
+[p7 +96s] frame 47 10.2s
+[p7 +105s] frame 67 8.9s
+[p7 +113s] frame 87 7.4s
+[p7 +119s] frame 107 6.3s
+[p7 +127s] frame 127 7.7s
+[p7 +136s] frame 147 9.1s
+[p7 +145s] frame 167 9.4s
+[p7 +156s] frame 187 10.4s
+[p7 +168s] frame 207 12.0s
+[p7 +179s] frame 227 11.8s
+[p7 +199s] frame 247 20.0s
+[p7 +314s] frame 267 115.1s
+[p7 +460s] frame 287 145.3s
+[p7 +601s] frame 307 141.5s
+[p7 +763s] frame 327 161.6s
+[p7 +899s] frame 347 136.5s
+[p7 +1013s] frame 367 113.3s
+[p7 +1166s] frame 387 152.9s
+[p7 +1320s] frame 407 154.0s
+[p7 +1458s] frame 427 138.1s
+[p7 +1506s] frame 447 48.7s
+[p7 +1553s] frame 467 46.9s
+[p7 +1607s] frame 487 53.5s
+[p7 +1664s] frame 507 57.2s
+[p7 +1721s] frame 527 57.1s
+[p7 +1756s] frame 547 34.9s
+[p7 +1788s] frame 567 32.1s
+[p7 +1862s] frame 587 73.7s
+[p7 +1967s] frame 607 104.8s
+[p7 +2138s] frame 627 171.8s
+[p7 +2262s] frame 647 123.3s
+[p7 +2423s] frame 667 161.4s
+[p7 +2612s] frame 687 188.9s
+[p7 +2732s] frame 707 120.2s
+[p7 +2812s] frame 727 79.6s
+[p7 +2877s] frame 747 65.3s
+[p7 +2923s] frame 767 45.8s
+[p7 +2953s] frame 787 29.9s
+[p7 +2967s] frame 807 14.0s
+[p7 +3012s] frame 827 45.4s
+[p7 +3065s] frame 847 52.5s
+[p7 +3148s] frame 867 83.6s
+[p7 +3269s] frame 887 120.6s
+[p7 +3384s] frame 907 114.8s
+[p7 +3485s] frame 927 101.5s
+[p7 +3565s] frame 947 80.3s
+[p7 +3595s] frame 967 29.1s
+[p7 +3617s] frame 987 22.6s
+[p7 +3668s] frame 1007 51.0s
+[p7 +3696s] frame 1027 27.8s
+[p7 +3749s] frame 1047 53.0s
+[p7 +3773s] frame 1067 24.2s
+[p7 +3796s] frame 1087 22.4s
+[p7 +3821s] frame 1107 25.4s
+[p7 +3850s] frame 1127 29.3s
+[p7 +3884s] frame 1147 34.2s
+[p7 +3909s] frame 1167 24.8s
+[p7 +3924s] frame 1187 14.9s
+[p7 +3943s] frame 1207 19.0s
+[p7 +3961s] frame 1227 18.2s
+[p7 +3986s] frame 1247 24.2s
+[p7 +4004s] frame 1267 18.6s
+[p7 +4021s] frame 1287 17.1s
+[p7 +4026s] frame 1307 5.1s
+[p7 +4032s] frame 1327 6.0s
+[p7 +4038s] frame 1347 6.0s
+[p7 +4044s] frame 1367 6.1s
+[p7 +4051s] frame 1387 6.3s
+[p7 +4057s] frame 1407 6.2s
+[p7 +4063s] frame 1427 6.5s
+[p7 +4070s] frame 1447 6.6s
+[p7 +4076s] frame 1467 6.3s
+[p7 +4082s] frame 1487 6.1s
+[p7 +4089s] frame 1507 6.3s
+[p7 +4095s] frame 1527 5.9s
+[p7 +4101s] frame 1547 6.1s
+[p7 +4107s] frame 1567 6.3s
+[p7 +4113s] frame 1587 6.2s
+[p7 +4119s] frame 1607 6.2s
+[p7 +4126s] frame 1627 6.1s
+[p7 +4139s] frame 1647 13.9s
+[p7 +4149s] frame 1667 9.7s
+[p7 +4156s] frame 1687 6.6s
+[p7 +4165s] frame 1707 9.5s
+[p7 +4173s] frame 1727 8.0s
+[p7 +4184s] frame 1747 10.9s
+[p7 +4196s] frame 1767 11.9s
+[p7 +4205s] frame 1787 9.1s
+[p7 +4218s] frame 1807 13.1s
+[p7 +4232s] frame 1827 13.3s
+[p7 +4245s] frame 1847 13.7s
+[p7 +4259s] frame 1867 13.9s
+[p7 +4260s] PASS
+[p8 +12s] STATS library loaded 0s
+[p8 +13s] STATS road 1.45 1.59 1s
+[p8 +20s] STATS front row 35 8s
+[p8 +23s] STATS map buildings 93 11s
+[p8 +23s] STATS skyline 11s
+[p8 +23s] STATS far buildings 243 joined into 764 meshes, kept apart 0 11s
+[p8 +36s] STATS planting 24s
+[p8 +36s] STATS seafront 24s
+[p8 +38s] STATS big LM-013 skips hidden parts 26s
+[p8 +38s] STATS big LM-016 skips hidden parts 26s
+[p8 +40s] STATS big PT-006 skips hidden parts 27s
+[p8 +40s] STATS big PT-004 skips hidden parts 27s
+[p8 +41s] STATS big PT-005 skips hidden parts 28s
+[p8 +41s] STATS port 29s
+[p8 +43s] STATS traffic 52 31s
+[p8 +43s] STATS people 169 31s
+[p8 +43s] STATS built 31s hidden-part data mismatched: 0
+[p8 +76s] frame 8 32.8s
+[p8 +89s] frame 28 13.0s
+[p8 +97s] frame 48 7.6s
+[p8 +103s] frame 68 6.8s
+[p8 +109s] frame 88 5.2s
+[p8 +114s] frame 108 5.4s
+[p8 +119s] frame 128 5.4s
+[p8 +127s] frame 148 7.1s
+[p8 +134s] frame 168 7.2s
+[p8 +142s] frame 188 7.7s
+[p8 +150s] frame 208 8.8s
+[p8 +159s] frame 228 8.7s
+[p8 +176s] frame 248 16.8s
+[p8 +270s] frame 268 93.8s
+[p8 +390s] frame 288 119.8s
+[p8 +504s] frame 308 114.5s
+[p8 +635s] frame 328 131.2s
+[p8 +750s] frame 348 114.7s
+[p8 +844s] frame 368 94.1s
+[p8 +896s] frame 388 51.9s
+[p8 +1022s] frame 408 126.2s
+[p8 +1134s] frame 428 111.7s
+[p8 +1171s] frame 448 37.1s
+[p8 +1211s] frame 468 39.7s
+[p8 +1256s] frame 488 45.6s
+[p8 +1306s] frame 508 50.1s
+[p8 +1357s] frame 528 50.3s
+[p8 +1385s] frame 548 28.6s
+[p8 +1439s] frame 568 54.1s
+[p8 +1467s] frame 588 27.4s
+[p8 +1542s] frame 608 74.8s
+[p8 +1682s] frame 628 140.7s
+[p8 +1792s] frame 648 109.7s
+[p8 +1950s] frame 668 158.2s
+[p8 +2094s] frame 688 143.5s
+[p8 +2184s] frame 708 90.0s
+[p8 +2243s] frame 728 59.4s
+[p8 +2299s] frame 748 56.0s
+[p8 +2338s] frame 768 38.9s
+[p8 +2364s] frame 788 25.8s
+[p8 +2389s] frame 808 25.5s
+[p8 +2428s] frame 828 39.2s
+[p8 +2470s] frame 848 41.7s
+[p8 +2561s] frame 868 90.9s
+[p8 +2656s] frame 888 95.1s
+[p8 +2751s] frame 908 95.2s
+[p8 +2832s] frame 928 81.3s
+[p8 +2893s] frame 948 60.8s
+[p8 +2917s] frame 968 24.2s
+[p8 +2936s] frame 988 18.6s
+[p8 +2977s] frame 1008 40.7s
+[p8 +2999s] frame 1028 22.6s
+[p8 +3042s] frame 1048 42.5s
+[p8 +3062s] frame 1068 19.7s
+[p8 +3080s] frame 1088 18.3s
+[p8 +3101s] frame 1108 20.7s
+[p8 +3126s] frame 1128 24.9s
+[p8 +3147s] frame 1148 21.2s
+[p8 +3167s] frame 1168 20.5s
+[p8 +3179s] frame 1188 12.1s
+[p8 +3196s] frame 1208 16.2s
+[p8 +3211s] frame 1228 16.0s
+[p8 +3226s] frame 1248 14.8s
+[p8 +3241s] frame 1268 15.0s
+[p8 +3255s] frame 1288 14.0s
+[p8 +3260s] frame 1308 5.1s
+[p8 +3266s] frame 1328 5.9s
+[p8 +3272s] frame 1348 6.0s
+[p8 +3279s] frame 1368 6.3s
+[p8 +3285s] frame 1388 6.4s
+[p8 +3291s] frame 1408 6.3s
+[p8 +3298s] frame 1428 6.5s
+[p8 +3304s] frame 1448 6.5s
+[p8 +3311s] frame 1468 6.3s
+[p8 +3317s] frame 1488 6.2s
+[p8 +3323s] frame 1508 6.4s
+[p8 +3329s] frame 1528 6.1s
+[p8 +3335s] frame 1548 6.1s
+[p8 +3342s] frame 1568 6.4s
+[p8 +3348s] frame 1588 6.3s
+[p8 +3354s] frame 1608 6.3s
+[p8 +3360s] frame 1628 6.2s
+[p8 +3373s] frame 1648 12.8s
+[p8 +3382s] frame 1668 8.6s
+[p8 +3387s] frame 1688 5.1s
+[p8 +3394s] frame 1708 7.2s
+[p8 +3403s] frame 1728 9.4s
+[p8 +3415s] frame 1748 11.2s
+[p8 +3425s] frame 1768 10.1s
+[p8 +3432s] frame 1788 7.1s
+[p8 +3442s] frame 1808 10.5s
+[p8 +3453s] frame 1828 10.9s
+[p8 +3465s] frame 1848 11.4s
+[p8 +3476s] frame 1868 11.5s
+[p8 +3477s] PASS
+[p9 +2s] STATS library loaded 0s
+[p9 +3s] STATS road 1.45 1.59 1s
+[p9 +9s] STATS front row 35 7s
+[p9 +12s] STATS map buildings 93 10s
+[p9 +12s] STATS skyline 10s
+[p9 +12s] STATS far buildings 243 joined into 764 meshes, kept apart 0 10s
+[p9 +21s] STATS planting 19s
+[p9 +22s] STATS seafront 19s
+[p9 +23s] STATS big LM-013 skips hidden parts 21s
+[p9 +23s] STATS big LM-016 skips hidden parts 21s
+[p9 +24s] STATS big PT-006 skips hidden parts 22s
+[p9 +24s] STATS big PT-004 skips hidden parts 22s
+[p9 +25s] STATS big PT-005 skips hidden parts 23s
+[p9 +25s] STATS port 23s
+[p9 +27s] STATS traffic 52 25s
+[p9 +27s] STATS people 169 25s
+[p9 +27s] STATS built 25s hidden-part data mismatched: 0
+[p9 +56s] frame 9 28.1s
+[p9 +66s] frame 29 10.4s
+[p9 +72s] frame 49 5.9s
+[p9 +77s] frame 69 5.4s
+[p9 +81s] frame 89 4.2s
+[p9 +86s] frame 109 4.4s
+[p9 +90s] frame 129 4.0s
+[p9 +95s] frame 149 5.6s
+[p9 +101s] frame 169 5.7s
+[p9 +107s] frame 189 6.1s
+[p9 +114s] frame 209 6.8s
+[p9 +121s] frame 229 7.0s
+[p9 +135s] frame 249 14.2s
+[p9 +224s] frame 269 88.6s
+[p9 +333s] frame 289 109.1s
+[p9 +439s] frame 309 106.6s
+[p9 +563s] frame 329 124.0s
+[p9 +600s] frame 349 36.7s
+[p9 +718s] frame 369 117.6s
+[p9 +830s] frame 389 112.1s
+[p9 +954s] frame 409 124.2s
+[p9 +990s] frame 429 35.8s
+[p9 +1093s] frame 449 103.5s
+[p9 +1134s] frame 469 40.9s
+[p9 +1178s] frame 489 43.7s
+[p9 +1223s] frame 509 45.3s
+[p9 +1271s] frame 529 48.1s
+[p9 +1330s] frame 549 58.9s
+[p9 +1386s] frame 569 55.7s
+[p9 +1408s] frame 589 22.5s
+[p9 +1531s] frame 609 122.7s
+[p9 +1662s] frame 629 131.0s
+[p9 +1761s] frame 649 99.0s
+[p9 +1922s] frame 669 161.2s
+[p9 +2008s] frame 689 85.2s
+[p9 +2098s] frame 709 90.3s
+[p9 +2179s] frame 729 81.0s
+[p9 +2239s] frame 749 59.7s
+[p9 +2277s] frame 769 38.4s
+[p9 +2304s] frame 789 27.1s
+[p9 +2331s] frame 809 26.8s
+[p9 +2375s] frame 829 43.6s
+[p9 +2419s] frame 849 44.5s
+[p9 +2515s] frame 869 95.5s
+[p9 +2586s] frame 889 71.9s
+[p9 +2683s] frame 909 96.2s
+[p9 +2767s] frame 929 84.2s
+[p9 +2856s] frame 949 89.5s
+[p9 +2877s] frame 969 20.5s
+[p9 +2892s] frame 989 15.2s
+[p9 +2936s] frame 1009 44.0s
+[p9 +2956s] frame 1029 19.9s
+[p9 +3002s] frame 1049 45.9s
+[p9 +3018s] frame 1069 16.5s
+[p9 +3034s] frame 1089 15.3s
+[p9 +3052s] frame 1109 18.0s
+[p9 +3075s] frame 1129 23.2s
+[p9 +3096s] frame 1149 21.0s
+[p9 +3115s] frame 1169 19.4s
+[p9 +3125s] frame 1189 9.8s
+[p9 +3138s] frame 1209 13.0s
+[p9 +3151s] frame 1229 13.1s
+[p9 +3163s] frame 1249 11.9s
+[p9 +3175s] frame 1269 12.3s
+[p9 +3186s] frame 1289 10.8s
+[p9 +3190s] frame 1309 4.1s
+[p9 +3195s] frame 1329 4.6s
+[p9 +3199s] frame 1349 4.7s
+[p9 +3204s] frame 1369 4.8s
+[p9 +3209s] frame 1389 4.8s
+[p9 +3214s] frame 1409 4.7s
+[p9 +3219s] frame 1429 4.9s
+[p9 +3224s] frame 1449 4.9s
+[p9 +3229s] frame 1469 5.2s
+[p9 +3233s] frame 1489 4.7s
+[p9 +3238s] frame 1509 4.9s
+[p9 +3243s] frame 1529 4.7s
+[p9 +3248s] frame 1549 4.7s
+[p9 +3253s] frame 1569 4.9s
+[p9 +3258s] frame 1589 4.9s
+[p9 +3263s] frame 1609 4.8s
+[p9 +3267s] frame 1629 4.8s
+[p9 +3278s] frame 1649 11.1s
+[p9 +3285s] frame 1669 6.4s
+[p9 +3289s] frame 1689 3.8s
+[p9 +3295s] frame 1709 6.6s
+[p9 +3303s] frame 1729 7.4s
+[p9 +3311s] frame 1749 8.7s
+[p9 +3319s] frame 1769 8.0s
+[p9 +3325s] frame 1789 5.8s
+[p9 +3334s] frame 1809 8.7s
+[p9 +3342s] frame 1829 7.9s
+[p9 +3350s] frame 1849 8.3s
+[p9 +3359s] frame 1869 8.5s
+[p9 +3360s] PASS
+frames 1872
