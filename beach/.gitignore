@@ -1,0 +1,4 @@
+node_modules/
+package-lock.json
+00_core/meshopt_simplifier.module.js
+frames/

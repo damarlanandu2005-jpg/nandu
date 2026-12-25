@@ -1,0 +1,57 @@
+# Vizag RK Beach tour: 20 parts side by side. beach/job.json says "stills" (test pictures) or "video".
+name: beach
+on:
+  push:
+    branches: ["render-citytest"]
+    paths: ["beach/job.json", "beach/scene.js", "beach/tools/**", ".github/workflows/beach.yml"]
+permissions:
+  contents: write
+concurrency: {group: beach, cancel-in-progress: true}
+jobs:
+  part:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        part: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - name: Libraries
+        working-directory: beach
+        run: |
+          npm install --no-audit --no-fund
+          cp node_modules/meshoptimizer/meshopt_simplifier.module.js 00_core/
+      - name: Render
+        working-directory: beach
+        shell: bash
+        run: node tools/render.mjs ${{ matrix.part }} 20 frames 2>&1 | tee log_${{ matrix.part }}.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "bh-${{ matrix.part }}", path: "beach/frames\nbeach/log_*.txt", retention-days: 5}
+  join:
+    needs: part
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: render-citytest}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "bh-*", path: got, merge-multiple: true}
+      - name: Join and save
+        run: |
+          mode=$(python3 -c "import json;print(json.load(open('beach/job.json'))['mode'])")
+          o=beach/out; mkdir -p $o; rm -rf $o/stills; rm -f $o/log_*
+          cat got/log_*.txt | grep -E "STATS|frame |PASS|FAIL|rror|ERR|LOG" > $o/log_$GITHUB_RUN_ID.txt || true
+          n=$(ls got/frames | wc -l); echo "frames $n" | tee -a $o/log_$GITHUB_RUN_ID.txt
+          if [ "$mode" = stills ]; then mkdir -p $o/stills; cp got/frames/*.jpg $o/stills/ || true
+          else
+            which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+            # a gap would make the video jump, so join only a full set
+            want=$(ls got/frames | tail -1 | sed 's/.jpg//'); [ "$n" = "$((10#$want+1))" ] && [ "$n" -ge 1872 ] && ffmpeg -y -loglevel error -framerate 24 -i got/frames/%05d.jpg -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p $o/beach.mp4
+          fi
+          git config user.name "github-actions" && git config user.email "actions@github.com"
+          git add -A $o && git commit -qm "beach $mode" && git pull -q --rebase && git push
