@@ -1,0 +1,383 @@
+[p0 +8s] STATS library loaded 0s
+[p0 +9s] STATS road 1.45 1.59 1s
+[p0 +19s] STATS front row 35 12s
+[p0 +24s] STATS map buildings 93 16s
+[p0 +24s] STATS skyline 16s
+[p0 +24s] STATS far buildings 243 joined into 764 meshes, kept apart 0 16s
+[p0 +41s] STATS planting 33s
+[p0 +41s] STATS seafront 33s
+[p0 +44s] STATS big LM-013 skips hidden parts 36s
+[p0 +44s] STATS big LM-016 skips hidden parts 36s
+[p0 +46s] STATS big PT-006 skips hidden parts 38s
+[p0 +46s] STATS big PT-004 skips hidden parts 38s
+[p0 +47s] STATS big PT-005 skips hidden parts 39s
+[p0 +48s] STATS port 40s
+[p0 +51s] STATS traffic 52 43s
+[p0 +51s] STATS people 169 43s
+[p0 +51s] STATS built 43s hidden-part data mismatched: 0
+[p0 +98s] frame 17 47.2s
+[p0 +115s] frame 1799 17.0s
+[p0 +115s] PASS
+[p1 +1s] STATS library loaded 0s
+[p1 +2s] STATS road 1.45 1.59 1s
+[p1 +8s] STATS front row 35 7s
+[p1 +11s] STATS map buildings 93 10s
+[p1 +11s] STATS skyline 10s
+[p1 +11s] STATS far buildings 243 joined into 764 meshes, kept apart 0 10s
+[p1 +22s] STATS planting 21s
+[p1 +22s] STATS seafront 21s
+[p1 +23s] STATS big LM-013 skips hidden parts 22s
+[p1 +23s] STATS big LM-016 skips hidden parts 22s
+[p1 +24s] STATS big PT-006 skips hidden parts 23s
+[p1 +24s] STATS big PT-004 skips hidden parts 23s
+[p1 +25s] STATS big PT-005 skips hidden parts 24s
+[p1 +26s] STATS port 25s
+[p1 +28s] STATS traffic 52 27s
+[p1 +28s] STATS people 169 27s
+[p1 +28s] STATS built 27s hidden-part data mismatched: 0
+[p1 +48s] frame 128 20.5s
+[p1 +68s] frame 1866 19.7s
+[p1 +68s] PASS
+[p10 +2s] STATS library loaded 0s
+[p10 +2s] STATS road 1.45 1.59 1s
+[p10 +11s] STATS front row 35 10s
+[p10 +15s] STATS map buildings 93 14s
+[p10 +15s] STATS skyline 14s
+[p10 +15s] STATS far buildings 243 joined into 764 meshes, kept apart 0 14s
+[p10 +32s] STATS planting 30s
+[p10 +32s] STATS seafront 30s
+[p10 +34s] STATS big LM-013 skips hidden parts 33s
+[p10 +34s] STATS big LM-016 skips hidden parts 33s
+[p10 +36s] STATS big PT-006 skips hidden parts 34s
+[p10 +36s] STATS big PT-004 skips hidden parts 34s
+[p10 +37s] STATS big PT-005 skips hidden parts 35s
+[p10 +37s] STATS port 36s
+[p10 +40s] STATS traffic 52 38s
+[p10 +40s] STATS people 169 38s
+[p10 +40s] STATS built 39s hidden-part data mismatched: 0
+[p10 +89s] frame 1031 48.8s
+[p10 +90s] PASS
+[p11 +8s] STATS library loaded 0s
+[p11 +10s] STATS road 1.45 1.59 1s
+[p11 +20s] STATS front row 35 12s
+[p11 +24s] STATS map buildings 93 16s
+[p11 +24s] STATS skyline 16s
+[p11 +25s] STATS far buildings 243 joined into 764 meshes, kept apart 0 16s
+[p11 +38s] STATS planting 30s
+[p11 +38s] STATS seafront 30s
+[p11 +41s] STATS big LM-013 skips hidden parts 32s
+[p11 +41s] STATS big LM-016 skips hidden parts 32s
+[p11 +43s] STATS big PT-006 skips hidden parts 34s
+[p11 +43s] STATS big PT-004 skips hidden parts 35s
+[p11 +44s] STATS big PT-005 skips hidden parts 36s
+[p11 +45s] STATS port 37s
+[p11 +48s] STATS traffic 52 40s
+[p11 +48s] STATS people 169 40s
+[p11 +48s] STATS built 40s hidden-part data mismatched: 0
+[p11 +109s] frame 1088 60.5s
+[p11 +110s] PASS
+[p12 +9s] STATS library loaded 0s
+[p12 +10s] STATS road 1.45 1.59 1s
+[p12 +20s] STATS front row 35 11s
+[p12 +24s] STATS map buildings 93 15s
+[p12 +24s] STATS skyline 15s
+[p12 +24s] STATS far buildings 243 joined into 764 meshes, kept apart 0 15s
+[p12 +39s] STATS planting 31s
+[p12 +40s] STATS seafront 31s
+[p12 +42s] STATS big LM-013 skips hidden parts 33s
+[p12 +42s] STATS big LM-016 skips hidden parts 33s
+[p12 +44s] STATS big PT-006 skips hidden parts 35s
+[p12 +44s] STATS big PT-004 skips hidden parts 35s
+[p12 +45s] STATS big PT-005 skips hidden parts 36s
+[p12 +46s] STATS port 37s
+[p12 +49s] STATS traffic 52 40s
+[p12 +49s] STATS people 169 40s
+[p12 +49s] STATS built 40s hidden-part data mismatched: 0
+[p12 +85s] frame 1175 36.0s
+[p12 +86s] PASS
+[p13 +12s] STATS library loaded 0s
+[p13 +13s] STATS road 1.45 1.59 1s
+[p13 +21s] STATS front row 35 9s
+[p13 +24s] STATS map buildings 93 12s
+[p13 +24s] STATS skyline 12s
+[p13 +24s] STATS far buildings 243 joined into 764 meshes, kept apart 0 12s
+[p13 +37s] STATS planting 25s
+[p13 +37s] STATS seafront 25s
+[p13 +39s] STATS big LM-013 skips hidden parts 27s
+[p13 +39s] STATS big LM-016 skips hidden parts 27s
+[p13 +40s] STATS big PT-006 skips hidden parts 28s
+[p13 +40s] STATS big PT-004 skips hidden parts 28s
+[p13 +42s] STATS big PT-005 skips hidden parts 29s
+[p13 +42s] STATS port 30s
+[p13 +45s] STATS traffic 52 33s
+[p13 +45s] STATS people 169 33s
+[p13 +45s] STATS built 33s hidden-part data mismatched: 0
+[p13 +82s] frame 1252 37.2s
+[p13 +83s] PASS
+[p14 +17s] STATS library loaded 0s
+[p14 +18s] STATS road 1.45 1.59 1s
+[p14 +25s] STATS front row 35 8s
+[p14 +27s] STATS map buildings 93 11s
+[p14 +27s] STATS skyline 11s
+[p14 +28s] STATS far buildings 243 joined into 764 meshes, kept apart 0 11s
+[p14 +41s] STATS planting 25s
+[p14 +42s] STATS seafront 25s
+[p14 +43s] STATS big LM-013 skips hidden parts 27s
+[p14 +43s] STATS big LM-016 skips hidden parts 27s
+[p14 +45s] STATS big PT-006 skips hidden parts 28s
+[p14 +45s] STATS big PT-004 skips hidden parts 28s
+[p14 +46s] STATS big PT-005 skips hidden parts 29s
+[p14 +46s] STATS port 30s
+[p14 +48s] STATS traffic 52 32s
+[p14 +48s] STATS people 169 32s
+[p14 +48s] STATS built 32s hidden-part data mismatched: 0
+[p14 +77s] frame 1290 28.7s
+[p14 +78s] PASS
+[p15 +9s] STATS library loaded 0s
+[p15 +10s] STATS road 1.45 1.59 1s
+[p15 +19s] STATS front row 35 11s
+[p15 +23s] STATS map buildings 93 15s
+[p15 +23s] STATS skyline 15s
+[p15 +24s] STATS far buildings 243 joined into 764 meshes, kept apart 0 15s
+[p15 +40s] STATS planting 32s
+[p15 +40s] STATS seafront 32s
+[p15 +43s] STATS big LM-013 skips hidden parts 34s
+[p15 +43s] STATS big LM-016 skips hidden parts 34s
+[p15 +45s] STATS big PT-006 skips hidden parts 36s
+[p15 +45s] STATS big PT-004 skips hidden parts 36s
+[p15 +46s] STATS big PT-005 skips hidden parts 38s
+[p15 +47s] STATS port 38s
+[p15 +50s] STATS traffic 52 41s
+[p15 +50s] STATS people 169 41s
+[p15 +50s] STATS built 42s hidden-part data mismatched: 0
+[p15 +53s] frame 1296 2.7s
+[p15 +54s] PASS
+[p16 +9s] STATS library loaded 0s
+[p16 +10s] STATS road 1.45 1.59 1s
+[p16 +18s] STATS front row 35 9s
+[p16 +21s] STATS map buildings 93 13s
+[p16 +21s] STATS skyline 13s
+[p16 +21s] STATS far buildings 243 joined into 764 meshes, kept apart 0 13s
+[p16 +35s] STATS planting 26s
+[p16 +35s] STATS seafront 26s
+[p16 +37s] STATS big LM-013 skips hidden parts 28s
+[p16 +37s] STATS big LM-016 skips hidden parts 28s
+[p16 +38s] STATS big PT-006 skips hidden parts 30s
+[p16 +38s] STATS big PT-004 skips hidden parts 30s
+[p16 +40s] STATS big PT-005 skips hidden parts 31s
+[p16 +40s] STATS port 31s
+[p16 +43s] STATS traffic 52 34s
+[p16 +43s] STATS people 169 34s
+[p16 +43s] STATS built 34s hidden-part data mismatched: 0
+[p16 +45s] frame 1336 2.3s
+[p16 +46s] PASS
+[p17 +1s] STATS library loaded 0s
+[p17 +2s] STATS road 1.45 1.59 1s
+[p17 +8s] STATS front row 35 6s
+[p17 +10s] STATS map buildings 93 9s
+[p17 +10s] STATS skyline 9s
+[p17 +10s] STATS far buildings 243 joined into 764 meshes, kept apart 0 9s
+[p17 +20s] STATS planting 19s
+[p17 +20s] STATS seafront 19s
+[p17 +22s] STATS big LM-013 skips hidden parts 21s
+[p17 +22s] STATS big LM-016 skips hidden parts 21s
+[p17 +23s] STATS big PT-006 skips hidden parts 22s
+[p17 +23s] STATS big PT-004 skips hidden parts 22s
+[p17 +24s] STATS big PT-005 skips hidden parts 23s
+[p17 +24s] STATS port 23s
+[p17 +26s] STATS traffic 52 25s
+[p17 +26s] STATS people 169 25s
+[p17 +26s] STATS built 25s hidden-part data mismatched: 0
+[p17 +28s] frame 1463 1.6s
+[p17 +28s] PASS
+[p18 +2s] STATS library loaded 0s
+[p18 +3s] STATS road 1.45 1.59 1s
+[p18 +13s] STATS front row 35 11s
+[p18 +18s] STATS map buildings 93 16s
+[p18 +18s] STATS skyline 16s
+[p18 +18s] STATS far buildings 243 joined into 764 meshes, kept apart 0 16s
+[p18 +33s] STATS planting 31s
+[p18 +33s] STATS seafront 31s
+[p18 +35s] STATS big LM-013 skips hidden parts 33s
+[p18 +35s] STATS big LM-016 skips hidden parts 33s
+[p18 +37s] STATS big PT-006 skips hidden parts 35s
+[p18 +37s] STATS big PT-004 skips hidden parts 35s
+[p18 +38s] STATS big PT-005 skips hidden parts 37s
+[p18 +39s] STATS port 37s
+[p18 +42s] STATS traffic 52 40s
+[p18 +42s] STATS people 169 40s
+[p18 +43s] STATS built 41s hidden-part data mismatched: 0
+[p18 +45s] frame 1620 2.4s
+[p18 +46s] PASS
+[p19 +8s] STATS library loaded 0s
+[p19 +9s] STATS road 1.45 1.59 1s
+[p19 +15s] STATS front row 35 7s
+[p19 +18s] STATS map buildings 93 10s
+[p19 +18s] STATS skyline 10s
+[p19 +18s] STATS far buildings 243 joined into 764 meshes, kept apart 0 10s
+[p19 +32s] STATS planting 24s
+[p19 +32s] STATS seafront 24s
+[p19 +34s] STATS big LM-013 skips hidden parts 26s
+[p19 +34s] STATS big LM-016 skips hidden parts 26s
+[p19 +35s] STATS big PT-006 skips hidden parts 27s
+[p19 +35s] STATS big PT-004 skips hidden parts 27s
+[p19 +36s] STATS big PT-005 skips hidden parts 28s
+[p19 +36s] STATS port 28s
+[p19 +38s] STATS traffic 52 30s
+[p19 +38s] STATS people 169 30s
+[p19 +39s] STATS built 31s hidden-part data mismatched: 0
+[p19 +58s] frame 1679 19.2s
+[p19 +59s] PASS
+[p2 +1s] STATS library loaded 0s
+[p2 +2s] STATS road 1.45 1.59 1s
+[p2 +11s] STATS front row 35 9s
+[p2 +14s] STATS map buildings 93 13s
+[p2 +14s] STATS skyline 13s
+[p2 +14s] STATS far buildings 243 joined into 764 meshes, kept apart 0 13s
+[p2 +25s] STATS planting 24s
+[p2 +25s] STATS seafront 24s
+[p2 +27s] STATS big LM-013 skips hidden parts 25s
+[p2 +27s] STATS big LM-016 skips hidden parts 25s
+[p2 +28s] STATS big PT-006 skips hidden parts 27s
+[p2 +28s] STATS big PT-004 skips hidden parts 27s
+[p2 +29s] STATS big PT-005 skips hidden parts 28s
+[p2 +30s] STATS port 29s
+[p2 +33s] STATS traffic 52 31s
+[p2 +33s] STATS people 169 31s
+[p2 +33s] STATS built 32s hidden-part data mismatched: 0
+[p2 +63s] frame 203 29.7s
+[p2 +63s] PASS
+[p3 +11s] STATS library loaded 0s
+[p3 +12s] STATS road 1.45 1.59 1s
+[p3 +21s] STATS front row 35 10s
+[p3 +25s] STATS map buildings 93 14s
+[p3 +25s] STATS skyline 14s
+[p3 +25s] STATS far buildings 243 joined into 764 meshes, kept apart 0 14s
+[p3 +41s] STATS planting 30s
+[p3 +41s] STATS seafront 30s
+[p3 +43s] STATS big LM-013 skips hidden parts 33s
+[p3 +43s] STATS big LM-016 skips hidden parts 33s
+[p3 +45s] STATS big PT-006 skips hidden parts 34s
+[p3 +45s] STATS big PT-004 skips hidden parts 34s
+[p3 +46s] STATS big PT-005 skips hidden parts 36s
+[p3 +47s] STATS port 36s
+[p3 +49s] STATS traffic 52 39s
+[p3 +49s] STATS people 169 39s
+[p3 +50s] STATS built 39s hidden-part data mismatched: 0
+[p3 +184s] frame 283 134.9s
+[p3 +185s] PASS
+[p4 +9s] STATS library loaded 0s
+[p4 +10s] STATS road 1.45 1.59 1s
+[p4 +18s] STATS front row 35 9s
+[p4 +21s] STATS map buildings 93 12s
+[p4 +21s] STATS skyline 12s
+[p4 +21s] STATS far buildings 243 joined into 764 meshes, kept apart 0 12s
+[p4 +34s] STATS planting 25s
+[p4 +34s] STATS seafront 25s
+[p4 +36s] STATS big LM-013 skips hidden parts 27s
+[p4 +36s] STATS big LM-016 skips hidden parts 27s
+[p4 +38s] STATS big PT-006 skips hidden parts 29s
+[p4 +38s] STATS big PT-004 skips hidden parts 29s
+[p4 +39s] STATS big PT-005 skips hidden parts 30s
+[p4 +39s] STATS port 30s
+[p4 +42s] STATS traffic 52 32s
+[p4 +42s] STATS people 169 32s
+[p4 +42s] STATS built 33s hidden-part data mismatched: 0
+[p4 +152s] frame 378 110.7s
+[p4 +154s] PASS
+[p5 +2s] STATS library loaded 0s
+[p5 +2s] STATS road 1.45 1.59 1s
+[p5 +10s] STATS front row 35 9s
+[p5 +14s] STATS map buildings 93 12s
+[p5 +14s] STATS skyline 12s
+[p5 +14s] STATS far buildings 243 joined into 764 meshes, kept apart 0 12s
+[p5 +25s] STATS planting 23s
+[p5 +25s] STATS seafront 24s
+[p5 +27s] STATS big LM-013 skips hidden parts 25s
+[p5 +27s] STATS big LM-016 skips hidden parts 25s
+[p5 +28s] STATS big PT-006 skips hidden parts 27s
+[p5 +28s] STATS big PT-004 skips hidden parts 27s
+[p5 +29s] STATS big PT-005 skips hidden parts 28s
+[p5 +30s] STATS port 28s
+[p5 +32s] STATS traffic 52 30s
+[p5 +32s] STATS people 169 30s
+[p5 +32s] STATS built 31s hidden-part data mismatched: 0
+[p5 +88s] frame 527 55.8s
+[p5 +89s] PASS
+[p6 +9s] STATS library loaded 0s
+[p6 +10s] STATS road 1.45 1.59 1s
+[p6 +17s] STATS front row 35 9s
+[p6 +21s] STATS map buildings 93 12s
+[p6 +21s] STATS skyline 12s
+[p6 +21s] STATS far buildings 243 joined into 764 meshes, kept apart 0 13s
+[p6 +34s] STATS planting 25s
+[p6 +34s] STATS seafront 25s
+[p6 +36s] STATS big LM-013 skips hidden parts 27s
+[p6 +36s] STATS big LM-016 skips hidden parts 27s
+[p6 +37s] STATS big PT-006 skips hidden parts 29s
+[p6 +37s] STATS big PT-004 skips hidden parts 29s
+[p6 +38s] STATS big PT-005 skips hidden parts 30s
+[p6 +39s] STATS port 30s
+[p6 +42s] STATS traffic 52 33s
+[p6 +42s] STATS people 169 33s
+[p6 +42s] STATS built 34s hidden-part data mismatched: 0
+[p6 +223s] frame 671 180.9s
+[p6 +223s] PASS
+[p7 +11s] STATS library loaded 0s
+[p7 +12s] STATS road 1.45 1.59 1s
+[p7 +20s] STATS front row 35 9s
+[p7 +23s] STATS map buildings 93 12s
+[p7 +23s] STATS skyline 12s
+[p7 +24s] STATS far buildings 243 joined into 764 meshes, kept apart 0 12s
+[p7 +36s] STATS planting 25s
+[p7 +36s] STATS seafront 25s
+[p7 +38s] STATS big LM-013 skips hidden parts 27s
+[p7 +38s] STATS big LM-016 skips hidden parts 27s
+[p7 +39s] STATS big PT-006 skips hidden parts 28s
+[p7 +39s] STATS big PT-004 skips hidden parts 28s
+[p7 +40s] STATS big PT-005 skips hidden parts 29s
+[p7 +41s] STATS port 30s
+[p7 +44s] STATS traffic 52 32s
+[p7 +44s] STATS people 169 32s
+[p7 +44s] STATS built 33s hidden-part data mismatched: 0
+[p7 +70s] frame 803 26.3s
+[p7 +71s] PASS
+[p8 +11s] STATS library loaded 0s
+[p8 +12s] STATS road 1.45 1.59 1s
+[p8 +19s] STATS front row 35 7s
+[p8 +21s] STATS map buildings 93 10s
+[p8 +21s] STATS skyline 10s
+[p8 +21s] STATS far buildings 243 joined into 764 meshes, kept apart 0 10s
+[p8 +35s] STATS planting 23s
+[p8 +35s] STATS seafront 23s
+[p8 +36s] STATS big LM-013 skips hidden parts 25s
+[p8 +37s] STATS big LM-016 skips hidden parts 25s
+[p8 +38s] STATS big PT-006 skips hidden parts 26s
+[p8 +38s] STATS big PT-004 skips hidden parts 27s
+[p8 +39s] STATS big PT-005 skips hidden parts 27s
+[p8 +39s] STATS port 28s
+[p8 +41s] STATS traffic 52 30s
+[p8 +41s] STATS people 169 30s
+[p8 +41s] STATS built 30s hidden-part data mismatched: 0
+[p8 +111s] frame 911 69.6s
+[p8 +111s] PASS
+[p9 +10s] STATS library loaded 0s
+[p9 +11s] STATS road 1.45 1.59 1s
+[p9 +18s] STATS front row 35 7s
+[p9 +20s] STATS map buildings 93 10s
+[p9 +20s] STATS skyline 10s
+[p9 +20s] STATS far buildings 243 joined into 764 meshes, kept apart 0 10s
+[p9 +34s] STATS planting 24s
+[p9 +34s] STATS seafront 24s
+[p9 +36s] STATS big LM-013 skips hidden parts 26s
+[p9 +36s] STATS big LM-016 skips hidden parts 26s
+[p9 +37s] STATS big PT-006 skips hidden parts 27s
+[p9 +38s] STATS big PT-004 skips hidden parts 27s
+[p9 +39s] STATS big PT-005 skips hidden parts 28s
+[p9 +39s] STATS port 29s
+[p9 +41s] STATS traffic 52 31s
+[p9 +41s] STATS people 169 31s
+[p9 +41s] STATS built 31s hidden-part data mismatched: 0
+[p9 +81s] frame 974 39.5s
+[p9 +81s] PASS
+frames 22
