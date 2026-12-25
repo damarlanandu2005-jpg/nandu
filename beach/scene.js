@@ -40,7 +40,7 @@ export const FRAMES=shots.reduce((a,s)=>a+s.n,0);
 const curve=pts=>new T.CatmullRomCurve3(pts.map(p=>V3(...p)),false,'centripetal');
 const inCurve=curve(IN.map(([x,y,z])=>[x+sub[0],y+LAND,z+sub[1]]));
 export function view(frame){const s=shots.find(q=>frame<q.from+q.n)||shots.at(-1),t=(frame-s.from)/Math.max(1,s.n-1);
- if(!s.keys){const u=Math.max(0,Math.min(1,t)),eye=inCurve.getPointAt(u),look=inCurve.getPointAt(Math.min(1,u+.055));   /* look left and right a little on the way */
+ if(!s.keys){const u=Math.max(0,Math.min(1,t)),eye=inCurve.getPointAt(u),look=inCurve.getPointAt(Math.min(1,u+.055));if(look.distanceTo(eye)<1)look.copy(eye).addScaledVector(inCurve.getTangentAt(u),2);   /* look left and right a little on the way */
    look.z+=Math.sin(u*Math.PI*9)*1.6*Math.min(1,Math.max(0,(u-.05)*8))*Math.min(1,Math.max(0,(.9-u)*8));return{s,eye,look}}
  const e=t*t*(3-2*t)*.5+t*.5;return{s,eye:curve(s.keys.map(k=>k[0])).getPoint(e),look:curve(s.keys.map(k=>k[1])).getPoint(e)}}
 
